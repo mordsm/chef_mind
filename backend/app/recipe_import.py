@@ -4,11 +4,12 @@ import json
 import re
 from html import unescape
 from html.parser import HTMLParser
-from urllib.parse import urlsplit, urljoin
+from urllib.parse import urljoin, urlsplit
 
 from pydantic import Field, field_validator
-from app.schemas import StrictModel
+
 from app.knowledge import DomainError
+from app.schemas import StrictModel
 
 HOSTS={'mako.co.il','www.mako.co.il','www.hashulchan.co.il','hashulchan.co.il',
        'imaot.co.il','www.imaot.co.il','food.walla.co.il','www.bbcgoodfood.com'}
@@ -18,6 +19,7 @@ class RecipeStep(StrictModel):
     id: str = Field(max_length=80)
     text: str = Field(min_length=1,max_length=1000)
     action_type: str = Field(default='',max_length=80)
+    time_text: str = Field(default='',max_length=100)
 
 
 class RecipeSnapshot(StrictModel):
@@ -27,6 +29,11 @@ class RecipeSnapshot(StrictModel):
     ingredients: list[str] = Field(default_factory=list,max_length=100)
     steps: list[RecipeStep] = Field(min_length=1,max_length=30)
     acquisition: str = Field(pattern='^(structured_web|pasted)$')
+    ingredient_details: list[dict] = Field(default_factory=list,max_length=100)
+    equipment: list[str] = Field(default_factory=list,max_length=30)
+    missing_details: list[str] = Field(default_factory=list,max_length=20)
+    source_sha256: str = Field(default='',max_length=64)
+    review_status: str = Field(default='USER_REFERENCE_NOT_VALIDATED',pattern='^USER_REFERENCE_NOT_VALIDATED$')
 
     @field_validator('url')
     @classmethod
@@ -60,13 +67,44 @@ def classify_step(text):
 
 
 def snapshot(title,url,ingredients,instructions,acquisition):
+    ingredients=[clean(x) for x in ingredients if clean(x)]
+    if len(ingredients)>100 or any(len(x)>160 for x in ingredients):
+        raise DomainError('RECIPE_IMPORT_FAILED','רשימת הרכיבים ארוכה מדי. קצר כל רכיב לעד 160 תווים ועד 100 רכיבים.',422)
     instructions=[clean(x) for x in instructions if clean(x)]
     if not instructions or len(instructions)>30 or any(len(x)>1000 for x in instructions):
         raise DomainError('RECIPE_IMPORT_FAILED','לא נמצאו עד 30 שלבים באורך מתאים. אפשר להדביק רק את הוראות ההכנה, שלב בכל שורה.',422)
-    digest=hashlib.sha256(json.dumps([title,url,instructions],ensure_ascii=False).encode()).hexdigest()[:32]
+    source_hash=hashlib.sha256(json.dumps([title,url,ingredients,instructions],ensure_ascii=False).encode()).hexdigest()
+    digest=source_hash[:32]
+    details=[]
+    for item in ingredients:
+        match=re.match(r'^(\d+(?:[./]\d+)?(?:\s+\d+/\d+)?)\s*(גרם|קילוגרם|קילו|ק״ג|מ״ל|ליטר|כפות|כף|כפיות|כפית|כוסות|כוס|g|kg|ml|tbsp|tsp)\s+(.+)$',item,re.IGNORECASE)
+        details.append({'raw':item,'quantity':match[1] if match else 'UNKNOWN',
+                        'unit':match[2] if match else 'UNKNOWN','name':match[3] if match else item})
+    text=' '.join(instructions)
+    equipment=[tool for tool in ['סכין','קרש חיתוך','קערה','צלחת','סיר','מחבת','תנור','מדחום'] if tool in text]
+    missing=[]
+    if not ingredients:missing.append('לא נמצאה רשימת רכיבים. הוסף אותה לפני תחילת העבודה.')
+    if any(item['quantity']=='UNKNOWN' for item in details):missing.append('לא זוהתה כמות מפורשת לכל רכיב; בדוק והשלם לפי המקור.')
+    if not equipment:missing.append('לא זוהה ציוד במפורש; יש להשלים אותו.')
+    if not re.search(r'דק|שני|שעות|minutes?|seconds?|hours?',text,re.IGNORECASE):missing.append('לא נמצא זמן מפורש; בדוק במקור זמן או סימן מעבר לכל שלב.')
     return RecipeSnapshot(id='recipe_'+digest,title=clean(title)[:200] or 'המתכון שבחרתי',url=url,
-        ingredients=[clean(x)[:200] for x in ingredients[:100]],
-        steps=[RecipeStep(id=f'recipe_step_{digest}_{index}',text=text,action_type=classify_step(text)) for index,text in enumerate(instructions)],acquisition=acquisition)
+        ingredients=ingredients,ingredient_details=details,equipment=equipment,missing_details=missing,source_sha256=source_hash,
+        steps=[RecipeStep(id=f'recipe_step_{digest}_{index}',text=text,action_type=classify_step(text),
+                         time_text=(re.search(r'\d+(?:[–-]\d+)?\s*(?:דקות|שניות|שעות|minutes?|seconds?|hours?)',text,re.IGNORECASE) or [''])[0]) for index,text in enumerate(instructions)],acquisition=acquisition)
+
+
+def pasted_sections(text):
+    """Headings define boundaries; unlabelled lines retain legacy instruction semantics."""
+    ingredients,instructions=[],[]
+    section='steps'
+    for raw in text.splitlines():
+        line=re.sub(r'^\s*(?:[-*•]\s*|\d+[.)]\s*)','',raw).strip()
+        if not line:continue
+        heading=line.strip('# :：').casefold()
+        if heading in {'מצרכים','מרכיבים','רכיבים','ingredients'}:section='ingredients';continue
+        if heading in {'הכנה','אופן הכנה','אופן ההכנה','הוראות הכנה','הוראות','שלבים','instructions','method','directions'}:section='steps';continue
+        (ingredients if section=='ingredients' else instructions).append(line)
+    return ingredients,instructions
 
 
 class RecipeHTML(HTMLParser):
@@ -125,8 +163,10 @@ def import_recipe(body):
             parsed=urlsplit(body.url)
             if parsed.scheme not in ('https','http') or not parsed.hostname or parsed.username or parsed.password:
                 raise DomainError('RECIPE_IMPORT_FAILED','הקישור אינו תקין.',422)
-        return snapshot(body.title,body.url,[],body.text.splitlines(),'pasted')
+        ingredients,instructions=pasted_sections(body.text)
+        return snapshot(body.title,body.url,ingredients,instructions,'pasted')
     import httpx
+
     from app.model import tls_context
     url=allowed_url(body.url)
     try:

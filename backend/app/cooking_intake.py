@@ -258,6 +258,8 @@ def attach_intake(state):
         "recipe_status": "imported" if state.get('recipe_snapshot') else "supplied_unreviewed" if supplied else "authored" if authored else "missing",
         "recipe_search_url": "https://www.bbcgoodfood.com/search?" + urlencode({"q": query}),
     }
+    from app.dish_discovery import discovery
+    state['intake_guidance']['discovery']=discovery(state)
     from app.station_protocol import attach_station
 
     protocol = attach_station(state)

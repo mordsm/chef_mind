@@ -320,7 +320,7 @@ def build_protocol(
     elif current and current.get("instruction"):
         protocol["current_action"] = {"text": current["instruction"], "kind": "action"}
     if current and current.get("source") == "CHEF_AUTHORED:salad_pilot_v1":
-        from app.cooking_pilot import PRODUCE_SOURCE, PILOT_SOURCE
+        from app.cooking_pilot import PILOT_SOURCE, PRODUCE_SOURCE
         for value in (PILOT_SOURCE, PRODUCE_SOURCE):
             protocol["source_ids"].append(value)
             protocol["editorial_references"].append({"source_id": value, "usage": "editorial_pilot_and_safety_reference"})
@@ -384,6 +384,14 @@ def attach_station(state):
             )
             protocol["text"] = render_text(protocol)
             protocol["obsidian_markdown"] = obsidian_note(protocol, state["dish_title"])
+    from app.dish_discovery import discovery
+    acquisition=discovery(state)
+    if acquisition['safety_warning']:
+        protocol['current_action']={'kind':'safety','text':acquisition['safety_warning']}
+        protocol['blocks'][1]['text']=acquisition['safety_warning']
+        protocol['blocks'][1]['resources']=[{'title':'סיכוני מזון נא — FoodSafety.gov','url':acquisition['safety_source'],'scope':'מקור בטיחות כללי, לא אישור למתכון'}]
+    elif acquisition['needs_recipe'] and not state.get('context',{}).get('identified') and protocol.get('current_action',{}).get('kind')!='safety':
+        protocol['current_action']={'kind':'clarify','text':acquisition['request']}
     protocol["text"] = render_text(protocol)
     protocol["obsidian_markdown"] = obsidian_note(protocol, state["dish_title"])
     state["station_protocol"] = protocol

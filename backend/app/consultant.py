@@ -133,8 +133,15 @@ def apply_user_command(state, command, now, problem_rules=None, method_policy=No
 
     state = deepcopy(state)
     previous_message_count = len(state["messages"])
-    from app.cooking_pilot import timer_request, remember_request, ensure_salad_plan, salad_reply
-    from app.dish_plans import ensure_dish_plan, active_plan, plan_reply, completion_warning, clear_generated_plan, plan_temperature
+    from app.cooking_pilot import ensure_salad_plan, remember_request, salad_reply, timer_request
+    from app.dish_plans import (
+        active_plan,
+        clear_generated_plan,
+        completion_warning,
+        ensure_dish_plan,
+        plan_reply,
+        plan_temperature,
+    )
     if command.action in {"ask", "report"}:
         remember_request(state, command.message)
         requested_seconds = timer_request(command.message)
@@ -168,6 +175,9 @@ def apply_user_command(state, command, now, problem_rules=None, method_policy=No
     state["problem_options"] = options(state, rules)
     steps = state["custom_steps"]
     current = steps[state["current_step"]] if steps and state["current_step"] < len(steps) else None
+    from app.dish_discovery import raw_review_warning
+    if command.action in {'complete','answer'} and raw_review_warning(state):
+        raise DomainError('RAW_RECIPE_REVIEW_REQUIRED',raw_review_warning(state),422)
     if command.action == "personality":
         state["chefPersonality"] = command.chefPersonality
     elif command.action == "mode":
@@ -183,6 +193,7 @@ def apply_user_command(state, command, now, problem_rules=None, method_policy=No
             f"סיימת את העבודה על {state['dish_title']} לפי החלטתך.",
             f"נרשמו {state['report_count']} דיווחים ו־{len(state['completed_step_ids'])} פעולות שסימנת כהושלמו.",
         ]
+        if raw_review_warning(state):summary.append(raw_review_warning(state))
         if state["issues"]:
             summary.append("נושאים שעלו: " + ", ".join(state["issues"]) + ". לא דווח בהכרח שטופלו.")
             summary.append(

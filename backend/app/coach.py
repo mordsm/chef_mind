@@ -4,6 +4,7 @@ Starter recipes are authored instructional examples, not professionally kitchen-
 Timing is an advisory check-in interval. Food safety follows the cited government guidance.
 """
 
+import hashlib
 from copy import deepcopy
 from datetime import UTC, datetime
 from uuid import uuid4
@@ -13,13 +14,13 @@ from pydantic import Field
 from sqlalchemy import select
 
 from app.cooking_intake import IntakeFacts
-from app.recipe_import import RecipeSnapshot, RecipeImport, import_recipe
 from app.cooking_operations import OperationEvent
 from app.culinary_context import ContextTip, DishContext
 from app.db import CookingRecord
 from app.decision_table import DecisionQuestion
 from app.knowledge import DomainError, audit
 from app.knowledge_graph import audit_graph, graph
+from app.recipe_import import RecipeImport, RecipeSnapshot, import_recipe
 from app.schemas import StrictModel
 
 SAFETY = "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures"
@@ -544,8 +545,8 @@ def apply_command(previous, command, now=None, problem_rules=None, method_policy
 
 def install_coach_routes(app, principal, db, settings=None):
     from app.config import get_settings
-    from app.provider import ProviderMonitor
     from app.dish_recognition import recognize_dish
+    from app.provider import ProviderMonitor
     settings = settings or get_settings()
     recognition_monitor = ProviderMonitor(settings)
 
@@ -618,6 +619,15 @@ def install_coach_routes(app, principal, db, settings=None):
             attach_operations(journey)
         return {"journey": journey}
 
+    @app.get('/v1/coach/recipe-drafts')
+    def recipe_drafts(owner=Depends(principal), session=Depends(db)):
+        records=session.scalars(select(CookingRecord).where(
+            CookingRecord.owner_id==owner.user_id,
+            CookingRecord.state['kind'].as_string()=='recipe_draft',
+        ).order_by(CookingRecord.state['updated_at'].as_string().desc()).limit(100)).all()
+        return {'items':[record.state['recipe'] for record in records],
+                'status':'USER_REFERENCE_NOT_VALIDATED'}
+
     @app.post("/v1/coach/events")
     def event(body: CoachCommand, owner=Depends(principal), session=Depends(db)):
         record = session.scalar(
@@ -652,6 +662,19 @@ def install_coach_routes(app, principal, db, settings=None):
         record.revision = state["revision"]
         record.state = {"kind": "coach", "journey": state, "updated_at": datetime.now(UTC).isoformat()}
         record.decision = {"instruction": state["messages"][-1]["text"]}
+        if body.action=='attach_recipe':
+            recipe=state['recipe_snapshot']
+            draft_key='recipe_draft_'+hashlib.sha256(recipe['id'].encode()).hexdigest()
+            draft=session.scalar(select(CookingRecord).where(
+                CookingRecord.owner_id==owner.user_id,CookingRecord.cooking_id==draft_key))
+            if draft is None:
+                draft=CookingRecord(owner_id=owner.user_id,cooking_id=draft_key)
+                session.add(draft)
+            elif draft.state.get('kind')!='recipe_draft':
+                raise DomainError('STATE_CONFLICT','Recipe draft storage conflicts with another record',409)
+            draft.revision=1
+            draft.state={'kind':'recipe_draft','recipe':recipe,'updated_at':datetime.now(UTC).isoformat()}
+            draft.decision={'review_status':'USER_REFERENCE_NOT_VALIDATED'}
         audit(
             session,
             owner.user_id,

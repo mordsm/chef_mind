@@ -6,9 +6,17 @@
  function renderRecipeImport(){
    const state=mentor.state,source=$('intake-source');if(!source||!state)return;
    source.querySelector('summary').textContent='צרף מתכון שבחרתי';
-   const explanation=source.querySelector('p');if(explanation)explanation.textContent='בחרת מתכון באתר אחר? העתק את הקישור לכאן ולחץ על קליטה. אם לא ניתן לקרוא את האתר, הדבק רק את הוראות ההכנה — שלב בכל שורה. לאחר תצוגה מקדימה אפשר להוסיף את השלבים לתוכנית.';
-   const text=$('intake-recipe_text');if(text)text.placeholder='הוראות הכנה בלבד, שלב בכל שורה. שלבי המתכון לא יסומנו אוטומטית כבוצעו.';
-   const textLabel=source.querySelector('label[for="intake-recipe_text"]');if(textLabel)textLabel.textContent='הוראות המתכון — שלב בכל שורה';
+   const explanation=source.querySelector('p');if(explanation)explanation.textContent='הדבק מתכון לדוגמה עם מצרכים ואופן הכנה, או צרף קישור. אציג רכיבים, כמויות שנמצאו, ציוד ושלבים לבדיקה. מידע שלא מופיע במקור לא יושלם בניחוש. השמירה היא טיוטה אישית ואינה אישור בטיחות או הפעלה במאגר הידע.';
+   const text=$('intake-recipe_text');if(text){text.maxLength=20000;text.placeholder='מצרכים:\n200 גרם סלק\n1 כף שמן זית\nאופן הכנה:\nחותכים את הסלק לפרוסות על קרש חיתוך.\nמסדרים בצלחת ומתבלים.';}
+   const textLabel=source.querySelector('label[for="intake-recipe_text"]');if(textLabel)textLabel.textContent='המתכון לדוגמה — מצרכים ואופן הכנה';
+   const discovery=state.intake_guidance?.discovery;
+   if(discovery){
+     if(discovery.needs_recipe&&!state.context?.identified){source.open=true;source.parentElement.prepend(source);source.prepend(el('p',discovery.request));}
+     if(discovery.safety_warning){const warning=el('p',discovery.safety_warning);warning.id='recipe-safety-warning';warning.setAttribute('role','alert');source.before(warning);}
+     const search=el('a','אין לי מתכון — חפש דוגמה למנה ברשת');search.href=discovery.search_url;search.target='_blank';search.rel='noopener noreferrer';source.append(search);
+     const books=el('a','חיפוש ספרים שעוסקים במנה');books.href=discovery.book_search_url;books.target='_blank';books.rel='noopener noreferrer';source.append(el('br'),books,el('p','הקישורים פותחים חיפוש חיצוני. תוצאות לא נקראות או מאושרות אוטומטית.'));
+     for(const item of discovery.reading||[]){const link=el('a',item.title);link.href=item.url;link.target='_blank';link.rel='noopener noreferrer';const catalog=el('a','רשומת המתכון באינדקס הספרים');catalog.href=item.catalog_url;catalog.target='_blank';catalog.rel='noopener noreferrer';source.append(link,el('p',item.scope),catalog);}
+   }
    const titleLabel=el('label','שם המתכון החדש');const titleInput=el('input');titleInput.id='import-recipe-title';titleInput.value=state.recipe_snapshot?.title||state.dish_title;titleInput.maxLength=200;titleLabel.append(titleInput);source.append(titleLabel);
    const button=actionButton('import-selected-recipe','קלוט מתכון מקישור / מהוראות שהדבקתי',async()=>{
      const status=$('recipe-import-status');button.disabled=true;status.textContent='קורא את המתכון…';
@@ -16,11 +24,19 @@
        const response=await fetch('/v1/coach/recipe-import',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:$('intake-recipe_url').value.trim(),text:text.value.trim(),title:titleInput.value.trim()||state.dish_title})});
        const recipe=await response.json();if(!response.ok)throw new Error(recipe.message||'לא ניתן לקלוט את המתכון. אפשר להדביק את הוראות ההכנה.');
        const preview=$('recipe-import-preview');preview.replaceChildren(el('h4',recipe.title),el('p',`${recipe.steps.length} שלבי הכנה נקלטו. בדוק שהם שייכים למתכון שבחרת.`));
-       const steps=el('ol');for(const step of recipe.steps)steps.append(el('li',step.text));preview.append(steps);
-       const adopt=actionButton('adopt-imported-recipe',state.custom_steps.length?'השתמש בשלבי המתכון במקום התוכנית הנוכחית':'הוסף את שלבי המתכון למנה שלי',async()=>{adopt.disabled=true;const result=await coachCommand('attach_recipe',{recipe_snapshot:recipe});if(result){supportDrafts.delete(state.id);renderCoach();}else adopt.disabled=false;});preview.append(adopt);status.textContent='המתכון נקלט לתצוגה מקדימה. אשר להוספת השלבים.';
+       preview.append(el('h4','רכיבים וכמויות כפי שנמצאו במקור'));const ingredients=el('ul');for(const item of recipe.ingredient_details||[])ingredients.append(el('li',item.raw+(item.quantity==='UNKNOWN'?' — הכמות לא זוהתה':'')));preview.append(ingredients,el('p','ציוד שצוין: '+((recipe.equipment||[]).join(', ')||'לא זוהה')));
+       for(const gap of recipe.missing_details||[])preview.append(el('p',gap));
+       const steps=el('ol');for(const step of recipe.steps)steps.append(el('li',step.text+(step.time_text?' (זמן מהמקור: '+step.time_text+')':'')));preview.append(steps,el('p','בדוק את הפירוק. לתיקון, ערוך את הטקסט או הקישור וקלוט שוב.'));
+       const adopt=actionButton('adopt-imported-recipe','בדקתי — שמור טיוטה והשתמש במתכון',async()=>{adopt.disabled=true;const result=await coachCommand('attach_recipe',{recipe_snapshot:recipe});if(result){
+         let saved=identityUser?'הטיוטה נשמרה בחשבון שלך ובמנה.':'הטיוטה נשמרה במכשיר הזה ובמנה; היא לא סונכרנה לחשבון.';
+         if(!identityUser){try{const recipes=JSON.parse(localStorage.getItem('chef-recipe-drafts-v1')||'[]');localStorage.setItem('chef-recipe-drafts-v1',JSON.stringify([recipe,...recipes.filter(item=>item.id!==recipe.id)].slice(0,30)));}catch{saved='המתכון צורף למנה, אך שמירת ספריית הטיוטות במכשיר נכשלה.';}}
+         supportDrafts.delete(state.id);renderCoach();const notice=el('p',saved);notice.setAttribute('role','status');$('cooking-intake').prepend(notice);
+       }else adopt.disabled=false;});preview.append(adopt);status.textContent='המתכון נותח לתצוגה מקדימה. טרם נשמר; אשר את הפירוק לשמירת טיוטה.';
      }catch(error){status.textContent=error.message;}finally{button.disabled=false;}
    });
    const status=el('p');status.id='recipe-import-status';status.setAttribute('role','status');const preview=el('section');preview.id='recipe-import-preview';source.append(button,status,preview);
+   const library=el('details');library.id='recipe-draft-library';library.append(el('summary','הטיוטות ששמרתי — לשימוש חוזר'));source.append(library);
+   library.addEventListener('toggle',async()=>{if(!library.open||library.dataset.loaded)return;try{const recipes=identityUser?(await api('/v1/coach/recipe-drafts')).items:JSON.parse(localStorage.getItem('chef-recipe-drafts-v1')||'[]');if(!library.isConnected)return;library.dataset.loaded='1';if(!recipes.length)library.append(el('p','עדיין לא נשמרו טיוטות.'));for(const recipe of recipes)library.append(actionButton('use-draft-'+recipe.id,recipe.title+' — טיוטה אישית',()=>coachCommand('attach_recipe',{recipe_snapshot:recipe})));}catch{library.append(el('p','לא ניתן לטעון את הטיוטות כרגע. אפשר לנסות שוב.'));}});
    if(state.recipe_snapshot){const recipe=state.recipe_snapshot,attached=el('details','','attached-recipe');attached.id='attached-recipe';attached.append(el('summary','המתכון שלי: '+recipe.title));if(recipe.url){const link=el('a','פתח את המתכון המקורי');link.href=recipe.url;link.target='_blank';link.rel='noopener noreferrer';attached.append(link);}if(recipe.ingredients.length){attached.append(el('h4','מצרכים כפי שנקלטו'));const ingredients=el('ul');for(const item of recipe.ingredients)ingredients.append(el('li',item));attached.append(ingredients);}const steps=el('ol');for(const step of recipe.steps)steps.append(el('li',step.text));attached.append(steps);$('cooking-intake').prepend(attached);}
    sendContext();
  }
