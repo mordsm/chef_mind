@@ -49,10 +49,10 @@ def main(output,live_url=None):
                 expect(page.locator('#recipe-import-preview ol li')).to_have_count(2)
                 assert page.evaluate('mentor.state.recipe_snapshot === null')
                 page.locator('#adopt-imported-recipe').click()
-                page.wait_for_function('mentor.state.recipe_snapshot?.ingredients.length === 3')
+                page.wait_for_function('() => mentor.state.recipe_snapshot?.ingredients.length === 3')
                 assert page.evaluate('mentor.state.completed_step_ids.length')==0
                 page.reload()
-                page.wait_for_function('mentor.state.recipe_snapshot?.ingredients.length === 3')
+                page.wait_for_function('() => mentor.state.recipe_snapshot?.ingredients.length === 3')
                 expect(page.locator('#attached-recipe')).to_contain_text('קרפצ׳יו סלק')
                 source=page.locator('#intake-source')
                 if not source.evaluate('node=>node.open'):source.locator(':scope > summary').click()
