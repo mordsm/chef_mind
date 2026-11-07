@@ -98,13 +98,16 @@ def main(baseline, output):
             browser = playwright.chromium.launch(channel="msedge", headless=True)
             try:
                 for width in (1440, 390):
-                    page = browser.new_page(viewport={"width": width, "height": 1000})
+                    # This TestClient harness owns every request. Real SW/offline
+                    # behavior is covered by check_action_log_browser.py.
+                    page = browser.new_page(viewport={"width": width, "height": 1000}, service_workers="block")
                     page.on("pageerror", lambda error: errors.append(str(error)))
-                    offline = {"enabled": False}
+                    offline = {"enabled": False, "reporter_blocked": False}
 
                     def serve(route, _request, network=offline):
                         request = route.request
-                        if urlsplit(request.url).netloc != "127.0.0.1:8800" or network["enabled"]:
+                        if (urlsplit(request.url).netloc != "127.0.0.1:8800" or network["enabled"]
+                                or (network["reporter_blocked"] and urlsplit(request.url).path == "/report/")):
                             route.abort()
                             return
                         response = client.request(
@@ -158,9 +161,20 @@ def main(baseline, output):
                     page.reload()
                     page.wait_for_function("() => mentor.state?.custom_steps?.length === 4")
                     page.locator("#mode-live").click()
+                    page.locator('#ux-report-tools > summary').click()
+                    expect(page.locator('#report-load-status')).to_have_text('יומן הפעולות מוכן לדיווח.')
+                    offline['reporter_blocked'] = True
+                    page.evaluate("() => {const frame=window.chefReportFrame;reporterStatus(frame);frame.src=frame.src;}")
+                    expect(page.locator('#report-load-retry')).to_be_visible(timeout=15000)
+                    expect(page.locator('#report-load-status')).to_contain_text('עדיין אינו מוכן')
+                    offline['reporter_blocked'] = False
+                    page.locator('#report-load-retry').click()
+                    expect(page.locator('#report-load-status')).to_have_text('יומן הפעולות מוכן לדיווח.')
+                    expect(page.locator('#report-load-retry')).to_be_hidden()
                     stage = page.locator("#cooking-live-stage")
-                    expect(stage.locator(".station-full-protocol")).not_to_have_attribute("open", "")
-                    expect(stage.locator(".station-block")).to_have_count(6)
+                    reference = page.locator('#ux-cooking-reference')
+                    expect(reference.locator(".station-full-protocol")).not_to_have_attribute("open", "")
+                    expect(reference.locator(".station-block")).to_have_count(6)
                     expect(stage.locator(".station-current-action")).to_be_visible()
                     await_command = "async message => { const state=await coachCommand('ask',{message}); if(!state)throw Error('command failed'); return state; }"
                     page.evaluate(await_command, "הרוטב חמוץ מדי והסלט מתחיל להוציא מים")
@@ -199,7 +213,7 @@ def main(baseline, output):
                 for name, initial_state in full_plans:
                     if name == "salad":
                         continue
-                    page = browser.new_page(viewport={"width": 390, "height": 1000})
+                    page = browser.new_page(viewport={"width": 390, "height": 1000}, service_workers="block")
                     page.on("pageerror", lambda error: errors.append(str(error)))
                     page.route("**/*", serve)
                     page.goto("http://127.0.0.1:8800/")
@@ -235,9 +249,10 @@ def main(baseline, output):
         "refresh_memory": True,
         "offline_typed_text": True,
         "built_in_shakshuka": True,
+        "embedded_reporter_ready_timeout_retry": True,
         "physical_cooking_and_voice": "NOT_VERIFIED",
         "remaining": [
-            "CM-007",
+            "CM-007 live loading verification",
             "CM-013",
             "Authorized live retrieval verification",
         ],

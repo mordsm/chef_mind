@@ -1,0 +1,49 @@
+{
+  "date": "2026-11-07",
+  "branch": "fix/audit-followup-20261107",
+  "starting_commit": "69559bb98ef42e699e1e5caeba086827eed4487b",
+  "initial_worktree": "clean",
+  "original_checkout": "C:/workspace/chef_mind; master; clean; untouched",
+  "baseline_path": "C:\\workspace\\.runtime\\chef-audit-20261105",
+  "baseline_sha256": {
+    "REPORT_HE.md": "a9050ffd639f3f0177761f355fb4b5f9b646992457ab58ec90370d499fd643bf",
+    "findings.json": "38faa75fce532d2f093013b1d46fb517f7e1e5f9cc5845ac67f9008f03849833",
+    "TRANSCRIPTS_HE.md": "1949ac1befe430f1cd0517a14854989923d71eeb2140ef7de86d27c628a1fad4"
+  },
+  "production_deployed": false,
+  "findings": [
+    {
+      "id": "CM-007",
+      "status": "locally_verified_live_open",
+      "scope": "Embedded reporter loading status, 10-second readiness timeout and explicit retry. Readiness requires authenticated-origin/current-frame app message, not document load.",
+      "live_verified": false
+    },
+    {
+      "id": "CM-013",
+      "status": "live_reproduced_open_for_fix",
+      "scope": "Live desktop/mobile: romaine steaming, chicken breast oven roasting and sea bream simmering blocked with broad texture reasons. Spinach steaming accepted. See LIVE_VERIFICATION_20261107_HE.md."
+    }
+  ],
+  "remaining": [
+    "Authorized live retrieval comparison",
+    "Physical microphone test",
+    "Physical cooking validation"
+  ],
+  "checks": {
+    "python_suite": {
+      "passed": 350,
+      "skipped": 4,
+      "warning": "Starlette TestClient/httpx deprecation"
+    },
+    "node_tests": {
+      "passed": 6
+    },
+    "station_glossary_desktop_mobile": "passed",
+    "action_log_http_offline_sync_timers": "passed",
+    "ruff_and_js_syntax": "passed",
+    "six_scenario_browser_replay": "passed; desktop/mobile readiness-timeout-retry, real timer, refresh, offline text, shakshuka, all six plans",
+    "service_worker_scope": "Blocked only in TestClient routing harness; real SW checked separately in HTTP action-log browser test"
+  },
+  "artifacts": "C:/workspace/.runtime/chef-followup-20261107/summary.json",
+  "baseline_unchanged_verified": true
+}

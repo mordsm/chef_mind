@@ -56,3 +56,5 @@ body.chef-experience::before{content:"";position:fixed;inset:0;z-index:-1;pointe
 .chef-experience .ux-cooking-reference .cooking-stepper{display:block!important;padding-inline-start:24px}
 .chef-experience .ux-cooking-reference .cooking-stepper li{margin-bottom:8px;line-height:1.6}
 @media(min-width:1100px){.chef-experience .cooking-live-stage>.cooking-stepper{display:none!important}}
+/* Loading feedback remains visible when the action journal is expanded. */
+#inline-action-reporter > #report-load-status{display:block}

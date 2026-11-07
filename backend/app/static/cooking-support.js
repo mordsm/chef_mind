@@ -2,6 +2,42 @@
 // IDs and responses come from the server's finite operation catalog.
 const supportDrafts=new Map();
 let operationSearch='',operationGroup='',operationOpen=false;
+let reporterLoadTimer;
+function reporterStatus(frame,ready=false){
+ if(frame!==window.chefReportFrame)return;
+ clearTimeout(reporterLoadTimer);
+ const reporter=$('inline-action-reporter'),status=$('report-load-status'),retry=$('report-load-retry');
+ reporter.setAttribute('aria-busy',String(!ready));
+ status.textContent=ready?'יומן הפעולות מוכן לדיווח.':'טוען את יומן הפעולות…';
+ retry.hidden=true;
+ if(!ready)reporterLoadTimer=setTimeout(()=>{
+   if(frame!==window.chefReportFrame)return;
+   reporter.setAttribute('aria-busy','false');
+   status.textContent='יומן הפעולות עדיין אינו מוכן. אפשר לנסות שוב או לפתוח את היומן בחלון נפרד.';
+   retry.hidden=false;
+ },10000);
+}
+function mountReporter(state){
+ let reporter=$('inline-action-reporter');
+ if(!reporter){
+   reporter=el('section','','inline-action-reporter');reporter.id='inline-action-reporter';
+   const status=el('p');status.id='report-load-status';status.setAttribute('role','status');status.setAttribute('aria-live','polite');
+   const retry=el('button','נסה לטעון את היומן שוב');retry.id='report-load-retry';retry.type='button';retry.hidden=true;
+   retry.addEventListener('click',()=>{const frame=window.chefReportFrame;if(frame){reporterStatus(frame);frame.src=frame.src;}});
+   reporter.append(el('h3','מה עשית עכשיו?'),el('p','בחר פעולה. למשל, לחיצה על בישול תפתח בחירת חום, זמן וכלי.'),status,retry);
+   companionHeading.insertAdjacentElement('afterend',reporter);
+ }
+ reporter.hidden=false;
+ let frame=window.chefReportFrame;
+ if(!frame||frame.dataset.cookingId!==state.id){
+   if(frame)frame.remove();
+   frame=el('iframe');frame.id='action-report-frame';frame.title='דיווח פעולות בישול';
+   frame.src='/report/?'+new URLSearchParams({cooking_id:state.id,recipe_id:state.recipe_id,server_link:identityUser?'1':'0'});
+   frame.dataset.cookingId=state.id;frame.height='600';window.chefReportFrame=frame;
+   // A document load does not mean IndexedDB and the action catalog are ready.
+   reporterStatus(frame);reporter.append(frame);
+ }
+}
 const intakeLabels={family:'משפחת המנה',protein:'סוג הבשר',cut:'נתח, גודל וחיתוך',quantity:'כמות ויחידות',goal:'התוצאה הרצויה',equipment:'כלי הבישול',method:'שיטת ההכנה',recipe_url:'קישור למתכון',recipe_text:'המתכון או תיאור מנה דומה'};
 const intakeChoices={family:{meat:'בשר ועוף',fish:'דגים',vegetables:'ירקות',starch:'אורז, פסטה ודגנים',legumes:'קטניות',eggs:'ביצים',soup:'מרקים ותבשילים',other:'אחר'},protein:{chicken:'עוף',turkey:'הודו',beef:'בקר',other:'אחר'},goal:{sauce:'תבשיל ברוטב',brown:'השחמה',soft:'רך',crisp:'פריך',other:'אחר'},equipment:{pot:'סיר רגיל',pan:'מחבת',oven:'תנור',steamer:'אידוי',pressure:'סיר לחץ',other:'אחר'}};
 quickStarts.append(actionButton('start-by-family','עוד אין מנה — נבחר לפי משפחה',()=>coachCommand('start_custom',{dish_title:'מנה לבחירה',method:'',ingredients:[],mode:roleMode.value}),'secondary'));
@@ -10,7 +46,7 @@ function renderCookingSupport(state){
  let logLink=$('open-action-log');if(!logLink){logLink=el('a','דיווח פעולות בזמן אמת');logLink.id='open-action-log';logLink.target='_blank';logLink.rel='noopener';userToolbar.append(logLink);}logLink.href='/report/?'+new URLSearchParams({cooking_id:state.id,recipe_id:state.recipe_id});
  const info=state.intake_guidance;if(!info)return;
  const active=state.status==='active';
- if(active){let reporter=$('inline-action-reporter');if(!reporter){reporter=el('section','','inline-action-reporter');reporter.id='inline-action-reporter';reporter.append(el('h3','מה עשית עכשיו?'),el('p','בחר פעולה. למשל, לחיצה על בישול תפתח בחירת חום, זמן וכלי.'));companionHeading.insertAdjacentElement('afterend',reporter);}reporter.hidden=false;let frame=window.chefReportFrame;if(!frame||frame.dataset.cookingId!==state.id){if(frame)frame.remove();frame=el('iframe');frame.id='action-report-frame';frame.title='דיווח פעולות בישול';frame.src='/report/?'+new URLSearchParams({cooking_id:state.id,recipe_id:state.recipe_id,server_link:identityUser?'1':'0'});frame.dataset.cookingId=state.id;frame.height='600';window.chefReportFrame=frame;reporter.append(frame);}}
+ if(active)mountReporter(state);
  const section=el('section','','cooking-intake');section.id='cooking-intake';section.append(el('h3','פרטי המנה וההכנה'),el('p',info.family_label));
  if(info.defaults?.temperature){
    const d=info.defaults,recommendation=el('section','','cooking-defaults');
@@ -83,7 +119,7 @@ function renderCookingSupport(state){
  if(state.operation_gaps?.length){const list=el('ul');for(const item of state.operation_gaps)list.append(el('li',item.title+' — ממתין להוספת הוראות ובדיקות'));missing.append(list);}box.append(missing);
  journey.append(box);
 }
-window.addEventListener('message',event=>{const frame=window.chefReportFrame;if(event.origin!==location.origin||!frame||event.source!==frame.contentWindow)return;if(event.data?.type==='chef-report-ready'&&identityUser&&token)frame.contentWindow.postMessage({type:'chef-report-auth',token},location.origin);if(event.data?.type==='chef-report-height'&&Number.isFinite(event.data.height))frame.height=String(Math.min(6000,Math.max(400,event.data.height)));});
+window.addEventListener('message',event=>{const frame=window.chefReportFrame;if(event.origin!==location.origin||!frame||event.source!==frame.contentWindow)return;if(event.data?.type==='chef-report-ready'){reporterStatus(frame,true);if(identityUser&&token)frame.contentWindow.postMessage({type:'chef-report-auth',token},location.origin);}if(event.data?.type==='chef-report-height'&&Number.isFinite(event.data.height))frame.height=String(Math.min(6000,Math.max(400,event.data.height)));});
 document.addEventListener('chef-auth-changed',()=>{const frame=window.chefReportFrame;if(frame)frame.contentWindow.postMessage(identityUser&&token?{type:'chef-report-auth',token}:{type:'chef-report-logout'},location.origin);});
 const renderBeforeReportPanel=renderCoach;renderCoach=function(){renderBeforeReportPanel();const reporter=$('inline-action-reporter');if(reporter)reporter.hidden=mentor.state?.workflow!=='user'||mentor.state.status!=='active';};
 renderCoach();
