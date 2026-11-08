@@ -27,7 +27,7 @@ def local_answer(settings,model,question,state):
         raise OSError('Ollama could not start')
     payload={'question':question,'dish':state['dish_title'],'ingredients':state.get('ingredients',[]),
              'allergies':state.get('allergies',[]),'forbid_meat_dairy':state.get('forbid_meat_dairy',True),
-             'recipe':state.get('recipe_snapshot'),'reported_changes':state.get('cooking_memory',{}),
+             'reported_changes':state.get('cooking_memory',{}),
              'current_step':state.get('custom_steps',[])[state['current_step']] if state.get('custom_steps') and state['current_step']<len(state['custom_steps']) else None,
              'safety_notice':raw_review_warning(state),'safety_hold':state.get('safety_hold',False)}
     messages=[{'role':'system','content':PROMPT},{'role':'user','content':json.dumps(payload,ensure_ascii=False)[:24000]}]

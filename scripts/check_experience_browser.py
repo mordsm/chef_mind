@@ -151,7 +151,8 @@ def main(output, live_url=None):
                     checked.append({"width": width, "dish": key, "steps": count})
                 page.close()
         finally:
-            (output/'diagnostics.json').write_text(json.dumps({'checks':checked,'errors':errors,'failed_requests':failed_requests},indent=2),encoding='utf-8')
+            state = page.evaluate('() => ({state:mentor.state,busy:mentor.busy,notice:coachNotice.textContent})') if sys.exc_info()[0] else None
+            (output/'diagnostics.json').write_text(json.dumps({'checks':checked,'errors':errors,'failed_requests':failed_requests,'state':state},indent=2),encoding='utf-8')
             browser.close()
     assert not errors, errors
     report = {
