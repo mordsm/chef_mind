@@ -27,7 +27,7 @@ class Settings(BaseSettings):
     model_max_output_tokens: int = Field(default=400, ge=100, le=2000)
     model_calls_per_minute: int = Field(default=30, ge=1, le=1200)
     model_user_calls_per_minute: int = Field(default=10, ge=1, le=1200)
-    assistant_default_provider: Literal['rules','local','openai'] = 'openai'
+    assistant_default_provider: Literal['rules','local','openai'] = 'local'
     assistant_local_model: str = 'phi4-mini:latest'
     assistant_timeout_seconds: float = Field(default=40,ge=1,le=60)
     assistant_max_output_tokens: int = Field(default=1200,ge=100,le=2000)

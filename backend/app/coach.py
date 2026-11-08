@@ -557,7 +557,10 @@ def install_coach_routes(app, principal, db, settings=None):
 
     @app.get('/v1/coach/assistant/options')
     def assistant_options():
+        from app.ollama_service import ensure_running
+        local_ready = ensure_running()
         return {'default_provider':settings.assistant_default_provider,
+                'local_ready':local_ready,
                 'local_model':settings.assistant_local_model,'openai_model':settings.model_name,
                 'openai_models':settings.assistant_openai_models or [settings.model_name],
                 'openai_configured':bool(settings.openai_api_key),'external_consent_required':True}

@@ -1,6 +1,6 @@
 'use strict';
 (() => {
- let options={default_provider:'openai',local_model:'phi4-mini:latest',openai_model:'',openai_configured:false},allowExternal=false;
+ let options={default_provider:'local',local_model:'phi4-mini:latest',openai_model:'',openai_configured:false},allowExternal=false;
  let preference={};try{preference=JSON.parse(localStorage.getItem('chef-assistant-preference-v1')||'{}');}catch{}
  function save(){try{localStorage.setItem('chef-assistant-preference-v1',JSON.stringify(preference));}catch{}}
  window.chefAssistantCommand=()=>({assistant_provider:preference.provider||options.default_provider,assistant_model:preference.model||'',allow_external_assistant:!!$('assistant-external-consent')?.checked});

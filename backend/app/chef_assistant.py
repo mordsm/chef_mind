@@ -22,6 +22,9 @@ You cannot change steps, mark them done, activate timers, or operate tools.'''
 
 
 def local_answer(settings,model,question,state):
+    from app.ollama_service import ensure_running
+    if not ensure_running():
+        raise OSError('Ollama could not start')
     payload={'question':question,'dish':state['dish_title'],'ingredients':state.get('ingredients',[]),
              'allergies':state.get('allergies',[]),'forbid_meat_dairy':state.get('forbid_meat_dairy',True),
              'recipe':state.get('recipe_snapshot'),'reported_changes':state.get('cooking_memory',{}),
