@@ -68,3 +68,8 @@ body.chef-experience::before{content:"";position:fixed;inset:0;z-index:-1;pointe
 .unknown-dish-onboarding textarea{min-height:160px}
 .unknown-dish-onboarding .recipe-other-options{margin-top:16px}
 .needs-recipe .coach-workspace .station-current-action,.needs-recipe #mode-live{display:none!important}
+.chef-assistant-settings{margin:12px 0;padding:12px;border:1px solid #c9d6cd;border-radius:10px}
+.chef-assistant-settings select,.chef-assistant-settings input:not([type=checkbox]){width:100%;box-sizing:border-box;margin:6px 0}
+.chef-assistant-settings label{display:block;font-size:14px;line-height:1.6}
+.chef-assistant-reply{padding:16px;background:#eff5ef;border-radius:12px;white-space:pre-line}
+.voice-explanation{white-space:pre-line}

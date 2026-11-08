@@ -33,6 +33,9 @@ def main(output, live_url=None):
         try:
             for width in (1440, 390):
                 page = browser.new_page(viewport={"width": width, "height": 1000})
+                # Fixed-plan regression deliberately uses the deterministic advisor;
+                # conversational providers have separate consent/routing acceptance.
+                page.add_init_script("localStorage.setItem('chef-assistant-preference-v1',JSON.stringify({provider:'rules',model:''}))")
                 page.on("pageerror", lambda error: errors.append(str(error)))
                 page.on('response',lambda response: failed_requests.append({'url':response.url,'status':response.status}) if response.status>=400 else None)
                 page.on('requestfailed',lambda request: failed_requests.append({'url':request.url,'failure':request.failure}))

@@ -30,4 +30,4 @@ def discovery(state):
     return {'needs_recipe':needs,'request':'עדיין אין לי תוכנית מלאה למנה הזו. הדבק מתכון לדוגמה עם כותרות ״מצרכים״ ו״אופן הכנה״, או צרף קישור. אציג את הפירוק לבדיקה לפני השמירה.',
             'safety_warning':raw_review_warning(state),'safety_source':SAFETY_URL,'reading':reading,
             'search_url':'https://www.google.com/search?'+urlencode({'q':query}),
-            'book_search_url':'https://www.google.com/search?'+urlencode({'q':title+' cookbook recipe book'})}
+            'book_search_url':'https://books.google.com/books?'+urlencode({'q':title,'tbm':'bks'})}

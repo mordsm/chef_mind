@@ -4,6 +4,7 @@ import json
 import re
 from html import unescape
 from html.parser import HTMLParser
+from typing import Literal
 from urllib.parse import urljoin, urlsplit
 
 from pydantic import Field, field_validator
@@ -12,7 +13,8 @@ from app.knowledge import DomainError
 from app.schemas import StrictModel
 
 HOSTS={'mako.co.il','www.mako.co.il','www.hashulchan.co.il','hashulchan.co.il',
-       'imaot.co.il','www.imaot.co.il','food.walla.co.il','www.bbcgoodfood.com'}
+       'imaot.co.il','www.imaot.co.il','food.walla.co.il','www.bbcgoodfood.com',
+       'foodsdictionary.co.il','www.foodsdictionary.co.il'}
 
 
 class RecipeStep(StrictModel):
@@ -49,6 +51,7 @@ class RecipeImport(StrictModel):
     url: str = Field(default='',max_length=2000)
     text: str = Field(default='',max_length=20000)
     title: str = Field(default='המתכון שבחרתי',max_length=200)
+    mode: Literal['auto','url','text'] = 'auto'
 
 
 def clean(value):
@@ -78,8 +81,10 @@ def snapshot(title,url,ingredients,instructions,acquisition):
     details=[]
     for item in ingredients:
         match=re.match(r'^(\d+(?:[./]\d+)?(?:\s+\d+/\d+)?)\s*(גרם|קילוגרם|קילו|ק״ג|מ״ל|ליטר|כפות|כף|כפיות|כפית|כוסות|כוס|g|kg|ml|tbsp|tsp)\s+(.+)$',item,re.IGNORECASE)
-        details.append({'raw':item,'quantity':match[1] if match else 'UNKNOWN',
-                        'unit':match[2] if match else 'UNKNOWN','name':match[3] if match else item})
+        reverse=re.match(r'^(.+?)\s+-\s+(\d+(?:[./]\d+)?)\s+(גרם|קילו|כפות|כף|כפיות|כפית|כוסות|כוס)(?:\s|$)',item)
+        details.append({'raw':item,'quantity':match[1] if match else reverse[2] if reverse else 'UNKNOWN',
+                        'unit':match[2] if match else reverse[3] if reverse else 'UNKNOWN',
+                        'name':match[3] if match else reverse[1] if reverse else item})
     text=' '.join(instructions)
     equipment=[tool for tool in ['סכין','קרש חיתוך','קערה','צלחת','סיר','מחבת','תנור','מדחום'] if tool in text]
     missing=[]
@@ -128,7 +133,9 @@ def recipe_nodes(value):
 
 
 def instruction_text(value):
-    if isinstance(value,str):return [value]
+    if isinstance(value,str):
+        lines=re.sub(r'</?br\s*/?>','\n',value,flags=re.IGNORECASE)
+        return [re.sub(r'^\d+[.)]\s*','',part).strip() for part in re.split(r'\n+|(?<=\s)(?=\d+[.)]\s)',lines) if clean(part)]
     if isinstance(value,list):return [text for item in value for text in instruction_text(item)]
     if isinstance(value,dict):
         types=value.get('@type',[]);types=[types] if isinstance(types,str) else types
@@ -143,8 +150,29 @@ def from_html(html,url):
         except ValueError:continue
         for recipe in recipe_nodes(data):
             instructions=instruction_text(recipe.get('recipeInstructions',[]))
-            if instructions:return snapshot(recipe.get('name','המתכון שבחרתי'),url,recipe.get('recipeIngredient',[]),instructions,'structured_web')
+            if instructions:
+                ingredients=recipe.get('recipeIngredient',[])
+                if urlsplit(url).hostname in {'foodsdictionary.co.il','www.foodsdictionary.co.il'}:
+                    products=FoodDictionaryIngredients();products.feed(html)
+                    ingredients=products.items or ingredients
+                return snapshot(recipe.get('name','המתכון שבחרתי'),url,ingredients,instructions,'structured_web')
     raise DomainError('RECIPE_IMPORT_FAILED','האתר לא סיפק הוראות בפורמט שניתן לקלוט. הדבק את הוראות ההכנה, שלב בכל שורה.',422)
+
+
+class FoodDictionaryIngredients(HTMLParser):
+    """Visible recipe ingredient rows, including amounts absent from JSON-LD."""
+    def __init__(self):super().__init__();self.inside=False;self.parts=[];self.items=[]
+    def handle_starttag(self,tag,attrs):
+        classes=dict(attrs).get('class','').split()
+        if tag=='li' and 'list-group-item' in classes:
+            self.inside='sub-title' not in classes;self.parts=[]
+    def handle_data(self,data):
+        if self.inside:self.parts.append(data)
+    def handle_endtag(self,tag):
+        if tag=='li' and self.inside:
+            value=' '.join(re.sub(r'[\ue000-\uf8ff]','',' '.join(self.parts)).split())
+            if value:self.items.append(value)
+            self.inside=False
 
 
 def allowed_url(url):
@@ -158,7 +186,9 @@ def allowed_url(url):
 
 
 def import_recipe(body):
-    if body.text.strip():
+    if body.mode=='auto' and body.url.strip() and body.text.strip():
+        raise DomainError('RECIPE_SOURCE_AMBIGUOUS','בחר קליטה מהקישור או ניתוח הטקסט המודבק.',422)
+    if body.mode=='text' or (body.mode=='auto' and body.text.strip()):
         if body.url:
             parsed=urlsplit(body.url)
             if parsed.scheme not in ('https','http') or not parsed.hostname or parsed.username or parsed.password:
@@ -180,7 +210,7 @@ def import_recipe(body):
                         size+=len(part)
                         if size>2_000_000:raise ValueError('Recipe page too large')
                         parts.append(part)
-                    return from_html(b''.join(parts).decode('utf-8',errors='replace'),url)
+                    return from_html(b''.join(parts).decode(response.encoding or 'utf-8',errors='replace'),url)
     except DomainError:raise
     except (httpx.HTTPError,ValueError,OSError):pass
     raise DomainError('RECIPE_IMPORT_FAILED','לא ניתן לקרוא את האתר כרגע. אפשר להדביק את הוראות ההכנה כאן במקום הקישור.',422)

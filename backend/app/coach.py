@@ -307,6 +307,9 @@ class CoachCommand(StrictModel):
     recipe_snapshot: RecipeSnapshot | None = None
     operation_id: str = Field(default="", max_length=80)
     outcome_id: str = Field(default="", max_length=80)
+    assistant_provider: str = Field(default='rules',pattern='^(rules|local|openai)$')
+    assistant_model: str = Field(default='',max_length=100,pattern=r'^[a-zA-Z0-9_.:/-]*$')
+    allow_external_assistant: bool = False
 
 
 class JourneyState(StrictModel):
@@ -361,6 +364,7 @@ class JourneyState(StrictModel):
     cooking_memory: dict[str, str] = Field(default_factory=dict, max_length=20)
     dish_identity: dict = Field(default_factory=dict)
     recipe_snapshot: RecipeSnapshot | None = None
+    assistant_reply: dict = Field(default_factory=dict)
     selected_operation_id: str = Field(default="", max_length=80)
     operation_catalog: list[dict] = Field(default_factory=list, max_length=30)
     operation_events: list[OperationEvent] = Field(default_factory=list, max_length=50)
@@ -549,6 +553,14 @@ def install_coach_routes(app, principal, db, settings=None):
     from app.provider import ProviderMonitor
     settings = settings or get_settings()
     recognition_monitor = ProviderMonitor(settings)
+    assistant_monitor = ProviderMonitor(settings)
+
+    @app.get('/v1/coach/assistant/options')
+    def assistant_options():
+        return {'default_provider':settings.assistant_default_provider,
+                'local_model':settings.assistant_local_model,'openai_model':settings.model_name,
+                'openai_models':settings.assistant_openai_models or [settings.model_name],
+                'openai_configured':bool(settings.openai_api_key),'external_consent_required':True}
 
     @app.post('/v1/coach/recipe-import')
     def preview_recipe(body: RecipeImport):
@@ -583,8 +595,10 @@ def install_coach_routes(app, principal, db, settings=None):
 
     @app.post("/v1/coach/preview")
     def preview(body: PreviewRequest):
-        return apply_command(body.state.model_dump() if body.state else None, body.command,
-                             recognition=recognize(body.command, 'guest'))
+        from app.chef_assistant import answer_question
+        state=apply_command(body.state.model_dump() if body.state else None, body.command,
+                            recognition=recognize(body.command, 'guest'))
+        return answer_question(state,body.command,settings,assistant_monitor,'guest')
 
     @app.get("/v1/coach/current")
     def current(owner=Depends(principal), session=Depends(db)):
@@ -654,6 +668,8 @@ def install_coach_routes(app, principal, db, settings=None):
             problem_rules=effective_rules(session, owner.user_id)["rules"],
             method_policy=effective_policy(session, owner.user_id)["policy"],
         )
+        from app.chef_assistant import answer_question
+        state=answer_question(state,body,settings,assistant_monitor,owner.user_id)
         if body.action in ("start", "start_custom"):
             record = CookingRecord(owner_id=owner.user_id, cooking_id=state["id"])
             session.add(record)
