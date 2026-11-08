@@ -1,6 +1,7 @@
 'use strict';
 // A user reviews the source snapshot before adopting its instructions.
 (() => {
+ let lastPromptJourney=null;
  function recipeContext(){const state=mentor.state,recipe=state?.recipe_snapshot;const current=selectedStep();return {type:'chef-recipe-context',recipe:recipe||null,defaults:recipe?null:state?.intake_guidance?.defaults||null,step_id:current?.id||'',legacy_timer:state&&(state.timer_deadline||state.paused_remaining!==null)?{deadline:state.timer_deadline,paused:state.status==='paused',remaining:state.paused_remaining}:null};}
  function sendContext(){const frame=window.chefReportFrame;if(frame)frame.contentWindow.postMessage(recipeContext(),location.origin);}
  function renderRecipeImport(){
@@ -11,7 +12,6 @@
    const textLabel=source.querySelector('label[for="intake-recipe_text"]');if(textLabel)textLabel.textContent='המתכון לדוגמה — מצרכים ואופן הכנה';
    const discovery=state.intake_guidance?.discovery;
    if(discovery){
-     if(discovery.needs_recipe&&!state.context?.identified){source.open=true;source.parentElement.prepend(source);source.prepend(el('p',discovery.request));}
      if(discovery.safety_warning){const warning=el('p',discovery.safety_warning);warning.id='recipe-safety-warning';warning.setAttribute('role','alert');source.before(warning);}
      const search=el('a','אין לי מתכון — חפש דוגמה למנה ברשת');search.href=discovery.search_url;search.target='_blank';search.rel='noopener noreferrer';source.append(search);
      const books=el('a','חיפוש ספרים שעוסקים במנה');books.href=discovery.book_search_url;books.target='_blank';books.rel='noopener noreferrer';source.append(el('br'),books,el('p','הקישורים פותחים חיפוש חיצוני. תוצאות לא נקראות או מאושרות אוטומטית.'));
@@ -38,8 +38,22 @@
    const library=el('details');library.id='recipe-draft-library';library.append(el('summary','הטיוטות ששמרתי — לשימוש חוזר'));source.append(library);
    library.addEventListener('toggle',async()=>{if(!library.open||library.dataset.loaded)return;try{const recipes=identityUser?(await api('/v1/coach/recipe-drafts')).items:JSON.parse(localStorage.getItem('chef-recipe-drafts-v1')||'[]');if(!library.isConnected)return;library.dataset.loaded='1';if(!recipes.length)library.append(el('p','עדיין לא נשמרו טיוטות.'));for(const recipe of recipes)library.append(actionButton('use-draft-'+recipe.id,recipe.title+' — טיוטה אישית',()=>coachCommand('attach_recipe',{recipe_snapshot:recipe})));}catch{library.append(el('p','לא ניתן לטעון את הטיוטות כרגע. אפשר לנסות שוב.'));}});
    if(state.recipe_snapshot){const recipe=state.recipe_snapshot,attached=el('details','','attached-recipe');attached.id='attached-recipe';attached.append(el('summary','המתכון שלי: '+recipe.title));if(recipe.url){const link=el('a','פתח את המתכון המקורי');link.href=recipe.url;link.target='_blank';link.rel='noopener noreferrer';attached.append(link);}if(recipe.ingredients.length){attached.append(el('h4','מצרכים כפי שנקלטו'));const ingredients=el('ul');for(const item of recipe.ingredients)ingredients.append(el('li',item));attached.append(ingredients);}const steps=el('ol');for(const step of recipe.steps)steps.append(el('li',step.text));attached.append(steps);$('cooking-intake').prepend(attached);}
+   const needsRecipe=!!discovery?.needs_recipe&&state.status!=='completed';
+   document.body.classList.toggle('needs-recipe',needsRecipe);
+   if(needsRecipe){
+     const card=el('section','','unknown-dish-onboarding');card.id='unknown-dish-onboarding';card.setAttribute('aria-labelledby','unknown-dish-title');
+     const heading=el('h2','אין עדיין במאגר תוכנית מוכנה ל־״'+state.dish_title+'״');heading.id='unknown-dish-title';
+     card.append(heading,el('p','הדבק כאן מתכון לדוגמה. אציג את הרכיבים והשלבים לבדיקה שלך לפני שנשמור ונמשיך.'));
+     const warning=$('recipe-safety-warning');if(warning)card.append(warning);
+     const summary=source.querySelector(':scope > summary');summary.textContent='המתכון לדוגמה';
+     const secondary=el('details','','recipe-other-options');secondary.append(el('summary','קישור למתכון, חיפוש וספרים, וטיוטות ששמרתי'));
+     for(const child of [...source.children])if(![summary,titleLabel,textLabel,text,button,status,preview].includes(child))secondary.append(child);
+     source.append(titleLabel,textLabel,text,button,status,preview,secondary);source.open=true;
+     card.append(source);($('cooking-mode-bar')||workspace).before(card);
+     if(lastPromptJourney!==state.id){lastPromptJourney=state.id;requestAnimationFrame(()=>card.scrollIntoView({block:'start',behavior:'instant'}));}
+   }
    sendContext();
  }
  window.addEventListener('message',event=>{const frame=window.chefReportFrame;if(event.origin!==location.origin||!frame||event.source!==frame.contentWindow)return;if(event.data?.type==='chef-report-ready')sendContext();if(event.data?.type==='chef-cancel-legacy-timer')void coachCommand('timer_cancel');});
- const render=renderCoach;renderCoach=function(){render();renderRecipeImport();};renderCoach();
+ const render=renderCoach;renderCoach=function(){$('unknown-dish-onboarding')?.remove();document.body.classList.remove('needs-recipe');render();renderRecipeImport();};renderCoach();
 })();

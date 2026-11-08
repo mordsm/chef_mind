@@ -100,20 +100,23 @@ function renderDecision(d){
 }
 function renderStationProtocol(container,protocol,{compact=false}={}){
  const article=el('article','','station-protocol');
- if(protocol.current_action){const action=el('section','','station-current-action');action.dataset.kind=protocol.current_action.kind;action.setAttribute('role',['safety','warning'].includes(protocol.current_action.kind)?'alert':'status');action.append(el('h3',protocol.current_action.kind==='safety'?'לפני שממשיכים':'עכשיו'),el('p',protocol.current_action.text));article.append(action);}
- let blockContainer=article;if(compact){blockContainer=el('details','','station-full-protocol');blockContainer.append(el('summary','תוכנית מלאה, הסברים ומקורות'));article.append(blockContainer);}
+ const currentAction=protocol.current_action||{kind:'clarify',text:protocol.next_question||protocol.blocks[0]?.text||'השלם את פרטי המנה לפני שממשיכים.'};
+ const action=el('section','','station-current-action');action.dataset.kind=currentAction.kind;action.setAttribute('role',['safety','warning'].includes(currentAction.kind)?'alert':'status');action.append(el('h3',currentAction.kind==='safety'?'לפני שממשיכים':'עכשיו'),el('p',currentAction.text));article.append(action);
+ const blockContainer=el('details','','station-full-protocol');blockContainer.append(el('summary','רקע ומקורות — לפי הצורך'));article.append(blockContainer);
+ const seen=new Set([currentAction.text.trim()].filter(Boolean));
+ function additionalText(value){const paragraphs=String(value||'').split(/\n+/).map(text=>text.trim()).filter(Boolean);return paragraphs.filter(text=>{if(seen.has(text))return false;seen.add(text);return true;}).join('\n');}
  for(const [index,block] of protocol.blocks.entries()){
    const section=el('section','','station-block');section.dataset.stationBlock=String(index+1);
    if(index===2||index===4){
-     const details=el('details','','station-background');details.append(el('summary',`${index+1}. ${index===2?'* למה מבשלים כך? — הסבר פשוט':'קישורים ותגיות לשמירה'}`),el('p',block.text));section.append(details);
+     const details=el('details','','station-background');details.append(el('summary',index===2?'למה עושים כך?':'קישורים ותגיות לשמירה'),el('p',additionalText(block.text)));section.append(details);
    }else{
-     section.append(el('h4',`${index+1}. ${block.title}`),el('p',block.display_text||block.text));
+     section.append(el('h4',block.title),el('p',additionalText(block.display_text||block.text)));
      for(const resource of block.resources||[]){const p=el('p');const link=el('a',resource.title);link.href=resource.url;link.target='_blank';link.rel='noopener noreferrer';p.append(link,el('small',resource.scope));section.append(p);}
      if(block.details_text){const details=el('details','','station-background');details.append(el('summary','* המקור בספר ומה עדיין לא בדקנו'),el('p',block.details_text));section.append(details);}
    }
    blockContainer.append(section);
  }
- if(protocol.next_question)article.append(el('p','הפרט הבא לביצוע: '+protocol.next_question,'station-next-question'));
+ if(protocol.next_question&&protocol.next_question.trim()!==currentAction.text.trim())article.append(el('p','הפרט הבא לביצוע: '+protocol.next_question,'station-next-question'));
  if(protocol.action_citations?.length){const details=el('details','','station-action-citations');details.append(el('summary','המקורות שתומכים בפעולה הזו'));for(const citation of protocol.action_citations){details.append(el('p',citation.supporting_text));reference(details,citation.source_reference);}article.append(details);}
  const download=el('button','ייצוא פתק Obsidian','secondary');download.type='button';
  download.addEventListener('click',()=>{const url=URL.createObjectURL(new Blob([protocol.obsidian_markdown],{type:'text/markdown;charset=utf-8'}));const link=el('a');link.href=url;link.download='culinary-station-log.md';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});

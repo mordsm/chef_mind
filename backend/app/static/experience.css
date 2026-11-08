@@ -58,3 +58,13 @@ body.chef-experience::before{content:"";position:fixed;inset:0;z-index:-1;pointe
 @media(min-width:1100px){.chef-experience .cooking-live-stage>.cooking-stepper{display:none!important}}
 /* Loading feedback remains visible when the action journal is expanded. */
 #inline-action-reporter > #report-load-status{display:block}
+.unknown-dish-onboarding{margin:12px 0 24px;padding:24px;background:#fffef8;border:2px solid #426d57;border-radius:16px;scroll-margin-top:12px}
+.unknown-dish-onboarding h2{margin:0 0 12px;font-size:clamp(24px,4vw,32px)}
+.unknown-dish-onboarding p{max-width:75ch}
+.unknown-dish-onboarding #intake-source{display:block;margin:0;border:0;padding:0;background:transparent}
+.unknown-dish-onboarding #intake-source>summary{display:none}
+.unknown-dish-onboarding label{display:block;margin-top:12px;font-weight:600}
+.unknown-dish-onboarding input,.unknown-dish-onboarding textarea{display:block;width:100%;box-sizing:border-box;margin:6px 0 12px}
+.unknown-dish-onboarding textarea{min-height:160px}
+.unknown-dish-onboarding .recipe-other-options{margin-top:16px}
+.needs-recipe .coach-workspace .station-current-action,.needs-recipe #mode-live{display:none!important}

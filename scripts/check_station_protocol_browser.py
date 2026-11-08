@@ -71,6 +71,8 @@ def main(live_url=None):
                 page.locator("#start-work").click()
                 dock = page.locator("#active-work-guidance .station-protocol")
                 expect(dock.locator(".station-block")).to_have_count(6)
+                expect(dock.locator('.station-full-protocol')).not_to_have_attribute('open','')
+                dock.locator('.station-full-protocol > summary').click()
                 expect(dock).to_contain_text("geosmin")
                 expect(dock).to_contain_text("Chenin Blanc")
                 expect(dock).to_contain_text("Anjou")
