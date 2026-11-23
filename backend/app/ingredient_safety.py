@@ -4,7 +4,6 @@ import unicodedata
 
 from app.knowledge import DomainError
 
-
 GROUPS = {
     "milk": ("milk", "dairy", "cheese", "butter", "cream", "yogurt", "whey", "חלב", "גבינה", "גבינות", "חמאה", "שמנת", "יוגורט", "מי גבינה"),
     "eggs": ("egg", "eggs", "ביצה", "ביצים"),

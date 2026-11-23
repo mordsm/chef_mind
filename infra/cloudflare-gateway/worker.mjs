@@ -26,21 +26,31 @@ export function gateway(fetchOrigin = fetch) {
     target.host = origin.host;
     const headers = new Headers(request.headers);
     headers.delete('host');
-    headers.delete('cookie'); // Chef uses explicit account Bearer tokens, not ambient cookies.
+    const cookies=(headers.get('cookie')||'').split(';').map(item=>item.trim()).filter(item=>/^(chef_login|chef_google_state)=/.test(item));
+    headers.delete('cookie');
+    if(cookies.length)headers.set('cookie',cookies.join('; '));
+    headers.set('x-forwarded-proto',incoming.protocol.slice(0,-1));
     const upstreamRequest = new Request(target, {
       method: request.method, headers, redirect:'manual',
       duplex:'half',
       body: ['GET','HEAD'].includes(request.method) ? undefined : request.body
     });
     let response;
-    try { response = await fetchOrigin(upstreamRequest); }
-    catch { return unavailable(request); }
+    const attempts = ['GET','HEAD'].includes(request.method) ? 2 : 1;
+    for (let attempt=0; attempt<attempts; attempt++) {
+      try { response = await fetchOrigin(upstreamRequest.clone()); }
+      catch { if(attempt+1<attempts)continue;return unavailable(request); }
+      if(![502,503,504,530].includes(response.status)||attempt+1===attempts)break;
+      await response.body?.cancel();
+    }
     // Do not expose Cloudflare's DNS/tunnel error document as if it were the app.
     if ([502,503,504,530].includes(response.status)) return unavailable(request);
     const outgoing = new Headers(response.headers);
     outgoing.set('Cache-Control','no-store');
     outgoing.set('X-Chef-Gateway','permanent');
     outgoing.delete('Set-Cookie');
+    const setCookies=response.headers.getSetCookie?.()||response.headers.getAll?.('Set-Cookie')||[];
+    for(const cookie of setCookies)if(/^(chef_login|chef_google_state)=/.test(cookie))outgoing.append('Set-Cookie',cookie);
     const location = outgoing.get('Location');
     if (location) {
       const redirect = new URL(location, origin);

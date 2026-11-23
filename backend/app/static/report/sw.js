@@ -1,5 +1,5 @@
 'use strict';
-const CACHE='chef-report-shell-v13';
+const CACHE='chef-report-shell-v14';
 const SHELL=['/report/','/assets/report/style.css','/assets/report/app.js','/assets/report/storage.js','/assets/report/actions.json','/assets/report/manifest.webmanifest','/assets/report/icon-192.png','/assets/report/icon-512.png'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith('chef-report-shell-')&&key!==CACHE)await caches.delete(key);await self.clients.claim();})()));

@@ -54,7 +54,9 @@ def test_ready_proxy_preserves_auth_body_and_encoded_path():
 
     async def upstream(request):
         seen.append((request.url, request.headers, await request.aread()))
-        return httpx.Response(201, stream=Body(), headers={"Content-Type": "application/json"})
+        return httpx.Response(201, stream=Body(), headers=[('Content-Type', 'application/json'),
+                              ('Set-Cookie', 'chef_login=test; HttpOnly; Path=/'),
+                              ('Set-Cookie', 'chef_google_state=; Max-Age=0; Path=/')])
 
     with TestClient(gateway.app) as client, patch.object(
         gateway.launcher, "ready", AsyncMock(return_value=True)
@@ -69,5 +71,6 @@ def test_ready_proxy_preserves_auth_body_and_encoded_path():
             assert seen[0][1]["authorization"] == "Bearer synthetic"
             assert seen[0][2] == b'{"value":1}'
             assert response.json() == {"saved": True}
+            assert len(response.headers.get_list('set-cookie')) == 2
         finally:
             gateway.app.state.client = original

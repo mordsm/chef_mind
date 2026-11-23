@@ -113,6 +113,8 @@ def classification_ingredients(facts):
 
 
 def attach_intake(state):
+    from app.current_tips import refresh_tip_view
+    refresh_tip_view(state)
     facts = IntakeFacts.model_validate(state.get("intake_facts", {})).model_dump()
     from app.method_policy import canonical_method
     method_id = canonical_method(state.get('method', '') or state['dish_title'])
@@ -163,7 +165,7 @@ def attach_intake(state):
         inferred = next((key for key, label in PROTEINS.items() if key != "other" and label in text), "")
         if not inferred:
             need("protein", "איזה בשר יש לך?", "עוף, הודו ובקר דורשים התאמה שונה", PROTEINS)
-    if family in ("meat", "fish") and not facts["cut"].strip():
+    if family in ("meat", "fish") and not facts["cut"].strip() and not state.get('recipe_snapshot') and not any(word in state['dish_title'] for word in ('ממולא', 'טחון', 'קציצ')):
         need(
             "cut",
             "איזה נתח, מה הגודל והאם שלם או חתוך?",
@@ -218,6 +220,8 @@ def attach_intake(state):
         {"label": "חיפוש מתכונים בעברית: " + exact_query, "url": "https://www.google.com/search?" + urlencode({"q": exact_query + " מתכון"})},
         {"label": "חיפוש ב־השולחן", "url": "https://www.google.com/search?" + urlencode({"q": "site:hashulchan.co.il " + exact_query + " מתכון"})},
         {"label": "חיפוש ב־mako אוכל", "url": "https://www.google.com/search?" + urlencode({"q": "site:mako.co.il/food " + exact_query + " מתכון"})},
+        {"label": "חיפוש במתכונים ב־10 דקות", "url": "https://www.google.com/search?" + urlencode({"q": "site:10dakot.co.il/recipe/ " + exact_query})},
+        {"label": "חיפוש ב־Foody", "url": "https://www.google.com/search?" + urlencode({"q": "site:foody.co.il/foody_recipe/ " + exact_query})},
     ]
     if "קורקבנ" in exact_query:
         search_links.insert(0, {"label": "קורקבנים עם פטריות — אמהות מבשלות ביחד", "url": "https://imaot.co.il/Book/Page/168585"})

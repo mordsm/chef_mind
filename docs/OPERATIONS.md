@@ -4,7 +4,7 @@ Start in the repository root. Install locked dependencies, configure private API
 
 `python scripts/bootstrap_local.py` creates ignored `.env` once with a random owner token, or preserves the existing file. Use `docker compose --env-file .env -p chef-mind -f infra/docker-compose.yml ...` so Compose reads the root configuration. The current database port is 56432 and API port is 8800. Do not paste tokens into shared logs or issue trackers.
 
-Schema migration: `uv run alembic upgrade head` with `PYTHONPATH=backend`. Do not point tests at a real user database. The optional PostgreSQL test fixture explicitly requires a database name ending in `_test` and drops/recreates its tables. No migrations or resets run automatically during ordinary API startup.
+Schema migration: `uv run alembic upgrade head` with `PYTHONPATH=backend`, as an explicit operator step after backup and rehearsal. The Compose API no longer runs migrations at startup; migrate before starting or updating it, and check `/ready`. Do not point tests at a real user database. The optional PostgreSQL test fixture explicitly requires a database name ending in `_test` and drops/recreates its tables. No migrations or resets run automatically during ordinary API startup.
 
 Knowledge activation is explicit and synchronous. Rejected, unlicensed, conflicting or regression-failing candidates cannot replace active knowledge. After editing a Markdown file, import again with a new idempotency key, inspect the new pending revision and approve its exact revision number. Reusing a key for changed content returns 409. Retry a failed local transaction after inspecting state; never assume activation succeeded from a timeout alone. The query/review APIs show the actual status.
 

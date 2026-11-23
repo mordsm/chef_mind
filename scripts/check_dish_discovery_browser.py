@@ -37,6 +37,13 @@ def main(output,live_url=None):
                                   headers={k:v for k,v in response.headers.items() if k not in {'content-length','transfer-encoding'}})
                 if not live_url:page.route('**/*',serve)
                 page.goto(live_url or 'http://127.0.0.1:8800/',timeout=45000)
+                if not live_url:
+                    page.locator('#custom-dish-title').fill('טשולנט')
+                    expect(page.locator('#method-policy-info')).to_contain_text('מרקים ותבשילים')
+                    expect(page.locator('#custom-method')).to_be_enabled()
+                    assert page.locator('#custom-method option').evaluate_all(
+                        "nodes => nodes.map(node => node.value)"
+                    ) == ['', 'boil_simmer', 'braise']
                 page.locator('#custom-dish-title').fill('קרפצ׳יו')
                 page.locator('#start-work').click()
                 expect(page.locator('#intake-source')).to_have_attribute('open','',timeout=60000)

@@ -89,3 +89,5 @@ body:not(.cooking-live) .cooking-live-stage{display:none}
 #cooking-step-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;flex-wrap:nowrap;margin:8px 0}
 #cooking-step-choices button{min-width:0;min-height:48px;margin:0;padding:8px 4px;font-size:clamp(12px,1.1vw,16px);line-height:1.25;white-space:normal}
 .learning-panel:empty,#dish-offers:empty,.micro-tip:empty{display:none!important}
+.live-ingredients,.requested-cooking-info{margin-block:16px;padding:14px;background:#edf5ef;border-radius:12px;overflow-wrap:anywhere}
+.live-ingredients h3{margin:0 0 8px}.live-ingredients ul{margin:0;padding-inline-start:24px}.live-ingredients li{margin-block:6px;font-size:20px}.requested-cooking-info small{display:block;line-height:1.6}

@@ -197,7 +197,7 @@ function startPoll(){
 }
 async function connect(event){
  event.preventDefault();if(connecting)return;connecting=true;$('new-session').disabled=true;$('session').disabled=true;for(const choice of $('actions').querySelectorAll('button'))choice.disabled=true;closeForm();epoch++;poller?.abort();authenticatedOwner='';const candidate=$('access-token').value.trim();token=candidate;
- try{const identity=await api('/v1/session');owner=identity.user_id;authenticatedOwner=owner;await meta('last-owner',owner);$('access-token').value='';sessionId=await meta('session:'+owner)||'';lastValues=await meta('last-values:'+owner)||{};
+ try{const identity=await api(candidate==='browser-session'?'/v1/session':'/v1/auth/remember',candidate==='browser-session'?{}:{method:'POST',body:'{}'});token='browser-session';owner=identity.user_id;authenticatedOwner=owner;await meta('last-owner',owner);$('access-token').value='';sessionId=await meta('session:'+owner)||'';lastValues=await meta('last-values:'+owner)||{};
    const remote=await api('/v1/action-log/sessions');offset=Date.parse(remote.server_time)-Date.now();await meta('clock:'+owner,offset);
    for(const row of remote.items){const local=await read('sessions',[owner,row.id]);if(!local)await put('sessions',{...row,revision:-1,owner});}
    const linked=new URLSearchParams(location.search).get('cooking_id');const matched=linked&&remote.items.find(row=>row.linked_cooking_id===linked);if(matched)sessionId=matched.id;
@@ -206,7 +206,7 @@ async function connect(event){
    void flush();message('מחובר. הדיווחים יתעדכנו בשני המכשירים.');void syncPushSubscription();
  }catch(error){token='';authenticatedOwner='';throw error;}finally{connecting=false;$('new-session').disabled=false;$('session').disabled=false;await draw();}
 }
-async function disconnect(){await disablePush();epoch++;poller?.abort();token='';authenticatedOwner='';owner='';sessionId='';entries=[];await meta('last-owner','');closeForm();$('workspace').hidden=true;$('identity').textContent='';$('logout').hidden=true;message('מנותק. הנתונים המקומיים נשמרו בחשבון שאליו שויכו.');}
+async function disconnect(revoke=false){if(revoke){const response=await fetch('/v1/auth/logout',{method:'POST',credentials:'same-origin'});if(!response.ok)throw new Error('ההתנתקות לא הושלמה. נסה שוב.');}await disablePush();epoch++;poller?.abort();token='';authenticatedOwner='';owner='';sessionId='';entries=[];await meta('last-owner','');closeForm();$('workspace').hidden=true;$('identity').textContent='';$('logout').hidden=true;message('מנותק. הנתונים המקומיים נשמרו בחשבון שאליו שויכו.');}
 
 async function syncPushSubscription(){try{if(!pushState.enabled||!token||authenticatedOwner!==owner||!('serviceWorker'in navigator))return;const registration=await navigator.serviceWorker.ready;const subscription=await registration.pushManager?.getSubscription();if(subscription)await api('/v1/action-log/push/subscriptions',{method:'POST',body:JSON.stringify(subscription.toJSON())});}catch{message('הדיווחים זמינים. יש להפעיל שוב את התראות הרקע כדי לרשום את המכשיר.',true);}}
 async function enablePush(){
@@ -245,9 +245,10 @@ async function boot(){
  if(!sessionId)await newSession();else await draw();message(owner===GUEST?'בחר פעולה ודווח. הדיווחים נשמרים במכשיר הזה; התחבר לסנכרון בין מכשירים.':'הדיווחים המקומיים זמינים. התחבר כדי לסנכרן בין המכשירים.');
  if(window.parent!==window)window.parent.postMessage({type:'chef-report-ready'},location.origin);
  $('login').querySelector('button').disabled=false;
+ if(window.parent===window){try{const response=await fetch('/v1/session',{credentials:'same-origin',cache:'no-store'});if(response.ok){$('access-token').value='browser-session';await connect({preventDefault(){}});}}catch{message('הדיווחים המקומיים זמינים. חידוש החיבור יתאפשר כשהשרת יהיה זמין.',true);}}
 }
 $('login').addEventListener('submit',event=>guard(()=>connect(event)));
-$('logout').addEventListener('click',()=>guard(disconnect));
+$('logout').addEventListener('click',()=>guard(()=>disconnect(true)));
 $('new-session').addEventListener('click',()=>guard(newSession));
 $('report-form').addEventListener('submit',event=>guard(()=>saveReport(event)));
 $('cancel-report').addEventListener('click',closeForm);

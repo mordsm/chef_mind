@@ -4,6 +4,7 @@ from http.client import HTTPConnection
 from typing import Literal
 
 from pydantic import Field
+
 from app.schemas import StrictModel
 
 
@@ -48,7 +49,8 @@ def recognize_dish(settings, title, ingredients, monitor, owner):
             finally:
                 connection.close()
         else:
-            from openai import OpenAI, DefaultHttpxClient
+            from openai import DefaultHttpxClient, OpenAI
+
             from app.model import tls_context
             if not settings.openai_api_key:
                 raise ValueError('Model key missing')
@@ -64,7 +66,7 @@ def recognize_dish(settings, title, ingredients, monitor, owner):
             result = response.output_parsed
         monitor.record(owner, 'dish_recognized')
         return {'status':'recognized', 'provider':provider, 'facts':result.model_dump()}
-    except Exception:
+    except Exception:  # noqa: BLE001 -- provider failures fall back to local rules
         # No retry or second provider. Explicit local rules and questions remain available.
         monitor.record(owner, 'dish_recognition_unavailable')
         return {'status':'unavailable', 'provider':provider}

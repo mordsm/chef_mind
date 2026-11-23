@@ -48,6 +48,9 @@ def snapshot_database(engine):
         if engine.dialect.name == "postgresql":
             connection = connection.execution_options(isolation_level="REPEATABLE READ")
         with connection.begin():
+            if engine.dialect.name == "sqlite":
+                # Python's sqlite driver may otherwise defer BEGIN until a write.
+                connection.exec_driver_sql("BEGIN")
             total = 0
             for table in Base.metadata.sorted_tables:
                 rows = [
@@ -121,6 +124,8 @@ def read_backup(path):
         manifest = json.loads(archive.read("manifest.json"))
         if manifest.get("format") != FORMAT or manifest.get("schema_revision") not in {"0001", "0002", "0003"}:
             raise ValueError("Unsupported backup format/schema")
+        if not {"database.json", "constitution.md"}.issubset(manifest.get("files", {})):
+            raise ValueError("Backup is missing required files")
         if set(names) != set(manifest["files"]) | {"manifest.json"}:
             raise ValueError("Manifest does not match archive")
         files = {}
@@ -131,6 +136,27 @@ def read_backup(path):
             files[name] = data
     if hashlib.sha256(files["constitution.md"]).hexdigest() != manifest["constitution_digest"]:
         raise ValueError("Constitution checksum mismatch")
+    tables = json.loads(files["database.json"])
+    if not isinstance(tables, dict) or not isinstance(manifest.get("row_counts"), dict):
+        raise ValueError("Invalid database snapshot")  # noqa: TRY004 -- malformed archive
+    if set(tables) != set(manifest["row_counts"]) or any(
+        not isinstance(rows, list) or manifest["row_counts"][name] != len(rows)
+        for name, rows in tables.items()
+    ):
+        raise ValueError("Row count mismatch")
+    known = set(Base.metadata.tables)
+    optional = set()
+    if manifest["schema_revision"] in {"0001", "0002"}:
+        optional.update({"action_log_sessions", "action_log_entries", "action_log_mutations",
+                         "web_push_subscriptions", "web_push_deliveries"})
+    if manifest["schema_revision"] == "0001":
+        optional.add("culinary_source_revisions")
+    if not known - optional <= set(tables) <= known:
+        raise ValueError("Snapshot table set does not match application schema")
+    for name, rows in tables.items():
+        columns = set(Base.metadata.tables[name].c.keys())
+        if any(not isinstance(row, dict) or set(row) != columns for row in rows):
+            raise ValueError("Snapshot columns do not match schema")
     return manifest, files
 
 
@@ -156,8 +182,8 @@ def restore_backup(engine, archive_path, vault_target):
         manifest["row_counts"]["culinary_source_revisions"] = 0
     if manifest["schema_revision"] in {"0001", "0002"}:
         for name in ("action_log_sessions", "action_log_entries", "action_log_mutations", "web_push_subscriptions", "web_push_deliveries"):
-            tables[name] = []
-            manifest["row_counts"][name] = 0
+            tables.setdefault(name, [])
+            manifest["row_counts"].setdefault(name, 0)
     if set(tables) != set(Base.metadata.tables):
         raise ValueError("Snapshot table set does not match application schema")
     with engine.begin() as connection:

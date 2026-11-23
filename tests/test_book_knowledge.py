@@ -1,7 +1,7 @@
+import pytest
 from app.book_knowledge import book_tips, enrich_context
 from app.coach import CoachCommand, apply_command
 from app.consultant import cooking_context
-import pytest
 
 
 def test_gizzard_context_keeps_safety_and_adds_attributed_book_explanation():

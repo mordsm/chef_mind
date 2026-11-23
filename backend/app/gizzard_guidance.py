@@ -1,9 +1,8 @@
 """Bounded guidance from the local simmering rules; no invented cooking time."""
 
-import re
 import json
+import re
 from pathlib import Path
-
 
 PROTOCOL = json.loads((Path(__file__).parent / "data" / "gizzard_user_protocol.json").read_text(encoding="utf-8"))
 

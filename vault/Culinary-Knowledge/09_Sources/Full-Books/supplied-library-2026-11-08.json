@@ -1,0 +1,42 @@
+{
+  "date": "2026-11-08",
+  "owner_id": "owner",
+  "books": [
+    {
+      "source_id": "SRC-VEGETARIAN-FLAVOR-BIBLE",
+      "slug": "vegetarian-flavor-bible",
+      "title": "The Vegetarian Flavor Bible",
+      "captured_sections": 100,
+      "characters": 1352496,
+      "file_classification": "SUPPLIED_BOOK",
+      "runtime_status": "NOT_ACTIVE_PENDING_REVIEW"
+    },
+    {
+      "source_id": "SRC-SUE-QUINN-SUGAR-FREE",
+      "slug": "sue-quinn-sugar-free",
+      "title": "Sugar Free",
+      "captured_sections": 88,
+      "characters": 72086,
+      "file_classification": "SUPPLIED_BOOK",
+      "runtime_status": "NOT_ACTIVE_PENDING_REVIEW"
+    },
+    {
+      "source_id": "SRC-REESE-WHEAT-SUGAR-FREE",
+      "slug": "reese-wheat-sugar-free",
+      "title": "Wheat & Sugar-Free Cookbook",
+      "captured_sections": 18,
+      "characters": 168427,
+      "file_classification": "SUPPLIED_BOOK",
+      "runtime_status": "NOT_ACTIVE_PENDING_REVIEW"
+    },
+    {
+      "source_id": "SRC-BAKED-PERFECTION-SUPPLIED",
+      "slug": "baked-to-perfection-supplied",
+      "title": "Baked to Perfection — הקובץ שסופק אינו הספר",
+      "captured_sections": 4,
+      "characters": 5288,
+      "file_classification": "PROMOTIONAL_DOCUMENT_NOT_BOOK",
+      "runtime_status": "NOT_ACTIVE_PENDING_REVIEW"
+    }
+  ]
+}

@@ -27,7 +27,7 @@ def check_ingredient_avoidance(ingredients, avoided):
     check_ingredients(ingredients, avoided)
 
 
-def start_user_work(command, now, problem_rules=None, method_policy=None, recognition=None):
+def start_user_work(command, now, problem_rules=None, method_policy=None, recognition=None, acquire_starter=True):
     from app.coach import JourneyState, say
 
     if not command.dish_title.strip():
@@ -108,6 +108,9 @@ def start_user_work(command, now, problem_rules=None, method_policy=None, recogn
     attach_operations(state)
     if state["intake_guidance"]["recipe_requested"] and not context["identified"] and not guided_reply:
         say(state, intake_reply(state))
+    if acquire_starter:
+        from app.starter_recipes import attach_starter
+        return attach_starter(state, command, now, problem_rules, method_policy)
     return state
 
 
@@ -151,7 +154,7 @@ def apply_user_command(state, command, now, problem_rules=None, method_policy=No
     if command.action not in {"ask", "report", "answer", "problem", "check_in"}:
         state["learning_focus"] = None
     from app.ingredient_safety import check_ingredients
-    if command.action not in {"update_plan", "finish", "pause", "timer_cancel"}:
+    if command.action not in {"update_plan", "finish", "pause", "timer_cancel", "attach_recipe"}:
         check_ingredients(
             [*state["ingredients"], *classification_ingredients(state.get("intake_facts", {}))],
             state["allergies"], state.get("forbid_meat_dairy", True),
@@ -184,6 +187,18 @@ def apply_user_command(state, command, now, problem_rules=None, method_policy=No
         state["mode"] = command.mode
         state["checkin_seconds"] = 300 if command.mode == "mentor" else 600
         say(state, "הליווי יעודכן לפי המצב שבחרת. בדיקות בטיחות נשארות בתוקף.")
+    elif command.action == 'review_changes':
+        if state['status'] != 'completed' or not state.get('recipe_snapshot') or not command.change_decisions:
+            raise DomainError('INVALID_REQUEST', 'Finish cooking and select changes to review.', 422)
+        changes = state.get('cooking_changes', [])
+        seen = set()
+        for decision in command.change_decisions:
+            if (decision.index in seen or decision.index >= len(changes)
+                    or changes[decision.index].get('recipe_id') != state['recipe_snapshot']['id']):
+                raise DomainError('INVALID_REQUEST', 'Choose valid changes from the current recipe.', 422)
+            seen.add(decision.index)
+            changes[decision.index]['disposition'] = decision.disposition
+        say(state, 'הבחירות תועדו במפגש הבישול. הן אינן משנות מתכון או מפרסמות ידע משותף.')
     elif state["status"] == "completed":
         raise DomainError("JOURNEY_COMPLETED", "The user ended this cooking session", 409)
     elif command.action == "finish":
@@ -240,15 +255,41 @@ def apply_user_command(state, command, now, problem_rules=None, method_policy=No
         say(state, "התזכורת בוטלה.")
     elif state["status"] != "active":
         raise DomainError("JOURNEY_PAUSED", "Resume before updating", 409)
+    elif command.action == 'record_change':
+        if not state.get('recipe_snapshot') or not command.change_kind or not command.change_after.strip():
+            raise DomainError('INVALID_REQUEST', 'Choose a recipe, change type and reported result.', 422)
+        changes = state.setdefault('cooking_changes', [])
+        if len(changes) >= 100:
+            raise DomainError('CHANGE_LOG_FULL', 'The cooking change log is full; the change was not saved.', 409)
+        changes.append({'kind': command.change_kind, 'before': command.change_before.strip(),
+                        'after': command.change_after.strip(), 'at': now,
+                        'recipe_id': state['recipe_snapshot']['id'], 'step_id': current['id'] if current else ''})
+        say(state, 'השינוי שדיווחת תועד. המתכון המקורי לא השתנה.')
     elif command.action == 'attach_recipe':
         if command.recipe_snapshot is None:
             raise DomainError('INVALID_REQUEST','Recipe steps are required',422)
         recipe=command.recipe_snapshot.model_dump()
-        check_ingredients([*state["ingredients"], *recipe["ingredients"]], state["allergies"], state.get("forbid_meat_dairy", True))
+        from app.recipe_coverage import recipe_coverage
+        state['recipe_coverage'] = recipe_coverage(command.recipe_snapshot)
+        check_ingredients(recipe["ingredients"], state["allergies"], state.get("forbid_meat_dairy", True))
         state['recipe_snapshot']=recipe
         state['dish_title']=recipe['title']
-        if recipe['ingredients']:
-            state['ingredients']=recipe['ingredients']
+        state['ingredients']=recipe['ingredients']
+        state['cooking_memory']={}
+        state['assistant_history']=[]
+        state['assistant_tips']={}
+        state['voice_navigation']={}
+        state['voice_reply']={}
+        state['skipped_step_ids']=[]
+        state['voice_timers']=[]
+        state['voice_tip_history']=[]
+        state.setdefault('voice_preferences', {}).pop('requested_tip_ids', None)
+        state['recipe_save_requested']=False
+        state['cooking_cancelled']=False
+        state['pending_problem']={}
+        state['problem_rule_match']={}
+        state['operation_events']=[]
+        state['messages']=[]
         state['intake_facts']={"recipe_url":recipe['url']}
         state['method']=''
         state['dish_identity']={'status':'rules_only'}
@@ -259,7 +300,10 @@ def apply_user_command(state, command, now, problem_rules=None, method_policy=No
         state['timer_deadline']=state['check_due_at']=state['paused_remaining']=None
         state['context']=cooking_context(state['dish_title'], '', state['ingredients'])
         state['custom_steps']=[user_step(f"שלב {index+1}",item['text'],state['context'],step_id=item['id']) for index,item in enumerate(recipe['steps'])]
-        for entry in state['custom_steps']:entry['source']='USER_RECIPE_REFERENCE:'+recipe['id']
+        for entry,item in zip(state['custom_steps'],recipe['steps'],strict=True):
+            entry['source']='USER_RECIPE_REFERENCE:'+recipe['id']
+            if item.get('before_tip'):entry['why']=item['before_tip']
+            if item.get('after_check'):entry['successCriteria']=[item['after_check']]
         state['current_step']=0;state['completed_step_ids']=[];state['stage_valid']=False
         say(state,'המתכון צורף: '+recipe['title']+'. שלב ראשון: '+recipe['steps'][0]['text'])
     elif command.action == "intake":
@@ -451,7 +495,7 @@ def apply_user_command(state, command, now, problem_rules=None, method_policy=No
             if active_plan(state)[1] and (plan_temperature(state, current) is not None or current["title"] == "אפייה"):
                 state["cooking_memory"].pop("on_heat", None)
             next_index = next(
-                (i for i, item in enumerate(steps) if item["id"] not in state["completed_step_ids"]), None
+                (i for i, item in enumerate(steps) if item["id"] not in [*state["completed_step_ids"], *state.get('skipped_step_ids', [])]), None
             )
             if next_index is not None:
                 state["current_step"] = next_index
@@ -658,24 +702,23 @@ def apply_user_command(state, command, now, problem_rules=None, method_policy=No
     attach_recommendations(state, policy)
     refresh_decisions(state)
     if command.action in ("answer", "report", "ask", "check_in") and not steps and not state["decision_questions"] and state["method"]:
-        if (state["context"]["graph"].get("method") or {}).get("id") == "boil_simmer" and state["decision_answers"].get("condition") in ("fresh_clean", "thawed_clean"):
-            if any(node["id"] == "chicken_giblets" for node in state["context"]["graph"]["ingredients"]):
-                for title, instruction in [
-                    ("הכנת הסיר", preparation_guidance()),
-                    ("בישול בבעבוע עדין", "לאחר הרתיחה הנמך לבעבוע עדין. בדוק מדי פעם את מפלס הנוזל ואת הרכות; משך הבישול תלוי בגודל ובכמות."),
-                    ("בדיקת רכות ומוכנות", "בדוק רכות בנפרד מבטיחות. מדוד בחלקים העבים וודא עמידה בסף 74°C לעוף לפני ההגשה; רתיחת הנוזל אינה מדידת ליבה."),
-                ]:
-                    entry = user_step(title, instruction, state["context"])
-                    entry["source"] = "CHEF_AUTHORED:gizzard_simmer"
-                    entry["successCriteria"] = {
-                        "הכנת הסיר": ["הקורקבנים מופשרים ונקיים", "הנוזל כמעט עד גובה הקורקבנים", "לאחר הרתיחה הונמכה האש לבעבוע עדין"],
-                        "בישול בבעבוע עדין": ["בועות קטנות עולות בעדינות, בלי רתיחה סוערת", "יש נוזל והתחתית אינה נחרכת", "בדוק חתיכה במזלג ודווח אם עדיין קשה או כבר רכה"],
-                        "בדיקת רכות ומוכנות": ["המזלג נכנס בקלות לחתיכה", "נמדדו לפחות 74°C בחלקים העבים לפני הגשה"],
-                    }[title]
-                    steps.append(entry)
-                if command.action in ("answer", "check_in"):
-                    choice = "הבחירות נשמרו. בחרת תבשיל רך ברוטב." if state["decision_answers"].get("goal") == "sauce" else "הבחירות נשמרו."
-                    say(state, choice + "\n\n" + steps[0]["instruction"])
+        if ((state["context"]["graph"].get("method") or {}).get("id") == "boil_simmer" and state["decision_answers"].get("condition") in ("fresh_clean", "thawed_clean")) and (any(node["id"] == "chicken_giblets" for node in state["context"]["graph"]["ingredients"])):
+            for title, instruction in [
+                ("הכנת הסיר", preparation_guidance()),
+                ("בישול בבעבוע עדין", "לאחר הרתיחה הנמך לבעבוע עדין. בדוק מדי פעם את מפלס הנוזל ואת הרכות; משך הבישול תלוי בגודל ובכמות."),
+                ("בדיקת רכות ומוכנות", "בדוק רכות בנפרד מבטיחות. מדוד בחלקים העבים וודא עמידה בסף 74°C לעוף לפני ההגשה; רתיחת הנוזל אינה מדידת ליבה."),
+            ]:
+                entry = user_step(title, instruction, state["context"])
+                entry["source"] = "CHEF_AUTHORED:gizzard_simmer"
+                entry["successCriteria"] = {
+                    "הכנת הסיר": ["הקורקבנים מופשרים ונקיים", "הנוזל כמעט עד גובה הקורקבנים", "לאחר הרתיחה הונמכה האש לבעבוע עדין"],
+                    "בישול בבעבוע עדין": ["בועות קטנות עולות בעדינות, בלי רתיחה סוערת", "יש נוזל והתחתית אינה נחרכת", "בדוק חתיכה במזלג ודווח אם עדיין קשה או כבר רכה"],
+                    "בדיקת רכות ומוכנות": ["המזלג נכנס בקלות לחתיכה", "נמדדו לפחות 74°C בחלקים העבים לפני הגשה"],
+                }[title]
+                steps.append(entry)
+            if command.action in ("answer", "check_in"):
+                choice = "הבחירות נשמרו. בחרת תבשיל רך ברוטב." if state["decision_answers"].get("goal") == "sauce" else "הבחירות נשמרו."
+                say(state, choice + "\n\n" + steps[0]["instruction"])
         paths = [path for path in state["context"]["graph"]["paths"]
                  if path["selectable"] and path["method_ref"] == (state["context"]["graph"].get("method") or {}).get("id")]
         if not steps and len(paths) == 1 and command.action == "answer" and not state["safety_hold"]:

@@ -88,7 +88,7 @@ def restart(state):
                 "tunnel",
                 "--no-autoupdate",
                 "--protocol",
-                "auto",
+                "quic",
                 "--edge-ip-version",
                 "4",
                 "--url",

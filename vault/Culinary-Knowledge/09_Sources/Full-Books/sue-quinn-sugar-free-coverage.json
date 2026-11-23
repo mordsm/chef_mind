@@ -1,0 +1,1403 @@
+{
+  "source_id": "SRC-SUE-QUINN-SUGAR-FREE",
+  "slug": "sue-quinn-sugar-free",
+  "title": "Sugar Free",
+  "author": "Sue Quinn",
+  "source_filename": "Sugar Free_ Over 60 recipes with no added sugar{Harris, Victoria Wall_Quinn, Sue}(2016, Hardie Grant Publishing){93467356} libgen.li.epub",
+  "source_sha256": "a5bd835a59826798d7a612dc8424c2b84d51594a7d5802668887ca0572a47114",
+  "asset_path": "09_Sources/Full-Books/_assets/sue-quinn-sugar-free/source.epub",
+  "embedded_metadata": {
+    "title": [
+      "Sugar Free"
+    ],
+    "creator": [
+      "Sue Quinn"
+    ],
+    "publisher": [
+      "Hardie Grant"
+    ],
+    "date": [
+      "2016-01-27"
+    ],
+    "identifier": [
+      "9781743583906"
+    ]
+  },
+  "file_classification": "SUPPLIED_BOOK",
+  "expected_sections": 88,
+  "captured_sections": 88,
+  "characters": 72086,
+  "image_only_sections": [
+    "SRC-SUE-QUINN-SUGAR-FREE-SEC-001",
+    "SRC-SUE-QUINN-SUGAR-FREE-SEC-002",
+    "SRC-SUE-QUINN-SUGAR-FREE-SEC-003",
+    "SRC-SUE-QUINN-SUGAR-FREE-SEC-010",
+    "SRC-SUE-QUINN-SUGAR-FREE-SEC-024",
+    "SRC-SUE-QUINN-SUGAR-FREE-SEC-039",
+    "SRC-SUE-QUINN-SUGAR-FREE-SEC-055",
+    "SRC-SUE-QUINN-SUGAR-FREE-SEC-068"
+  ],
+  "runtime_status": "NOT_ACTIVE_PENDING_REVIEW",
+  "records": [
+    {
+      "title": "OEBPS/9781784880422_Split0.html",
+      "location": "OEBPS/9781784880422_Split0.html",
+      "images": 1,
+      "headings": [],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-001",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-001.md",
+      "characters": 0,
+      "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "replacement_characters": 0,
+      "sha256": "625d62278ba656f5fc78d19fc329ddd8eff0d956541cffa8d84139c04a4c68d7"
+    },
+    {
+      "title": "OEBPS/9781784880422_Split1.html",
+      "location": "OEBPS/9781784880422_Split1.html",
+      "images": 1,
+      "headings": [],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-002",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-002.md",
+      "characters": 0,
+      "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "replacement_characters": 0,
+      "sha256": "6528211e33cb20d2891457583878228b666efd98109c6eb955239be0750e8b7a"
+    },
+    {
+      "title": "OEBPS/9781784880422_Split2.html",
+      "location": "OEBPS/9781784880422_Split2.html",
+      "images": 1,
+      "headings": [],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-003",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-003.md",
+      "characters": 0,
+      "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "replacement_characters": 0,
+      "sha256": "39c7b37e3299ec5677eda33ffa7bf15233e28b1a8e6e4eac3a59bdbde73651b2"
+    },
+    {
+      "title": "CONTENTS",
+      "location": "OEBPS/9781784880422_Split3.html",
+      "images": 1,
+      "headings": [
+        "CONTENTS"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-004",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-004.md",
+      "characters": 1442,
+      "text_sha256": "76a85e1d626254b82507784ebc1996ef4432026bafc01a89a8e25a778038c3b1",
+      "replacement_characters": 0,
+      "sha256": "6c603ab8fd24c5270a6a9a947433af4040e6aec5a52c104106c09e3fdb0ecf41"
+    },
+    {
+      "title": "INTRODUCTION",
+      "location": "OEBPS/9781784880422_Split4.html",
+      "images": 0,
+      "headings": [
+        "INTRODUCTION"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-005",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-005.md",
+      "characters": 2278,
+      "text_sha256": "7fc154bd423ca5d80923baa98499ca0b5cc8c70b61ab8e315b5648740c7d2bb8",
+      "replacement_characters": 0,
+      "sha256": "6dd9a5062c724e8442835f5b4cfe703cc1e117e547f0d586fd08934c39bb0394"
+    },
+    {
+      "title": "WHY SUGAR IS BAD FOR YOU",
+      "location": "OEBPS/9781784880422_Split5.html",
+      "images": 1,
+      "headings": [
+        "WHY SUGAR IS BAD FOR YOU"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-006",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-006.md",
+      "characters": 936,
+      "text_sha256": "52ef39d5dceda70817af0c309a40575fb273b27bf3a11e8a10a6574ff8fe22b9",
+      "replacement_characters": 0,
+      "sha256": "74befe419a04da7af6773e431b0a849f9ceab1d470dc5c3995feb4d7ac5ad52b"
+    },
+    {
+      "title": "HOW TO READ FOOD LABELS",
+      "location": "OEBPS/9781784880422_Split6.html",
+      "images": 7,
+      "headings": [
+        "HOW TO READ FOOD LABELS"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-007",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-007.md",
+      "characters": 1846,
+      "text_sha256": "65d4e655ee5cba80dfd8e593a7a88a1cf68b90c370225e1ab91a5e4fd586e4eb",
+      "replacement_characters": 0,
+      "sha256": "f38191c0d9af7d47e8817cc860c5bf9fb33b2a45a7c0721212606a93bf65f5f9"
+    },
+    {
+      "title": "SMART SUGAR SWAPS",
+      "location": "OEBPS/9781784880422_Split7.html",
+      "images": 18,
+      "headings": [
+        "SMART SUGAR SWAPS"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-008",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-008.md",
+      "characters": 2708,
+      "text_sha256": "bd47a41cbda7c4f6b041a206a4a2d45111b600436fe19e8412f450e528c3cb03",
+      "replacement_characters": 0,
+      "sha256": "9e58777f533c2ebf20a0b059a800cb18e7a445656f75137bd02e662cca8454b6"
+    },
+    {
+      "title": "SIMPLE WAYS TO BYPASS SUGAR",
+      "location": "OEBPS/9781784880422_Split8.html",
+      "images": 28,
+      "headings": [
+        "SIMPLE WAYS TO BYPASS SUGAR"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-009",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-009.md",
+      "characters": 2216,
+      "text_sha256": "e0c1271c7b8158fe53f77cca5a599d35b22f5157729bfe1f8281e4703a39967c",
+      "replacement_characters": 0,
+      "sha256": "89ff3998b76deb67f06b68c918e6c819b9d941387511b8a368e5fd83b203e439"
+    },
+    {
+      "title": "OEBPS/9781784880422_Split9.html",
+      "location": "OEBPS/9781784880422_Split9.html",
+      "images": 1,
+      "headings": [],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-010",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-010.md",
+      "characters": 0,
+      "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "replacement_characters": 0,
+      "sha256": "0fbdc81815731f0fa4b4566cf1c5f576acd937a5555c92e382fde05f90a96c2c"
+    },
+    {
+      "title": "Ketchup",
+      "location": "OEBPS/9781784880422_Split10.html",
+      "images": 0,
+      "headings": [],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-011",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-011.md",
+      "characters": 165,
+      "text_sha256": "27bde82cdbf21417c98530213f09b0184a129393c88f83037857443aa0416cb3",
+      "replacement_characters": 0,
+      "sha256": "2f02d532e68e63897e5beb6690e375e502d6dd773ab62b9178a6c2741499e062"
+    },
+    {
+      "title": "KETCHUP",
+      "location": "OEBPS/9781784880422_Split11.html",
+      "images": 2,
+      "headings": [
+        "KETCHUP",
+        "YOU NEED"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-012",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-012.md",
+      "characters": 988,
+      "text_sha256": "9d75ccd3961db6d5362bdf972694d187468289364e3806793eda2d254eb7cc2c",
+      "replacement_characters": 0,
+      "sha256": "49067d498d3148ba2ff13019ddb5ca4efc5af14749a5e630c2e8d64115baa99d"
+    },
+    {
+      "title": "BBQ SAUCE",
+      "location": "OEBPS/9781784880422_Split12.html",
+      "images": 2,
+      "headings": [
+        "BBQ SAUCE",
+        "YOU NEED"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-013",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-013.md",
+      "characters": 958,
+      "text_sha256": "93c836e5f8981a5e9ed602a71c4916e2dc5e4dab4c01d2151b4832dcbbb3637d",
+      "replacement_characters": 0,
+      "sha256": "d0c8d2105f5fca1418085cfbec5f99bef54beb3a656a085f569f849de6037510"
+    },
+    {
+      "title": "APPLE SAUCE",
+      "location": "OEBPS/9781784880422_Split13.html",
+      "images": 2,
+      "headings": [
+        "APPLE SAUCE",
+        "YOU NEED"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-014",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-014.md",
+      "characters": 527,
+      "text_sha256": "fc71882ba7637a2aecc99ec077ccb65ef5cec3970a9fd5907ebfa1e11f238159",
+      "replacement_characters": 0,
+      "sha256": "1f0cdd53325a1735ad4c34fbe492c2dcd8d6a381276e463c945b53025a91c646"
+    },
+    {
+      "title": "MAYONNAISE",
+      "location": "OEBPS/9781784880422_Split14.html",
+      "images": 2,
+      "headings": [
+        "MAYONNAISE",
+        "YOU NEED"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-015",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-015.md",
+      "characters": 587,
+      "text_sha256": "a296688968f96f72c44e61e4f85873bcc9ad7c1687c8e9e50d8e576e1c1751e0",
+      "replacement_characters": 0,
+      "sha256": "89d5829117650d8e829c06e8d4225f0dd2596ee8336f40e95809c7e1617fce3c"
+    },
+    {
+      "title": "PEANUT BUTTER",
+      "location": "OEBPS/9781784880422_Split15.html",
+      "images": 2,
+      "headings": [
+        "PEANUT BUTTER",
+        "YOU NEED"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-016",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-016.md",
+      "characters": 454,
+      "text_sha256": "45ac74daa9d8163b7fc2be8ab5c8c4a71606a15dbf2aa11fe411bb58cb051d0a",
+      "replacement_characters": 0,
+      "sha256": "9720b871ebc415f09ab16f0d1ac9675379d723c1a863c4f16ae1b48e1c42d79d"
+    },
+    {
+      "title": "BLUEBERRY JAM",
+      "location": "OEBPS/9781784880422_Split16.html",
+      "images": 2,
+      "headings": [
+        "BLUEBERRY JAM",
+        "YOU NEED"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-017",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-017.md",
+      "characters": 484,
+      "text_sha256": "0c345e4772783beaa4f28fb6f2f7af22239be2c8c0f8ae497d7d2fc374329678",
+      "replacement_characters": 0,
+      "sha256": "61adf00eb754b83f89005a08bd960b0c077b5762e433dcc8a2d44bc2ef75e94d"
+    },
+    {
+      "title": "CHOCOLATE SPREAD",
+      "location": "OEBPS/9781784880422_Split17.html",
+      "images": 2,
+      "headings": [
+        "CHOCOLATE SPREAD",
+        "YOU NEED"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-018",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-018.md",
+      "characters": 722,
+      "text_sha256": "77fd5d940d35c2700d2cecf3e8662d46f61e831202c175b96c73505eabc07616",
+      "replacement_characters": 0,
+      "sha256": "dc915d758f8c88994a24cdf6a907a7d499e248da873d312f8a4c77fc6f1ad5da"
+    },
+    {
+      "title": "PASTRY",
+      "location": "OEBPS/9781784880422_Split18.html",
+      "images": 2,
+      "headings": [
+        "PASTRY",
+        "YOU NEED"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-019",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-019.md",
+      "characters": 514,
+      "text_sha256": "a0d19c21a9fee68696e907c39488ad1a47009c3ff0b6ca4ed990e0979074e837",
+      "replacement_characters": 0,
+      "sha256": "2295a36ee8121baa9916a586752f5cf006de1f4092990863c4f9a303dd6e5f92"
+    },
+    {
+      "title": "YOGHURT",
+      "location": "OEBPS/9781784880422_Split19.html",
+      "images": 2,
+      "headings": [
+        "YOGHURT",
+        "YOU NEED"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-020",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-020.md",
+      "characters": 707,
+      "text_sha256": "5f0b59efcfd930425b9ee43cea9f138b984d6985991f5645b4e0285cca6a3b5a",
+      "replacement_characters": 0,
+      "sha256": "d03ca5795463afaed9bb291dbbcfdc66740f6e5635d18e387d01962ebeeccb61"
+    },
+    {
+      "title": "VINAIGRETTE",
+      "location": "OEBPS/9781784880422_Split20.html",
+      "images": 2,
+      "headings": [
+        "VINAIGRETTE",
+        "YOU NEED"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-021",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-021.md",
+      "characters": 348,
+      "text_sha256": "b72cfbc82b19dd76ffd9fe513e9415cd51f97a1e3e1c26bdebc8925d9b94741d",
+      "replacement_characters": 0,
+      "sha256": "7df80315c4e4be7f340520ce077c6bd62ad45ed12f38274e04930860573e603e"
+    },
+    {
+      "title": "CREAMY DRESSING",
+      "location": "OEBPS/9781784880422_Split21.html",
+      "images": 2,
+      "headings": [
+        "CREAMY DRESSING",
+        "YOU NEED"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-022",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-022.md",
+      "characters": 481,
+      "text_sha256": "bff828d3d60c59e15102119906afb85ce467fbfe29f767b374eff425ae973a6f",
+      "replacement_characters": 0,
+      "sha256": "db244a06c23dc4c99d9d5571d47d0d9a44d53fdde156ef5c38d046e055cbc299"
+    },
+    {
+      "title": "WHOLEMEAL LOAF",
+      "location": "OEBPS/9781784880422_Split22.html",
+      "images": 2,
+      "headings": [
+        "WHOLEMEAL LOAF",
+        "YOU NEED"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-023",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-023.md",
+      "characters": 1097,
+      "text_sha256": "7be83a4187d6df51bea2c2c08ab7c8f3934ac52c6e69bdb175806b6e7d44f678",
+      "replacement_characters": 0,
+      "sha256": "ed580705c927322d4388b85afd5b85d11e299aec929ee67b35909972f5f4a03e"
+    },
+    {
+      "title": "OEBPS/9781784880422_Split23.html",
+      "location": "OEBPS/9781784880422_Split23.html",
+      "images": 1,
+      "headings": [],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-024",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-024.md",
+      "characters": 0,
+      "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "replacement_characters": 0,
+      "sha256": "038552a8181b5030f9837409b71d23745a37d963eeae4e651a7dda258de256b7"
+    },
+    {
+      "title": "Mango & carrot smoothie",
+      "location": "OEBPS/9781784880422_Split24.html",
+      "images": 0,
+      "headings": [],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-025",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-025.md",
+      "characters": 291,
+      "text_sha256": "be4944f2c3b977e798b431147688d5616a7b604f1df9485e6ac22533ae0137a9",
+      "replacement_characters": 0,
+      "sha256": "42ad345e118667f4f0374fa9c5af81ecfb47b57dfff8b6cb5cbb350f58bdb020"
+    },
+    {
+      "title": "MANGO & CARROT SMOOTHIE",
+      "location": "OEBPS/9781784880422_Split25.html",
+      "images": 2,
+      "headings": [
+        "MANGO & CARROT SMOOTHIE",
+        "YOU NEED"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-026",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-026.md",
+      "characters": 502,
+      "text_sha256": "1b029129f995fe9ed04d3f2283c05f9f6b5e5aebd8331f9ed0e2ee9db95375e7",
+      "replacement_characters": 0,
+      "sha256": "330968af4e4f664ae027a8a005dd1e674df42faf140f980cec01ef79afa09056"
+    },
+    {
+      "title": "FRUIT SPRITZER",
+      "location": "OEBPS/9781784880422_Split26.html",
+      "images": 2,
+      "headings": [
+        "FRUIT SPRITZER",
+        "YOU NEED"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-027",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-027.md",
+      "characters": 637,
+      "text_sha256": "e6c18a6c9e11ea58b637d016a5aaabf166a145e38e627d0561f009beb3e49075",
+      "replacement_characters": 0,
+      "sha256": "1ca4af7ca3a98f97df3342e7eeed98fccbcfaf4b0890340096fc5ebb82720454"
+    },
+    {
+      "title": "BEETROOT SMOOTHIE",
+      "location": "OEBPS/9781784880422_Split27.html",
+      "images": 2,
+      "headings": [
+        "BEETROOT SMOOTHIE",
+        "YOU NEED"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-028",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-028.md",
+      "characters": 448,
+      "text_sha256": "9ab07fa0b0029805982f54fa48a49787388e0418d25a49887084c9a0ffabbc4f",
+      "replacement_characters": 0,
+      "sha256": "4b4a589580154c11fa36b9d941a30b2967e12c152aad91a06f50181c86a6373a"
+    },
+    {
+      "title": "DATE & OAT THICKSHAKE",
+      "location": "OEBPS/9781784880422_Split28.html",
+      "images": 2,
+      "headings": [
+        "DATE & OAT THICKSHAKE",
+        "YOU NEED"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-029",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-029.md",
+      "characters": 383,
+      "text_sha256": "54397aa9310d01810a487f9105bc5804ddb4c60e719d7e318f0871cbaf80d982",
+      "replacement_characters": 0,
+      "sha256": "f847d9f4c16d5ae940b9e2c672f257df1f1113b4e548d4d15ee077d2410c5bf0"
+    },
+    {
+      "title": "PEANUT BUTTER & CHOCOLATE SHAKE",
+      "location": "OEBPS/9781784880422_Split29.html",
+      "images": 2,
+      "headings": [
+        "PEANUT BUTTER & CHOCOLATE SHAKE",
+        "YOU NEED"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-030",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-030.md",
+      "characters": 369,
+      "text_sha256": "6ae7b30188019c0fbf3a583b683a7d1dfeaa156dee07856eb32315d67333438e",
+      "replacement_characters": 0,
+      "sha256": "7d1591f40b340587b0c624daf1e45303ea358965c9eff4fa8db501e2c77c7868"
+    },
+    {
+      "title": "BERRY RIPPLE PORRIDGE",
+      "location": "OEBPS/9781784880422_Split30.html",
+      "images": 2,
+      "headings": [
+        "BERRY RIPPLE PORRIDGE",
+        "YOU NEED"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-031",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-031.md",
+      "characters": 927,
+      "text_sha256": "aced0c373adbf4497ee99b6dad39a7bf0e1c8d5835fbaf68728cfcb48fab10f8",
+      "replacement_characters": 0,
+      "sha256": "5253d13c26d3fb38b5898ea90a3501c322ff2c5f1c8546a159695b86dcd21519"
+    },
+    {
+      "title": "GRANOLA",
+      "location": "OEBPS/9781784880422_Split31.html",
+      "images": 2,
+      "headings": [
+        "GRANOLA",
+        "YOU NEED"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-032",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-032.md",
+      "characters": 931,
+      "text_sha256": "61b64f61afebaab547b175a9184b512bdf21cf7fac0bf1b1081d6fe34719eee2",
+      "replacement_characters": 0,
+      "sha256": "e841df489f2431ae3b4f1511d1a61af54679af2e07fecb9b5bca6b6402d58a06"
+    },
+    {
+      "title": "LUXE MUESLI",
+      "location": "OEBPS/9781784880422_Split32.html",
+      "images": 2,
+      "headings": [
+        "LUXE MUESLI",
+        "YOU NEED"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-033",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-033.md",
+      "characters": 667,
+      "text_sha256": "3e676fadc37bc868cde5b65cb415797c5b27529d2ee5427f00951eb7b9093645",
+      "replacement_characters": 0,
+      "sha256": "fb4a65f270dd27f6956c53a5eda900c71febc21eb29f0523d93219cb842bb37a"
+    },
+    {
+      "title": "BIRCHER MUESLI",
+      "location": "OEBPS/9781784880422_Split33.html",
+      "images": 2,
+      "headings": [
+        "BIRCHER MUESLI",
+        "YOU NEED"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-034",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-034.md",
+      "characters": 681,
+      "text_sha256": "63f3c99fb1b5bd0a82eeb1a7edb9608da440d17b04f3ad7f85891fb97d74b757",
+      "replacement_characters": 0,
+      "sha256": "9d5407004cce1b9d5a21c9aaac58a059f18989d0c2dd5a4fba76b3890568c3cc"
+    },
+    {
+      "title": "PANCAKES WITH SAUTÉED PEACHES",
+      "location": "OEBPS/9781784880422_Split34.html",
+      "images": 2,
+      "headings": [
+        "PANCAKES WITH SAUTÉED PEACHES"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-035",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-035.md",
+      "characters": 1128,
+      "text_sha256": "0a4a45375cc73316071cadd9f84c1f05c109891f288ba0ad29bf67e8166ae88f",
+      "replacement_characters": 0,
+      "sha256": "cf3d8a78ce281f9de2e53200ef4087191180c767a1aacd8660fd1e67f51070a0"
+    },
+    {
+      "title": "RYE & BERRY WAFFLES",
+      "location": "OEBPS/9781784880422_Split35.html",
+      "images": 2,
+      "headings": [
+        "RYE & BERRY WAFFLES",
+        "YOU NEED"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-036",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-036.md",
+      "characters": 945,
+      "text_sha256": "8d6d7c7b4aafd81016f868f4f326530f7562f329d543525ae4119971b0e23e17",
+      "replacement_characters": 0,
+      "sha256": "5e21cfa07bbdf09f7690720cce1c53dec0c9c8383f087a55292cbaa8138530cf"
+    },
+    {
+      "title": "BANANA FRENCH TOAST",
+      "location": "OEBPS/9781784880422_Split36.html",
+      "images": 2,
+      "headings": [
+        "BANANA FRENCH TOAST",
+        "YOU NEED"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-037",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-037.md",
+      "characters": 1175,
+      "text_sha256": "d516cf5b1840772b0f5aa727140378ea79ec29fbf9e3015cc0198ba255f2dc24",
+      "replacement_characters": 0,
+      "sha256": "c9e698123bb0fd18880e23905296652ffc408e41a212839ba14edd42e0c7d0b4"
+    },
+    {
+      "title": "STRAWBERRY CREAM CHEESE TOAST",
+      "location": "OEBPS/9781784880422_Split37.html",
+      "images": 2,
+      "headings": [
+        "STRAWBERRY CREAM CHEESE TOAST",
+        "YOU NEED"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-038",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-038.md",
+      "characters": 392,
+      "text_sha256": "aac0267539315a3420d4821642686253ef2e643332e7f2fe2754b358b5b30e90",
+      "replacement_characters": 0,
+      "sha256": "883453774c2da0fbfe3b9293815e8c94307949c07d3565a5163e033ec8d4c5a9"
+    },
+    {
+      "title": "OEBPS/9781784880422_Split38.html",
+      "location": "OEBPS/9781784880422_Split38.html",
+      "images": 1,
+      "headings": [],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-039",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-039.md",
+      "characters": 0,
+      "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "replacement_characters": 0,
+      "sha256": "76b87c05c8de54fed2b29e9a6431a799aeb502c7231539a6497c51c80ad1a289"
+    },
+    {
+      "title": "Cinnamon popcorn",
+      "location": "OEBPS/9781784880422_Split39.html",
+      "images": 0,
+      "headings": [],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-040",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-040.md",
+      "characters": 293,
+      "text_sha256": "6512eb621b305c242c1664f1bd0a6914a951bb7fa4eefc109cb6eb1851229977",
+      "replacement_characters": 0,
+      "sha256": "2f4710fffe6099f8b070927cc66ad305c2d58381659842626cd49ee5199e094e"
+    },
+    {
+      "title": "CINNAMON POPCORN",
+      "location": "OEBPS/9781784880422_Split40.html",
+      "images": 2,
+      "headings": [
+        "CINNAMON POPCORN",
+        "YOU NEED"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-041",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-041.md",
+      "characters": 728,
+      "text_sha256": "54fb564863ffc51aca4a747bccf7c4b8ed865479df4f5922e393e7f2c8f8198e",
+      "replacement_characters": 0,
+      "sha256": "899d724677c96256b9a33036505104af213eedd22954e67bfbe9093b3fbb3393"
+    },
+    {
+      "title": "LIME & CHILLI ALMONDS",
+      "location": "OEBPS/9781784880422_Split41.html",
+      "images": 2,
+      "headings": [
+        "LIME & CHILLI ALMONDS",
+        "YOU NEED"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-042",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-042.md",
+      "characters": 842,
+      "text_sha256": "893dce3094a8e848d786324776ce2d16c06b0e35b40dd18ea17cb2c0782a03ca",
+      "replacement_characters": 0,
+      "sha256": "1b311e5812beeba09d1930746d7ba70a8f9d3caea7956c6954f2456ac9434ba7"
+    },
+    {
+      "title": "FRUIT ROLL-UPS",
+      "location": "OEBPS/9781784880422_Split42.html",
+      "images": 2,
+      "headings": [
+        "FRUIT ROLL-UPS",
+        "YOU NEED"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-043",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-043.md",
+      "characters": 924,
+      "text_sha256": "340b25eb991fffd4e1bf5555b983345dd21de6c116a96a672ddd324a42a4ef8e",
+      "replacement_characters": 0,
+      "sha256": "3262ebdce89e18e5d6869a64e97d394abd54346b3b6427c775d47a3846520fa0"
+    },
+    {
+      "title": "BERRY DIP WITH FRUIT CRUDITÉS",
+      "location": "OEBPS/9781784880422_Split43.html",
+      "images": 2,
+      "headings": [
+        "BERRY DIP WITH FRUIT CRUDITÉS",
+        "YOU NEED"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-044",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-044.md",
+      "characters": 496,
+      "text_sha256": "18720df70447f850c7683a8c5de071ddce98566b8aba8d7c3f3a58bcb4d30164",
+      "replacement_characters": 0,
+      "sha256": "7d09b6f995f50c833d540cccae321ab042fe7aa83986b1c23107fbabca60d72c"
+    },
+    {
+      "title": "WHIPPED BANANA TOAST",
+      "location": "OEBPS/9781784880422_Split44.html",
+      "images": 2,
+      "headings": [
+        "WHIPPED BANANA TOAST",
+        "YOU NEED"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-045",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-045.md",
+      "characters": 644,
+      "text_sha256": "87baae2fc8b77057ea059459d9b5a559eed55fab3a6fa7b7715c1ac413c888f9",
+      "replacement_characters": 0,
+      "sha256": "8885ba49e664ad4442522d67b82b83bfed91c9ab403929fd354619367a53ac28"
+    },
+    {
+      "title": "APPLE CRISPS",
+      "location": "OEBPS/9781784880422_Split45.html",
+      "images": 2,
+      "headings": [
+        "APPLE CRISPS",
+        "YOU NEED"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-046",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-046.md",
+      "characters": 625,
+      "text_sha256": "ef28a383ad9151f1997d9a8e583a171805dfa755ededc9aacedf1813b94c7605",
+      "replacement_characters": 0,
+      "sha256": "a255071bc8c6cf7d60bb5a17c4b4bbf20429e45e122896a74965bfcbb99e03cf"
+    },
+    {
+      "title": "ORANGE & SAFFRON GRISSINI",
+      "location": "OEBPS/9781784880422_Split46.html",
+      "images": 2,
+      "headings": [
+        "ORANGE & SAFFRON GRISSINI",
+        "YOU NEED"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-047",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-047.md",
+      "characters": 1362,
+      "text_sha256": "2fcfb0370e4686853b3cd0ff6e01f1e1527c2f8505e36339fd33639b20ad5e2c",
+      "replacement_characters": 0,
+      "sha256": "3541a886e95db2cf476e610090b4c299f4f8b61f3b469c4385741d51d9178009"
+    },
+    {
+      "title": "DOUGHNUT BALLS",
+      "location": "OEBPS/9781784880422_Split47.html",
+      "images": 2,
+      "headings": [
+        "DOUGHNUT BALLS",
+        "YOU NEED"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-048",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-048.md",
+      "characters": 1049,
+      "text_sha256": "fb44b4ae899490ffdb9240b76525c8d0897492b223b5c8c53a93e9c393882e38",
+      "replacement_characters": 0,
+      "sha256": "842545243f4cbafff6509dff58bb929043cf25d05043909d2b40b05a564a7509"
+    },
+    {
+      "title": "APRICOT & COCONUT BALLS",
+      "location": "OEBPS/9781784880422_Split48.html",
+      "images": 2,
+      "headings": [
+        "APRICOT & COCONUT BALLS",
+        "YOU NEED"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-049",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-049.md",
+      "characters": 655,
+      "text_sha256": "fd5271678991193d8cb2da9b3422646b01294270c1b04d8e8d1ed0ea28b21e5f",
+      "replacement_characters": 0,
+      "sha256": "9b599431268955beb683fcd6a511f69dc0a843e31152ed88be6d9b2139d3e683"
+    },
+    {
+      "title": "CHOCOLATE ENERGY BARS",
+      "location": "OEBPS/9781784880422_Split49.html",
+      "images": 2,
+      "headings": [
+        "CHOCOLATE ENERGY BARS",
+        "YOU NEED"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-050",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-050.md",
+      "characters": 1048,
+      "text_sha256": "554c16b958b6cfce8c2d896c045ffa6d26d941e3db4aa51aa50d4c0b4a131ef4",
+      "replacement_characters": 0,
+      "sha256": "855c0b3fce09b03b4ef226531cfd33b49c531ba99cd06a1920ee678eb3fc2633"
+    },
+    {
+      "title": "FRUIT & NUT BARS",
+      "location": "OEBPS/9781784880422_Split50.html",
+      "images": 2,
+      "headings": [
+        "FRUIT & NUT BARS",
+        "YOU NEED"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-051",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-051.md",
+      "characters": 655,
+      "text_sha256": "6ab4abfe5b1659ae92cd0899b21f27ad464d5c1cf13ed12224b814dfa7bfe53b",
+      "replacement_characters": 0,
+      "sha256": "97f7aae737477e89358341a67c2e5e4b02652686727c25feabab1885b96128e9"
+    },
+    {
+      "title": "CHOCOLATE RAISINS",
+      "location": "OEBPS/9781784880422_Split51.html",
+      "images": 2,
+      "headings": [
+        "CHOCOLATE RAISINS",
+        "YOU NEED"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-052",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-052.md",
+      "characters": 832,
+      "text_sha256": "4a40b2ddc0e3d6f8ee8ab892301233cc39c83b919a9cbd72386a7aa849b160cd",
+      "replacement_characters": 0,
+      "sha256": "357180506404f44de975f165f2682f32975897fcbe3bd21761be1d33f2d424e5"
+    },
+    {
+      "title": "STUFFED DATES",
+      "location": "OEBPS/9781784880422_Split52.html",
+      "images": 2,
+      "headings": [
+        "STUFFED DATES",
+        "YOU NEED"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-053",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-053.md",
+      "characters": 462,
+      "text_sha256": "ec0f9a6f906885b6ff77b792e0cb46cd00a94f7b6b9ba54210d3592ef7a6f844",
+      "replacement_characters": 0,
+      "sha256": "e84a6823b34f56c2f9d51828167a5476b12490565282171a004ebb00527eb732"
+    },
+    {
+      "title": "FREEZER FUDGE",
+      "location": "OEBPS/9781784880422_Split53.html",
+      "images": 2,
+      "headings": [
+        "FREEZER FUDGE",
+        "YOU NEED"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-054",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-054.md",
+      "characters": 599,
+      "text_sha256": "ea0804ad6a1fda7f157dcdae926753794199cd7b6e304067f47c100ea82da1a8",
+      "replacement_characters": 0,
+      "sha256": "c8a14b5e9c74cb1045695158bca18674bd5cb4de50ff2ce9884cd14caeb91981"
+    },
+    {
+      "title": "OEBPS/9781784880422_Split54.html",
+      "location": "OEBPS/9781784880422_Split54.html",
+      "images": 1,
+      "headings": [],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-055",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-055.md",
+      "characters": 0,
+      "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "replacement_characters": 0,
+      "sha256": "dd94bf0c559e11213213c67ff506b885fcc0d622202c015a71e5941bf8e1196e"
+    },
+    {
+      "title": "Date & spelt crackers",
+      "location": "OEBPS/9781784880422_Split55.html",
+      "images": 0,
+      "headings": [],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-056",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-056.md",
+      "characters": 244,
+      "text_sha256": "8ee0903b52ce92a2ccbce49c7e4cabd0eb5910f422d81a7e7f8dd5fc102cc1be",
+      "replacement_characters": 0,
+      "sha256": "4245d51d395ce50fb3cbba61f4f90719c784c9f3ab74031baa2623bf94649f8d"
+    },
+    {
+      "title": "DATE & SPELT CRACKERS",
+      "location": "OEBPS/9781784880422_Split56.html",
+      "images": 2,
+      "headings": [
+        "DATE & SPELT CRACKERS",
+        "YOU NEED"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-057",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-057.md",
+      "characters": 979,
+      "text_sha256": "aecb91c41b33217a8e0753d9a007d47ded272ae2562e236b125f255acbf64ed5",
+      "replacement_characters": 0,
+      "sha256": "2fdb8381c28cd9339f16b3c84a0d16d7a4024829e0cf25ad94a9915c8454d560"
+    },
+    {
+      "title": "BLUEBERRY & APPLE MUFFINS",
+      "location": "OEBPS/9781784880422_Split57.html",
+      "images": 2,
+      "headings": [
+        "BLUEBERRY & APPLE MUFFINS",
+        "YOU NEED"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-058",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-058.md",
+      "characters": 919,
+      "text_sha256": "278fe44dd874c5139ca6dc07cd3daea3dabdcbc5ca6dd40307d391f812e54dff",
+      "replacement_characters": 0,
+      "sha256": "93bddc4aa377a4692ef866afdeeef691cc4958b264053b59ba45acbae0efea1c"
+    },
+    {
+      "title": "SEEDY PEACH MUFFINS",
+      "location": "OEBPS/9781784880422_Split58.html",
+      "images": 2,
+      "headings": [
+        "SEEDY PEACH MUFFINS",
+        "YOU NEED"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-059",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-059.md",
+      "characters": 994,
+      "text_sha256": "99c686da828bf558d3b7f7ca693fa0e4b26116f869bfbd149bded63fb0f610ca",
+      "replacement_characters": 0,
+      "sha256": "092b193aa255bf47c2b386ef8dd85c10ac270626792e4318dd774a2b4dcffc7c"
+    },
+    {
+      "title": "BANANA LOAF",
+      "location": "OEBPS/9781784880422_Split59.html",
+      "images": 2,
+      "headings": [
+        "BANANA LOAF",
+        "YOU NEED"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-060",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-060.md",
+      "characters": 1100,
+      "text_sha256": "765a2c11c6b4a22e8ad8f5ca642225fd39f016a4239666df58a11d9426e30356",
+      "replacement_characters": 0,
+      "sha256": "ebb702d7ef9c43b42d8b9adf85b82082d39e33467b3addfc94e9eab5d7c06ea4"
+    },
+    {
+      "title": "CHOCOLATE TORTE",
+      "location": "OEBPS/9781784880422_Split60.html",
+      "images": 2,
+      "headings": [
+        "CHOCOLATE TORTE",
+        "YOU NEED"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-061",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-061.md",
+      "characters": 1017,
+      "text_sha256": "2b7fc6dcc62c03e5b2d3f5f7dfa6d4036bc13553cd62e6a732b59999fa2a1e6e",
+      "replacement_characters": 0,
+      "sha256": "53c044e501da56618f6584716979947f6c200a3711df1928f19f0a6358d3d381"
+    },
+    {
+      "title": "CARROT CAKE",
+      "location": "OEBPS/9781784880422_Split61.html",
+      "images": 2,
+      "headings": [
+        "CARROT CAKE",
+        "YOU NEED",
+        "FOR THE ICING"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-062",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-062.md",
+      "characters": 1277,
+      "text_sha256": "1fbd8e46daf97e1ede2f05570687b34a170db79b8fd4780fa5e2fca1f73464ed",
+      "replacement_characters": 0,
+      "sha256": "3de4f794d43e54a6ade62b8e428506011d392a8969a52a5db5b64e551ed2bc0a"
+    },
+    {
+      "title": "RASPBERRY & ALMOND FOCACCIA",
+      "location": "OEBPS/9781784880422_Split62.html",
+      "images": 2,
+      "headings": [
+        "RASPBERRY & ALMOND FOCACCIA",
+        "YOU NEED"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-063",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-063.md",
+      "characters": 1396,
+      "text_sha256": "aa2def72d1b1a136cf168516bc02a7e4b1b6702b8e70f8d7fce570882a36b905",
+      "replacement_characters": 0,
+      "sha256": "ede3067fb4ae28a912e0ef6b38fbc585f7e5d20beb6bdd93e3e4ca5a952e3299"
+    },
+    {
+      "title": "SWEET POTATO SCONES",
+      "location": "OEBPS/9781784880422_Split63.html",
+      "images": 2,
+      "headings": [
+        "SWEET POTATO SCONES",
+        "YOU NEED"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-064",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-064.md",
+      "characters": 1136,
+      "text_sha256": "ab12175d1c1988c6917d0d49d2f8260f590c3adecd71451bd6daad74cb52f59e",
+      "replacement_characters": 0,
+      "sha256": "35ed9ecf2217809fedb73806008764da440ee4de0e6bb33847a23d4eeca21968"
+    },
+    {
+      "title": "PEANUT BUTTER COOKIES",
+      "location": "OEBPS/9781784880422_Split64.html",
+      "images": 2,
+      "headings": [
+        "PEANUT BUTTER COOKIES",
+        "YOU NEED"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-065",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-065.md",
+      "characters": 888,
+      "text_sha256": "fde61c364f2cd2eddc7d7e24817cd70598ca69754a2acf4da445faead0b664bf",
+      "replacement_characters": 0,
+      "sha256": "850077a513cf962d8a711519c1366e90baff48c3a9f1c53bcf9299e31152f983"
+    },
+    {
+      "title": "CHOCOLATE OATMEAL COOKIES",
+      "location": "OEBPS/9781784880422_Split65.html",
+      "images": 2,
+      "headings": [
+        "CHOCOLATE OATMEAL COOKIES",
+        "YOU NEED"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-066",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-066.md",
+      "characters": 736,
+      "text_sha256": "79dd9f3a05f9c84b1758e487fec6a28208d2878c99f97ad7a1b34c7e1ed8dfab",
+      "replacement_characters": 0,
+      "sha256": "826853b6cea17500900a3280397c6527121717005613a0a2f2d292b4d6f3fd1f"
+    },
+    {
+      "title": "THUMB PRINT BISCUITS",
+      "location": "OEBPS/9781784880422_Split66.html",
+      "images": 2,
+      "headings": [
+        "THUMB PRINT BISCUITS",
+        "YOU NEED"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-067",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-067.md",
+      "characters": 1043,
+      "text_sha256": "855606ed05e05a37d7f6aadd63322fa262d25208c793d5fc3542a3f1de345b40",
+      "replacement_characters": 0,
+      "sha256": "fac94f36df70a40764394ff6b769ebe78ef675375249d9ced7ecdab52a20aa7f"
+    },
+    {
+      "title": "OEBPS/9781784880422_Split67.html",
+      "location": "OEBPS/9781784880422_Split67.html",
+      "images": 1,
+      "headings": [],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-068",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-068.md",
+      "characters": 0,
+      "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "replacement_characters": 0,
+      "sha256": "b70bdb12023ba474a0471845a442502bf1e83de54e72f2a33ce6de95ce764132"
+    },
+    {
+      "title": "Fruit salad & rosewater dressing",
+      "location": "OEBPS/9781784880422_Split68.html",
+      "images": 0,
+      "headings": [],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-069",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-069.md",
+      "characters": 335,
+      "text_sha256": "2f80291d958b2f6e1181773d829b36f6277229d635757e56727902f13b133d8d",
+      "replacement_characters": 0,
+      "sha256": "9ce8d384f056e6e903151a12f3059b7d92fb811b91c8131040b009810f25d458"
+    },
+    {
+      "title": "FRUIT SALAD & ROSEWATER DRESSING",
+      "location": "OEBPS/9781784880422_Split69.html",
+      "images": 2,
+      "headings": [
+        "FRUIT SALAD & ROSEWATER DRESSING",
+        "YOU NEED"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-070",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-070.md",
+      "characters": 706,
+      "text_sha256": "2cadcd6a9e0dd26a7e621ff53eac1d39a841d8c190f94143bf61b6ae64881967",
+      "replacement_characters": 0,
+      "sha256": "ed59757c6e44fc17274b05752963df38e085c0a0ad9e38b7bbbf4c47cd601fca"
+    },
+    {
+      "title": "SAUCY PEARS WITH PECANS",
+      "location": "OEBPS/9781784880422_Split70.html",
+      "images": 2,
+      "headings": [
+        "SAUCY PEARS WITH PECANS",
+        "YOU NEED"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-071",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-071.md",
+      "characters": 788,
+      "text_sha256": "0136f021c6dda7210c8be4a4367e33c3603b5df89bde68e8b1c245ea8669da02",
+      "replacement_characters": 0,
+      "sha256": "8591e16f0b3fd5594fa17410a0bfad4753566478db10f0a701f09c24b750c043"
+    },
+    {
+      "title": "FIG & MINT SYLLABUB",
+      "location": "OEBPS/9781784880422_Split71.html",
+      "images": 2,
+      "headings": [
+        "FIG & MINT SYLLABUB",
+        "YOU NEED"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-072",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-072.md",
+      "characters": 814,
+      "text_sha256": "23ee7eac9b86d47878ae635710cf6d775eb26d58d87b7ecb19dabe8d19df4634",
+      "replacement_characters": 0,
+      "sha256": "933b0dcc592593a17f9a0ce375a7628bef2bc6e3dc65ebcd24c5780a793efd7e"
+    },
+    {
+      "title": "CHOCOLATE MOUSSE",
+      "location": "OEBPS/9781784880422_Split72.html",
+      "images": 2,
+      "headings": [
+        "CHOCOLATE MOUSSE",
+        "YOU NEED"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-073",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-073.md",
+      "characters": 573,
+      "text_sha256": "3c2e0c858befdf771eef53f7b0046c8cd43fc525acdd985facaec11879aa1f67",
+      "replacement_characters": 0,
+      "sha256": "743068897232801acc1c4165f930788d8ed1441cd317d55246a9375ec6881264"
+    },
+    {
+      "title": "BERRY CHIA PUDDING",
+      "location": "OEBPS/9781784880422_Split73.html",
+      "images": 2,
+      "headings": [
+        "BERRY CHIA PUDDING",
+        "YOU NEED"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-074",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-074.md",
+      "characters": 500,
+      "text_sha256": "c1fbd6d6a7ee46ab23d16964356208fde9d833670e5efe5dfcd2207c5b31da38",
+      "replacement_characters": 0,
+      "sha256": "a4debc2188c7106c0f33483648008edb30097f419f17bc71aaba32480a02dec4"
+    },
+    {
+      "title": "BREAD & BUTTER PUDDING",
+      "location": "OEBPS/9781784880422_Split74.html",
+      "images": 2,
+      "headings": [
+        "BREAD & BUTTER PUDDING",
+        "YOU NEED"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-075",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-075.md",
+      "characters": 906,
+      "text_sha256": "8d8af8e7ba031e6dac3bfd0a4988d192ea441eb87a32efb43450cc9d5503eb4a",
+      "replacement_characters": 0,
+      "sha256": "60fe0f945992045ef726b9f48af80e021daf71752e65d8ef71a3ab8a61a3902e"
+    },
+    {
+      "title": "APPLE & RASPBERRY JELLY",
+      "location": "OEBPS/9781784880422_Split75.html",
+      "images": 2,
+      "headings": [
+        "APPLE & RASPBERRY JELLY",
+        "YOU NEED"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-076",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-076.md",
+      "characters": 700,
+      "text_sha256": "8454f11711d8589a13f041b4e3820bb8f8d6c3cc109ba42c6ce412d4a1c17b25",
+      "replacement_characters": 0,
+      "sha256": "ff50a4a57a4e8b52c1b6b8071ae1acdcdb4ea7c7ae01a9839d97d35a0211b720"
+    },
+    {
+      "title": "FRUIT CRUMBLE",
+      "location": "OEBPS/9781784880422_Split76.html",
+      "images": 2,
+      "headings": [
+        "FRUIT CRUMBLE",
+        "YOU NEED"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-077",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-077.md",
+      "characters": 1149,
+      "text_sha256": "b385d43628bf93245c5a15d0543dbc0d0d32d342f74f211c45e24299e9fc7030",
+      "replacement_characters": 0,
+      "sha256": "b15e54e2fde5522634e8d186ee0d501bccebc319a84591ea22e0ff85ca12a4ec"
+    },
+    {
+      "title": "APPLE PIE",
+      "location": "OEBPS/9781784880422_Split77.html",
+      "images": 2,
+      "headings": [
+        "APPLE PIE",
+        "YOU NEED"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-078",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-078.md",
+      "characters": 1165,
+      "text_sha256": "d9e781b03fb60c8c2bb8a6487c543925dc201aefb4147acfa345dca5ede4ca9f",
+      "replacement_characters": 0,
+      "sha256": "032a3d20025b568f3871d47698f515b8343e27335b632a818e602d24581b4a24"
+    },
+    {
+      "title": "BLUEBERRY CHEESECAKE",
+      "location": "OEBPS/9781784880422_Split78.html",
+      "images": 2,
+      "headings": [
+        "BLUEBERRY CHEESECAKE",
+        "YOU NEED"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-079",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-079.md",
+      "characters": 918,
+      "text_sha256": "afe7f7d6a8f596ccb3f7e4b52d4aa83a24875daa145239fbf5110a9ba26079a3",
+      "replacement_characters": 0,
+      "sha256": "318e68d8c03e6b7e4b2c5f2552326c58dfc99f26b807bcf1e1d1649289d5d86a"
+    },
+    {
+      "title": "LIME & COCONUT ICE CREAM",
+      "location": "OEBPS/9781784880422_Split79.html",
+      "images": 2,
+      "headings": [
+        "LIME & COCONUT ICE CREAM",
+        "YOU NEED"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-080",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-080.md",
+      "characters": 745,
+      "text_sha256": "c265b7ab2d2d14604c3cce4ed45321fe8d245701a0117b2f1f6b9eb43e18f15c",
+      "replacement_characters": 0,
+      "sha256": "709aa9494259b0a5c2de1c5f01997d7ffaa70bf512cd9117277c741194b698b6"
+    },
+    {
+      "title": "BERRY ICE CREAM",
+      "location": "OEBPS/9781784880422_Split80.html",
+      "images": 2,
+      "headings": [
+        "BERRY ICE CREAM",
+        "YOU NEED"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-081",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-081.md",
+      "characters": 467,
+      "text_sha256": "8777d41f1e8ccf617372dd5fad43ae7cdc2c6f3e7ef73c232af19d2478dfd9ba",
+      "replacement_characters": 0,
+      "sha256": "d579de01cf75f98622a3ca51e78595b2022cf886065e928fa4b0a7b0fb5076ad"
+    },
+    {
+      "title": "CHOCOLATE ICE CREAM",
+      "location": "OEBPS/9781784880422_Split81.html",
+      "images": 2,
+      "headings": [
+        "CHOCOLATE ICE CREAM",
+        "YOU NEED"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-082",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-082.md",
+      "characters": 428,
+      "text_sha256": "02d101f821f766e406ac764f45b31b72260eecf1153f2a18f2c5007e87f646a9",
+      "replacement_characters": 0,
+      "sha256": "d1c048fc60417e951c1fc3d85c703cf1ec423c7fb3d92464c7d6ac0549fa7f46"
+    },
+    {
+      "title": "STRAWBERRY ICE POPS",
+      "location": "OEBPS/9781784880422_Split82.html",
+      "images": 2,
+      "headings": [
+        "STRAWBERRY ICE POPS",
+        "YOU NEED"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-083",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-083.md",
+      "characters": 445,
+      "text_sha256": "576d969b51c2c73cdbbf69a3f651c6fb977b20d25f29433be0247b4633f81ea6",
+      "replacement_characters": 0,
+      "sha256": "32bbc896c2cc127377c5648b4e9b8d11bee37941070e74c94b1f5655770b6a4c"
+    },
+    {
+      "title": "MELON & APPLE GRANITA",
+      "location": "OEBPS/9781784880422_Split83.html",
+      "images": 2,
+      "headings": [
+        "MELON & APPLE GRANITA",
+        "YOU NEED"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-084",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-084.md",
+      "characters": 699,
+      "text_sha256": "b20c8949c6e701ed94774ff76047ba04d094f8a2cd3dd261da2d559b8fad4d52",
+      "replacement_characters": 0,
+      "sha256": "f9d90a6a69ae22b4b2fb545438056a574015b4e4e4e4f793e8693c1c4af25c04"
+    },
+    {
+      "title": "GLOSSARY",
+      "location": "OEBPS/9781784880422_Split84.html",
+      "images": 0,
+      "headings": [
+        "GLOSSARY"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-085",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-085.md",
+      "characters": 2611,
+      "text_sha256": "748ca398d0e5ecb3d90495cd64502bcd2d3ee22b8ff9224f4a1dc6f07afafac0",
+      "replacement_characters": 0,
+      "sha256": "2fd41dfbe32602329947212506d9dc2e227c88eecf92b610151ce02d0c2d3ace"
+    },
+    {
+      "title": "INDEX",
+      "location": "OEBPS/9781784880422_Split85.html",
+      "images": 0,
+      "headings": [
+        "INDEX"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-086",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-086.md",
+      "characters": 4018,
+      "text_sha256": "c1edb95d4e5a4eb0fce9df0e13c605762d145b0d045d2a133f3ed584778f9505",
+      "replacement_characters": 0,
+      "sha256": "36397c68f8f1c85f2e36aa93224b35f13aa5b8e289f94c1b0172d6a32b01ba71"
+    },
+    {
+      "title": "My thanks to Catie Ziller and the team for all the hard work that has made this book",
+      "location": "OEBPS/9781784880422_Split86.html",
+      "images": 0,
+      "headings": [],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-087",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-087.md",
+      "characters": 868,
+      "text_sha256": "0454e9215dddddc00101dd1fa9ff747ede9b84841d8be56a673b74a992ee76e5",
+      "replacement_characters": 0,
+      "sha256": "981c2e152c9e49127e71f1ec6cd222b051937366a37746ca87e260f9d1260294"
+    },
+    {
+      "title": "Sugar Free by Sue Quinn",
+      "location": "OEBPS/9781784880422_Split87.html",
+      "images": 0,
+      "headings": [],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-SUE-QUINN-SUGAR-FREE-SEC-088",
+      "path": "09_Sources/Full-Books/Pages/sue-quinn-sugar-free/SRC-SUE-QUINN-SUGAR-FREE-SEC-088.md",
+      "characters": 1374,
+      "text_sha256": "6aaeea0cdbf077cb8a31379e52d9df463ce7d03e635e21c12fe7b249830d9d23",
+      "replacement_characters": 0,
+      "sha256": "d69d37ba04f334d2cb30e77f20290326f0748aff86cf3fabe6332d44a69a1cbd"
+    }
+  ],
+  "limitations": [
+    "Images are preserved in the original file; image text is not OCR-verified.",
+    "EPUB section positions and PDF file pages are not invented print page numbers.",
+    "Extraction is not culinary, nutritional or medical validation."
+  ]
+}

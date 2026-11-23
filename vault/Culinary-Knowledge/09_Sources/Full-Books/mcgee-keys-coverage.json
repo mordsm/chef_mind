@@ -1,0 +1,457 @@
+{
+  "source_id": "SRC-MCGEE-KEYS-2010",
+  "source_sha256": "bc25989bd1cac37709698b912e875f17dc15a1a40190836fa48e455bcb6148bc",
+  "sections": [
+    {
+      "id": "BOOK-MCGEE-KEYS-SEC-001",
+      "path": "09_Sources/Full-Books/Keys-2010/BOOK-MCGEE-KEYS-SEC-001.md",
+      "title": "OEBPS/Text/part0000.xhtml",
+      "epub_member": "OEBPS/Text/part0000.xhtml",
+      "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "characters": 0,
+      "replacement_characters": 0,
+      "sha256": "9dc705021fefddb6f5e857d70786cf00e3419dd455d08cdcb2cfdf39c46029ec"
+    },
+    {
+      "id": "BOOK-MCGEE-KEYS-SEC-002",
+      "path": "09_Sources/Full-Books/Keys-2010/BOOK-MCGEE-KEYS-SEC-002.md",
+      "title": "Table of Contents",
+      "epub_member": "OEBPS/Text/part0001.xhtml",
+      "text_sha256": "535a3dfc94a7ada969a236c424a4c5b86c28665d4f5b731884174f70c89ef361",
+      "characters": 1416,
+      "replacement_characters": 0,
+      "sha256": "3d6cbccb889c208e5caf184d12946447ea583c4c81792be3be201b798c67b34c"
+    },
+    {
+      "id": "BOOK-MCGEE-KEYS-SEC-003",
+      "path": "09_Sources/Full-Books/Keys-2010/BOOK-MCGEE-KEYS-SEC-003.md",
+      "title": "Also by Harold McGee",
+      "epub_member": "OEBPS/Text/part0002.xhtml",
+      "text_sha256": "2f900f9cfc916200de63dd464b554391be91b7c68a6b0a54579ade7d7b683ef4",
+      "characters": 57,
+      "replacement_characters": 0,
+      "sha256": "fc888851753fa65f32972cd6a7cbfcc9f97af706121c09dd2cf5fd79b8483334"
+    },
+    {
+      "id": "BOOK-MCGEE-KEYS-SEC-004",
+      "path": "09_Sources/Full-Books/Keys-2010/BOOK-MCGEE-KEYS-SEC-004.md",
+      "title": "OEBPS/Text/part0003.xhtml",
+      "epub_member": "OEBPS/Text/part0003.xhtml",
+      "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "characters": 0,
+      "replacement_characters": 0,
+      "sha256": "7a3402ba78b2ca9a0813edf4d9b887b15b310c212b08c44fbd938802076a5aab"
+    },
+    {
+      "id": "BOOK-MCGEE-KEYS-SEC-005",
+      "path": "09_Sources/Full-Books/Keys-2010/BOOK-MCGEE-KEYS-SEC-005.md",
+      "title": "THE PENGUIN PRESS",
+      "epub_member": "OEBPS/Text/part0004.xhtml",
+      "text_sha256": "5461846422bae5f5a4bdede971f93ecbae4b83a1652cebc2b017d88a972e6f8a",
+      "characters": 2135,
+      "replacement_characters": 0,
+      "sha256": "afc3b4048c56090bff7b1afb6dc35311f68bc1b6deb2992a840bf2e989c9988b"
+    },
+    {
+      "id": "BOOK-MCGEE-KEYS-SEC-006",
+      "path": "09_Sources/Full-Books/Keys-2010/BOOK-MCGEE-KEYS-SEC-006.md",
+      "title": "To Florence and John",
+      "epub_member": "OEBPS/Text/part0005.xhtml",
+      "text_sha256": "8fc7cee3ce689cee98ed80a8005701700d7ba522256e3960595132c45b805246",
+      "characters": 20,
+      "replacement_characters": 0,
+      "sha256": "9afeb722f19b64a8846a869ab107cdb22e6aa5d3f85fbd22bacdc990d98d5f67"
+    },
+    {
+      "id": "BOOK-MCGEE-KEYS-SEC-007",
+      "path": "09_Sources/Full-Books/Keys-2010/BOOK-MCGEE-KEYS-SEC-007.md",
+      "title": "INTRODUCTION",
+      "epub_member": "OEBPS/Text/part0006.xhtml",
+      "text_sha256": "c9d34aebb1ed7fbdd24de13539231cef4eac66f98b248fd52c919dd5f67717f0",
+      "characters": 8756,
+      "replacement_characters": 0,
+      "sha256": "5ca8859e542de8b94454de8ab901df77b2e5241bca2bb40db7e4c315512f7cc6"
+    },
+    {
+      "id": "BOOK-MCGEE-KEYS-SEC-008",
+      "path": "09_Sources/Full-Books/Keys-2010/BOOK-MCGEE-KEYS-SEC-008.md",
+      "title": "Good cooking starts with a good understanding",
+      "epub_member": "OEBPS/Text/part0007.xhtml",
+      "text_sha256": "657a4d289c04601488e92b31e4b7d92f9282adacd81b64db0fae20afcbbd8444",
+      "characters": 45,
+      "replacement_characters": 0,
+      "sha256": "03f3481ab807f09d1e84f49dc68ee6d2bbbb226abc57f4d289288bbf2328031f"
+    },
+    {
+      "id": "BOOK-MCGEE-KEYS-SEC-009",
+      "path": "09_Sources/Full-Books/Keys-2010/BOOK-MCGEE-KEYS-SEC-009.md",
+      "title": "1 GETTING TO KNOW FOODS",
+      "epub_member": "OEBPS/Text/part0008.xhtml",
+      "text_sha256": "9e4e5ed25a30b12bfe4e6193386a91c659c5f5b1cc0fef8d3eea3714e9cf774e",
+      "characters": 23574,
+      "replacement_characters": 0,
+      "sha256": "2885e99ee2c66d1494954fd337696c98e8722a4dd3b7862e2641b62d9882875d"
+    },
+    {
+      "id": "BOOK-MCGEE-KEYS-SEC-010",
+      "path": "09_Sources/Full-Books/Keys-2010/BOOK-MCGEE-KEYS-SEC-010.md",
+      "title": "2 BASIC KITCHEN RESOURCES",
+      "epub_member": "OEBPS/Text/part0009.xhtml",
+      "text_sha256": "020dba0c79bd5c702b51b086f1cec3b4218b54b8dd0f3dae6f9f60af55b932d0",
+      "characters": 38626,
+      "replacement_characters": 0,
+      "sha256": "7e83e473890f09ae53e780fa7acf6c2ecd60ce1ed639647ac0f68c6b05fbba91"
+    },
+    {
+      "id": "BOOK-MCGEE-KEYS-SEC-011",
+      "path": "09_Sources/Full-Books/Keys-2010/BOOK-MCGEE-KEYS-SEC-011.md",
+      "title": "It’s easier to cook well when you have the right tools",
+      "epub_member": "OEBPS/Text/part0010.xhtml",
+      "text_sha256": "05c94b30bd6de70f7b391f212d2f87332c867618b2b3145fd9a5a78812e07d53",
+      "characters": 54,
+      "replacement_characters": 0,
+      "sha256": "265fba2fcb2dd47361925a21b682a5e843640b2f919144149c940b9b55b67c9e"
+    },
+    {
+      "id": "BOOK-MCGEE-KEYS-SEC-012",
+      "path": "09_Sources/Full-Books/Keys-2010/BOOK-MCGEE-KEYS-SEC-012.md",
+      "title": "3 KITCHEN TOOLS",
+      "epub_member": "OEBPS/Text/part0011.xhtml",
+      "text_sha256": "46356c194f9d31582d6b07781bac2f83a22bdcb7456d4ac7e2742fa5882ea357",
+      "characters": 31643,
+      "replacement_characters": 0,
+      "sha256": "0ada1d8c136f347a3e3d2ea06cadd66fa395d70229ed83ecd390a3f35ab3e236"
+    },
+    {
+      "id": "BOOK-MCGEE-KEYS-SEC-013",
+      "path": "09_Sources/Full-Books/Keys-2010/BOOK-MCGEE-KEYS-SEC-013.md",
+      "title": "Heat is the essential but invisible ingredient in cooking",
+      "epub_member": "OEBPS/Text/part0012.xhtml",
+      "text_sha256": "9d19133b9fdf6d0567a9adabbf5212ac0c247290d034be807224b07914e17e51",
+      "characters": 57,
+      "replacement_characters": 0,
+      "sha256": "c0e80ef1c7d6a2d68bd23e53b31ac08f50b82ab9a5723754d48fcca0dba60483"
+    },
+    {
+      "id": "BOOK-MCGEE-KEYS-SEC-014",
+      "path": "09_Sources/Full-Books/Keys-2010/BOOK-MCGEE-KEYS-SEC-014.md",
+      "title": "4 HEAT AND HEATING APPLIANCES",
+      "epub_member": "OEBPS/Text/part0013.xhtml",
+      "text_sha256": "b611719f9030c4de2e954d27d7ba1d25cf7f67b4c15c80249658d3db97a4552c",
+      "characters": 18456,
+      "replacement_characters": 0,
+      "sha256": "0e1813f8346863507ef1d6efb60197072a28dcc344d7d8b6035094048c19bb64"
+    },
+    {
+      "id": "BOOK-MCGEE-KEYS-SEC-015",
+      "path": "09_Sources/Full-Books/Keys-2010/BOOK-MCGEE-KEYS-SEC-015.md",
+      "title": "5 COOKING METHODS",
+      "epub_member": "OEBPS/Text/part0014.xhtml",
+      "text_sha256": "f25ef48d0914f7b354ff5b1d56c378b0cbbd5c0ca1304e88068eb9a94005293b",
+      "characters": 43975,
+      "replacement_characters": 0,
+      "sha256": "b1b5188ec9a01da6923ad933e7d01fd486652727f1649c8b112719363f9c9ca1"
+    },
+    {
+      "id": "BOOK-MCGEE-KEYS-SEC-016",
+      "path": "09_Sources/Full-Books/Keys-2010/BOOK-MCGEE-KEYS-SEC-016.md",
+      "title": "6 COOKING SAFELY",
+      "epub_member": "OEBPS/Text/part0015.xhtml",
+      "text_sha256": "afe39534464ccbb0d50240edf508b95e00fcc455de392734e12cff765eb7cd0a",
+      "characters": 19925,
+      "replacement_characters": 0,
+      "sha256": "5b9569bcfb4748d9c5a55b2a2f91af593f1e64141edd2866ab4ede10f8f65400"
+    },
+    {
+      "id": "BOOK-MCGEE-KEYS-SEC-017",
+      "path": "09_Sources/Full-Books/Keys-2010/BOOK-MCGEE-KEYS-SEC-017.md",
+      "title": "7 FRUITS",
+      "epub_member": "OEBPS/Text/part0016.xhtml",
+      "text_sha256": "45e93c334fe47cf3031fb0331a9c8886be3f81a95a3609ef9d40c9d6674dd433",
+      "characters": 34701,
+      "replacement_characters": 0,
+      "sha256": "2d89967647c5ded5bf49b47bae1b766592f93231981a98e4bb9d750b90eef51d"
+    },
+    {
+      "id": "BOOK-MCGEE-KEYS-SEC-018",
+      "path": "09_Sources/Full-Books/Keys-2010/BOOK-MCGEE-KEYS-SEC-018.md",
+      "title": "8 VEGETABLES AND FRESH HERBS",
+      "epub_member": "OEBPS/Text/part0017.xhtml",
+      "text_sha256": "cc701e5be483187fac569b1654107fa6b75cedb097f74ec07e5dde20b1ddc8d1",
+      "characters": 68372,
+      "replacement_characters": 0,
+      "sha256": "4ff0639b7fa320a43ef75ac78c224573ca59c05c579b743d3cf992bb72b5c532"
+    },
+    {
+      "id": "BOOK-MCGEE-KEYS-SEC-019",
+      "path": "09_Sources/Full-Books/Keys-2010/BOOK-MCGEE-KEYS-SEC-019.md",
+      "title": "9 MILK AND DAIRY PRODUCTS",
+      "epub_member": "OEBPS/Text/part0018.xhtml",
+      "text_sha256": "b47ae0377e3e7b3592f919c25c88aaeb370ade6f562fb8d0abc1f59f41dc095d",
+      "characters": 34286,
+      "replacement_characters": 0,
+      "sha256": "2cf2cd7127497e8f349cababbb401dd0afee93c9c7cc4cac1ac4e586bb041f8f"
+    },
+    {
+      "id": "BOOK-MCGEE-KEYS-SEC-020",
+      "path": "09_Sources/Full-Books/Keys-2010/BOOK-MCGEE-KEYS-SEC-020.md",
+      "title": "Eggs are as common a food as we’ve got",
+      "epub_member": "OEBPS/Text/part0019.xhtml",
+      "text_sha256": "02c7d8972628c25e563efa6489f90dedf0c83f3d8756747254cf16f2778f2ba6",
+      "characters": 38,
+      "replacement_characters": 0,
+      "sha256": "eaa9205071b694b70e41b7caa0c662642c250bc47c793002d18c9735eec0404e"
+    },
+    {
+      "id": "BOOK-MCGEE-KEYS-SEC-021",
+      "path": "09_Sources/Full-Books/Keys-2010/BOOK-MCGEE-KEYS-SEC-021.md",
+      "title": "10 EGGS",
+      "epub_member": "OEBPS/Text/part0020.xhtml",
+      "text_sha256": "90936795df3691e41407608c6668876141c77c0192bd4c5ff798f34f8b59bac5",
+      "characters": 36169,
+      "replacement_characters": 0,
+      "sha256": "fcc632c313d61cd4b03a7e3f6cade461ae91e9aa8e4be9523cb46e0dc7158da1"
+    },
+    {
+      "id": "BOOK-MCGEE-KEYS-SEC-022",
+      "path": "09_Sources/Full-Books/Keys-2010/BOOK-MCGEE-KEYS-SEC-022.md",
+      "title": "Meats are the flesh of land animals and birds",
+      "epub_member": "OEBPS/Text/part0021.xhtml",
+      "text_sha256": "d3596e0cea0eeac4caa6b52392239538f4c4d1fa0225b7b0311bc535659326f5",
+      "characters": 45,
+      "replacement_characters": 0,
+      "sha256": "b0a14e39802f85cea58096cfb480eb42618e0e74693914ecde7c5260b3bf9c0d"
+    },
+    {
+      "id": "BOOK-MCGEE-KEYS-SEC-023",
+      "path": "09_Sources/Full-Books/Keys-2010/BOOK-MCGEE-KEYS-SEC-023.md",
+      "title": "11 MEATS",
+      "epub_member": "OEBPS/Text/part0022.xhtml",
+      "text_sha256": "ceb6b682643f580f926191371606d543a5ff409f5f8faea5bcebf67b3b45b943",
+      "characters": 46798,
+      "replacement_characters": 0,
+      "sha256": "4e5ddaed3ecf8118f311eeb69d00535bb92cb1533f05504961ea943df7f959c7"
+    },
+    {
+      "id": "BOOK-MCGEE-KEYS-SEC-024",
+      "path": "09_Sources/Full-Books/Keys-2010/BOOK-MCGEE-KEYS-SEC-024.md",
+      "title": "12 FISH AND SHELLFISH",
+      "epub_member": "OEBPS/Text/part0023.xhtml",
+      "text_sha256": "789e84c3194564586a7aa4aa36af7934d3002cb6da18e204bea206196956333a",
+      "characters": 29304,
+      "replacement_characters": 0,
+      "sha256": "233f3c5d0e32326b0029b075efcbd5ee4cedd2af647a90812e6ec518c0abd803"
+    },
+    {
+      "id": "BOOK-MCGEE-KEYS-SEC-025",
+      "path": "09_Sources/Full-Books/Keys-2010/BOOK-MCGEE-KEYS-SEC-025.md",
+      "title": "13 SAUCES, STOCKS, AND SOUPS",
+      "epub_member": "OEBPS/Text/part0024.xhtml",
+      "text_sha256": "0ecbb55c0e7551afa3dac9fbbd35ce02150b99e60db2a20633395a8d39ccdd54",
+      "characters": 48038,
+      "replacement_characters": 0,
+      "sha256": "ee26d95f881827b666622fd601f807fade5557c094f4197f6f016f290c10f680"
+    },
+    {
+      "id": "BOOK-MCGEE-KEYS-SEC-026",
+      "path": "09_Sources/Full-Books/Keys-2010/BOOK-MCGEE-KEYS-SEC-026.md",
+      "title": "Rice, wheat, and corn fueled the birth of civilization",
+      "epub_member": "OEBPS/Text/part0025.xhtml",
+      "text_sha256": "33dd6ac8cf3cee61d41b6f732a50f9fc5596cceb535edbb7c7754c21ab7a03e7",
+      "characters": 54,
+      "replacement_characters": 0,
+      "sha256": "4e84b1e976418ae25f5dec39ebaa503f2f8025aec9514c16db49c820f566fed0"
+    },
+    {
+      "id": "BOOK-MCGEE-KEYS-SEC-027",
+      "path": "09_Sources/Full-Books/Keys-2010/BOOK-MCGEE-KEYS-SEC-027.md",
+      "title": "14 DRY GRAINS, PASTAS, NOODLES, AND PUDDINGS",
+      "epub_member": "OEBPS/Text/part0026.xhtml",
+      "text_sha256": "4db20bc3e0988b1134c3f97bbf998a916f3b0b16dc8dab1f2e25ee0d766d6267",
+      "characters": 33894,
+      "replacement_characters": 0,
+      "sha256": "e2734acbef0f03b32dc9e3a366c5cae1983a71113476ac94ede7564bbc56d935"
+    },
+    {
+      "id": "BOOK-MCGEE-KEYS-SEC-028",
+      "path": "09_Sources/Full-Books/Keys-2010/BOOK-MCGEE-KEYS-SEC-028.md",
+      "title": "Beans and their legumefamily relatives",
+      "epub_member": "OEBPS/Text/part0027.xhtml",
+      "text_sha256": "27dec7d0e6616e1ec557785670d2025dd008ee861a02ddf8eb349fdb8a449b4a",
+      "characters": 38,
+      "replacement_characters": 0,
+      "sha256": "2b1c1f4fa23c6710a1176fbc611354b3b0a87f326774f4788f6a4294aec3b85f"
+    },
+    {
+      "id": "BOOK-MCGEE-KEYS-SEC-029",
+      "path": "09_Sources/Full-Books/Keys-2010/BOOK-MCGEE-KEYS-SEC-029.md",
+      "title": "15 SEED LEGUMES",
+      "epub_member": "OEBPS/Text/part0028.xhtml",
+      "text_sha256": "2bbb559fb4e7ad0e272b70eedcbca2fa9742ebd899009e92872626130e41e70d",
+      "characters": 15539,
+      "replacement_characters": 0,
+      "sha256": "ae419470bae08de5754c4d2bcd91bc45f85fa16630c2495170b3a07427482155"
+    },
+    {
+      "id": "BOOK-MCGEE-KEYS-SEC-030",
+      "path": "09_Sources/Full-Books/Keys-2010/BOOK-MCGEE-KEYS-SEC-030.md",
+      "title": "Nuts are oil-rich seeds that give us an important reference",
+      "epub_member": "OEBPS/Text/part0029.xhtml",
+      "text_sha256": "2abfa21b84fcf730d8f0d8f97ffd51e03c0aa0835a5f8452f7e2f80b60c49a0b",
+      "characters": 59,
+      "replacement_characters": 0,
+      "sha256": "7c95d979e1c844668b722f415a0626f965822f6fbe346a6c4442ad307ce1895a"
+    },
+    {
+      "id": "BOOK-MCGEE-KEYS-SEC-031",
+      "path": "09_Sources/Full-Books/Keys-2010/BOOK-MCGEE-KEYS-SEC-031.md",
+      "title": "16 NUTS AND OIL SEEDS",
+      "epub_member": "OEBPS/Text/part0030.xhtml",
+      "text_sha256": "521fcbe865492e5df0e82dcaf002d9aab153e3d1fb03d58223847e96878205c2",
+      "characters": 14680,
+      "replacement_characters": 0,
+      "sha256": "6a17a4667b2c3598a56b520fe2d798119b4836e32494727cb6f9d6389da9bd43"
+    },
+    {
+      "id": "BOOK-MCGEE-KEYS-SEC-032",
+      "path": "09_Sources/Full-Books/Keys-2010/BOOK-MCGEE-KEYS-SEC-032.md",
+      "title": "17 BREADS",
+      "epub_member": "OEBPS/Text/part0031.xhtml",
+      "text_sha256": "a4d519ddc039d07c5dbcb345ecb05b02cb9074598867dc7a937f05908bb7cf7f",
+      "characters": 35120,
+      "replacement_characters": 0,
+      "sha256": "99d72a73516096642393c26219d5bb2f6162e1a12155dfed6304ecef7aba8905"
+    },
+    {
+      "id": "BOOK-MCGEE-KEYS-SEC-033",
+      "path": "09_Sources/Full-Books/Keys-2010/BOOK-MCGEE-KEYS-SEC-033.md",
+      "title": "18 PASTRIES AND PIES",
+      "epub_member": "OEBPS/Text/part0032.xhtml",
+      "text_sha256": "2db8541c20da57859833aff9a03d626032ec0e62874c7a98e9a14d12ad2353af",
+      "characters": 28648,
+      "replacement_characters": 0,
+      "sha256": "32e91be278999c48777351cb27ffa80cb587adac7958cc9537ca8d1d91855297"
+    },
+    {
+      "id": "BOOK-MCGEE-KEYS-SEC-034",
+      "path": "09_Sources/Full-Books/Keys-2010/BOOK-MCGEE-KEYS-SEC-034.md",
+      "title": "19 CAKES, MUFFINS, AND COOKIES",
+      "epub_member": "OEBPS/Text/part0033.xhtml",
+      "text_sha256": "1946447e0d638814d2ff95d997adf70f8f77700fc3895638b56040f63f9d79a4",
+      "characters": 40130,
+      "replacement_characters": 0,
+      "sha256": "e76120ddfeb668817d4d6a3c07d2e6a840a6d2dc18f207668828939a6e9bca82"
+    },
+    {
+      "id": "BOOK-MCGEE-KEYS-SEC-035",
+      "path": "09_Sources/Full-Books/Keys-2010/BOOK-MCGEE-KEYS-SEC-035.md",
+      "title": "20 GRIDDLE CAKES, CREPES, POPOVERS, AND FRYING BATTERS",
+      "epub_member": "OEBPS/Text/part0034.xhtml",
+      "text_sha256": "953a7d05e664e98c3ddab2da5ea3171248ebba6f3fd7f04052c693f5d631bf4f",
+      "characters": 15844,
+      "replacement_characters": 0,
+      "sha256": "2e465370eaef7e6824ac1fe93d448c4fff7e06e970cd79ac04f6508decbd2ec1"
+    },
+    {
+      "id": "BOOK-MCGEE-KEYS-SEC-036",
+      "path": "09_Sources/Full-Books/Keys-2010/BOOK-MCGEE-KEYS-SEC-036.md",
+      "title": "21 ICE CREAMS, ICES, MOUSSES, AND JELLIES",
+      "epub_member": "OEBPS/Text/part0035.xhtml",
+      "text_sha256": "37f4b5333d9213e4a5182bcad6e8a130e94c73380cff60aefc094e30317075ae",
+      "characters": 25635,
+      "replacement_characters": 0,
+      "sha256": "1981c048e73ada35e99eda463957c112d987ba153f1964c816b128dc21f310fa"
+    },
+    {
+      "id": "BOOK-MCGEE-KEYS-SEC-037",
+      "path": "09_Sources/Full-Books/Keys-2010/BOOK-MCGEE-KEYS-SEC-037.md",
+      "title": "Chocolate is one of the most mouthfillingly delicious",
+      "epub_member": "OEBPS/Text/part0036.xhtml",
+      "text_sha256": "01540edf29d3889f880a1e4d69d2008c856ef6c927a78b146e5511b2cd9660b6",
+      "characters": 53,
+      "replacement_characters": 0,
+      "sha256": "88f1f0fd696617ee89af6ab7a1776d4d8135f038757e76547c111f17012dbe87"
+    },
+    {
+      "id": "BOOK-MCGEE-KEYS-SEC-038",
+      "path": "09_Sources/Full-Books/Keys-2010/BOOK-MCGEE-KEYS-SEC-038.md",
+      "title": "22 CHOCOLATE AND COCOA",
+      "epub_member": "OEBPS/Text/part0037.xhtml",
+      "text_sha256": "1dfeaf529b7d04ba3d709565219f6c149a918e30315eea7d53c2e93df8f50ba7",
+      "characters": 33056,
+      "replacement_characters": 0,
+      "sha256": "0ac04db9f1f5a0ed0cc1bb05bf8cdb11ce7ac2d4fa19ca32fcdc6d45777a9a1f"
+    },
+    {
+      "id": "BOOK-MCGEE-KEYS-SEC-039",
+      "path": "09_Sources/Full-Books/Keys-2010/BOOK-MCGEE-KEYS-SEC-039.md",
+      "title": "23 SUGARS, SYRUPS, AND CANDIES",
+      "epub_member": "OEBPS/Text/part0038.xhtml",
+      "text_sha256": "2604657c19f45c51b35e36f92d49c8b98008047e30a76319a9070e1ce14690f2",
+      "characters": 28452,
+      "replacement_characters": 0,
+      "sha256": "c28813499ea02b2752b0a64e7e4d4a17a238406e7416feb5b98ced1cdb6d02a4"
+    },
+    {
+      "id": "BOOK-MCGEE-KEYS-SEC-040",
+      "path": "09_Sources/Full-Books/Keys-2010/BOOK-MCGEE-KEYS-SEC-040.md",
+      "title": "24 COFFEE AND TEA",
+      "epub_member": "OEBPS/Text/part0039.xhtml",
+      "text_sha256": "ee49177291c4df1943192228f1bfda8a5ac14c797dcad1bfd8c3ee251d196df3",
+      "characters": 17340,
+      "replacement_characters": 0,
+      "sha256": "548605fada48447f888a563e953a7a9e448cd41a89bc8c8b7fa3f69440102fbb"
+    },
+    {
+      "id": "BOOK-MCGEE-KEYS-SEC-041",
+      "path": "09_Sources/Full-Books/Keys-2010/BOOK-MCGEE-KEYS-SEC-041.md",
+      "title": "WHERE TO FIND MORE KEYS TO GOOD COOKING",
+      "epub_member": "OEBPS/Text/part0040.xhtml",
+      "text_sha256": "064bb2190fe983da6e56cd5009efb090aafb4e9ae138d886c74b218bdc204b9e",
+      "characters": 3247,
+      "replacement_characters": 0,
+      "sha256": "9cbeadfd46a5cbc706072cc2da03191d86316b55d98ee9ce723fba93d7471549"
+    },
+    {
+      "id": "BOOK-MCGEE-KEYS-SEC-042",
+      "path": "09_Sources/Full-Books/Keys-2010/BOOK-MCGEE-KEYS-SEC-042.md",
+      "title": "ACKNOWLEDGMENTS",
+      "epub_member": "OEBPS/Text/part0041.xhtml",
+      "text_sha256": "4b6fae0263d3e3eb80c94d3a47b47a968fb1651c36a228d1e3d027d1c94ab3d9",
+      "characters": 3271,
+      "replacement_characters": 0,
+      "sha256": "432e6a931a6c3b39c1758f77ab5b1a095df35db3da0dd485d03bc2c9e9ae3e2b"
+    },
+    {
+      "id": "BOOK-MCGEE-KEYS-SEC-043",
+      "path": "09_Sources/Full-Books/Keys-2010/BOOK-MCGEE-KEYS-SEC-043.md",
+      "title": "INDEX",
+      "epub_member": "OEBPS/Text/part0042.xhtml",
+      "text_sha256": "f77be6bd37806d3cf522916966329ae5d63270513add47823c26b76354b1b42d",
+      "characters": 34895,
+      "replacement_characters": 0,
+      "sha256": "008521d1454af96b1e47098f26bd6aeed1a56da66e4a7b97660348b4dc8a6441"
+    },
+    {
+      "id": "BOOK-MCGEE-KEYS-SEC-044",
+      "path": "09_Sources/Full-Books/Keys-2010/BOOK-MCGEE-KEYS-SEC-044.md",
+      "title": "ABOUT THE AUTHOR",
+      "epub_member": "OEBPS/Text/part0043.xhtml",
+      "text_sha256": "3cc072695cd110e87329eb7127b6f351a4af6998b0b499b24e9a8981250230fa",
+      "characters": 413,
+      "replacement_characters": 0,
+      "sha256": "d263716729f5b058452c94a812eed75fca3738a456aea89fc5b94b47cf2739eb"
+    }
+  ],
+  "spine_sections": 44,
+  "captured_sections": 44,
+  "printed_page_numbers": "UNKNOWN",
+  "source_type": "USER_SUPPLIED_LOCAL_BOOK",
+  "external_publication": false,
+  "status": "CAPTURED_NOT_BLANKET_APPROVED",
+  "limitations": [
+    "EPUB locations are used; no invented print pages.",
+    "Images remain in EPUB; their contents are not OCR-verified.",
+    "Source capture does not authorize every claim as cooking advice."
+  ]
+}

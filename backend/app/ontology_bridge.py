@@ -127,7 +127,8 @@ def _parse_markdown_file(path: Path, ontology_root: Path) -> dict | None:
     }
 
 
-def load_ontology(vault_root: Path | None = None, *, include_source_pages: bool = True) -> dict:
+def load_ontology(vault_root: Path | None = None, *, include_source_pages: bool = True,
+                  include_private_sources: bool = True) -> dict:
     root = (vault_root or DEFAULT_VAULT_ROOT) / ONTOLOGY_DIR_NAME
     if not root.is_dir():
         root = DEFAULT_VAULT_ROOT / ONTOLOGY_DIR_NAME
@@ -144,6 +145,8 @@ def load_ontology(vault_root: Path | None = None, *, include_source_pages: bool 
             continue
         parsed = _parse_markdown_file(path, root)
         if parsed is None:
+            continue
+        if not include_private_sources and parsed['metadata'].get('private_owner_id'):
             continue
         nodes.append(parsed)
         by_id[parsed["id"]] = parsed
@@ -221,8 +224,9 @@ def load_ontology(vault_root: Path | None = None, *, include_source_pages: bool 
     }
 
 
-def query_ontology(vault_root: Path | None, query: str = "", domain: str | None = None, limit: int = 8) -> list[dict]:
-    data = load_ontology(vault_root)
+def query_ontology(vault_root: Path | None, query: str = "", domain: str | None = None, limit: int = 8,
+                   *, include_private_sources: bool = True) -> list[dict]:
+    data = load_ontology(vault_root, include_private_sources=include_private_sources)
     candidates = data["nodes"]
     if domain:
         domain_lower = domain.strip().lower()
@@ -630,9 +634,46 @@ graph LR
 
 
 def install_ontology_routes(app, db, principal, reviewer):
+    @app.get('/v1/ontology/library/workbench')
+    def book_workbench(owner=Depends(principal)):  # noqa: B008
+        from app.library_workbench import load_workbench
+        _, data = load_workbench(app.state.settings.vault_root, owner.user_id)
+        return {**data, 'recipes': [
+            {key: value for key, value in item.items() if key != 'source_path'} for item in data['recipes']]}
+
+    @app.get('/v1/ontology/library/recipes/{recipe_id}')
+    def book_recipe(recipe_id: str, owner=Depends(principal)):  # noqa: B008
+        from app.library_workbench import recipe_choice
+        return recipe_choice(app.state.settings.vault_root, owner.user_id, recipe_id)
+
+    @app.get("/v1/ontology/library")
+    def supplied_library(owner=Depends(principal)):  # noqa: B008
+        import json
+
+        root = app.state.settings.vault_root / ONTOLOGY_DIR_NAME / '09_Sources/Full-Books'
+        if not root.is_dir():
+            root = DEFAULT_VAULT_ROOT / ONTOLOGY_DIR_NAME / '09_Sources/Full-Books'
+        catalog = root / 'supplied-library-2026-11-08.json'
+        if not catalog.exists():
+            return {'books': []}
+        payload = json.loads(catalog.read_text(encoding='utf-8'))
+        if payload.get('owner_id') != owner.user_id:
+            raise DomainError('NOT_FOUND', 'Library was not found', 404)
+        books = []
+        for item in payload['books']:
+            slug = item['slug']
+            if not re.fullmatch(r'[a-z0-9-]+', slug):
+                continue
+            report = json.loads((root / f'{slug}-coverage.json').read_text(encoding='utf-8'))
+            books.append({**item, 'sections': [
+                {key: record[key] for key in ('id', 'title', 'location', 'characters')}
+                for record in report['records']],
+                'image_only_sections': len(report['image_only_sections'])})
+        return {'books': books}
+
     @app.get("/v1/ontology/summary")
     def summary():
-        data = load_ontology(app.state.settings.vault_root)
+        data = load_ontology(app.state.settings.vault_root, include_private_sources=False)
         return {
             "sha256": data["sha256"],
             "total_nodes": data["total_nodes"],
@@ -649,12 +690,15 @@ def install_ontology_routes(app, db, principal, reviewer):
     @app.get("/v1/ontology/nodes")
     def list_nodes(q: str = "", domain: str | None = None, limit: int = 20):
         bounded_limit = max(1, min(limit, 100))
-        return {"items": query_ontology(app.state.settings.vault_root, q, domain, bounded_limit)}
+        return {"items": query_ontology(app.state.settings.vault_root, q, domain, bounded_limit,
+                                        include_private_sources=False)}
 
-    def node_details(node_id: str, *, full_source=False):
-        data = load_ontology(app.state.settings.vault_root)
+    def node_details(node_id: str, *, full_source=False, owner_id=None):
+        data = load_ontology(app.state.settings.vault_root, include_private_sources=full_source)
         node = data["by_id"].get(node_id) or data["by_stem"].get(node_id.lower())
         if node is None:
+            raise DomainError("ONTOLOGY_NODE_NOT_FOUND", "Ontology node was not found", 404)
+        if node['metadata'].get('private_owner_id') not in (None, owner_id):
             raise DomainError("ONTOLOGY_NODE_NOT_FOUND", "Ontology node was not found", 404)
         outgoing = [edge for edge in data["edges"] if edge["source_id"] == node["id"]]
         incoming = [edge for edge in data["edges"] if edge["target_id"] == node["id"]]
@@ -670,10 +714,11 @@ def install_ontology_routes(app, db, principal, reviewer):
 
     @app.get("/v1/ontology/private/nodes/{node_id}")
     def private_node(node_id: str, owner=Depends(principal)):  # noqa: B008
-        return node_details(node_id, full_source=True)
+        return node_details(node_id, full_source=True, owner_id=owner.user_id)
 
     @app.post("/v1/ontology/diagnose")
     def diagnose(body: DiagnoseRequest):
+        node_details(body.node_id)
         return diagnose_prerequisites(
             app.state.settings.vault_root,
             body.node_id,

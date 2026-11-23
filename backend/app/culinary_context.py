@@ -22,6 +22,9 @@ class ContextTip(StrictModel):
     usage: str = Field(default="", max_length=80)
     practical: bool = False
     step_keywords: list[str] = Field(default_factory=list, max_length=20)
+    checkpoints: list[str] = Field(default_factory=list, max_length=20)
+    review_scope: str = Field(default="", max_length=100)
+    runtime_use: str = Field(default="", max_length=80)
 
 
 class DishContext(StrictModel):
@@ -105,7 +108,7 @@ FAMILIES = [
     (
         "soup",
         "מרקים ותבשילים",
-        {"מרק", "תבשיל", "קדרה", "soup", "stew"},
+        {"מרק", "תבשיל", "קדרה", "soup", "stew", "טשולנט", "צולנט", "חמין", "cholent", "chulent"},
         "בתבשיל בנוזל, סדר ההוספה תלוי בזמן הריכוך של המרכיבים. בדוק בנפרד מרקם, סמיכות ותיבול; מרכיבים שונים אינם מוכנים בהכרח יחד.",
         ["אילו מרכיבים יש בתבשיל?", "מה כבר נמצא בסיר ומה עדיין בחוץ?"],
         ["הכנת בסיס", "הוספת מרכיבים", "בדיקת סמיכות ומרקם"],

@@ -83,7 +83,7 @@ def create_app(settings: Settings | None = None, engine=None):
             while not stop.wait(1):
                 try:
                     dispatch_once(sessions, settings)
-                except Exception:
+                except Exception:  # noqa: BLE001 -- retain jobs after unexpected worker failures
                     logging.getLogger(__name__).warning("Timer push dispatch failed; durable jobs retained")
 
         push_worker = Thread(target=push_timers, name="chef-timer-push", daemon=True) if settings.push_enabled and settings.push_worker_enabled else None
@@ -127,7 +127,7 @@ def create_app(settings: Settings | None = None, engine=None):
         if request.url.path == "/" or request.url.path.startswith(("/assets/", "/report/")):
             response.headers["Content-Security-Policy"] = (
                 "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob:; "
-                "connect-src 'self'; frame-ancestors 'self'; base-uri 'none'; form-action 'self'"
+                "connect-src 'self'; media-src 'self' blob:; frame-ancestors 'self'; base-uri 'none'; form-action 'self'"
             )
         response.headers["Cache-Control"] = "no-store"
         return response
@@ -185,17 +185,24 @@ def create_app(settings: Settings | None = None, engine=None):
                 session.rollback()
                 raise
 
-    def principal(credentials: HTTPAuthorizationCredentials | None = Depends(bearer)):
+    def principal(request: Request, credentials: HTTPAuthorizationCredentials | None = Depends(bearer), session=Depends(db)):
         if credentials:
             for key, owner in settings.api_keys.items():
                 if secrets.compare_digest(credentials.credentials, key):
                     return owner
-        raise DomainError("UNAUTHENTICATED", "A valid Bearer token is required", 401)
+        from app.login import cookie_owner
+        owner = cookie_owner(request, session, settings)
+        if owner:
+            return owner
+        raise DomainError("UNAUTHENTICATED", "A valid login is required", 401)
 
     def reviewer(owner=Depends(principal)):
         if owner.role != "reviewer":
             raise DomainError("FORBIDDEN", "Knowledge review permission is required", 403)
         return owner
+
+    from app.login import install_login_routes
+    install_login_routes(app, settings, db, principal)
 
     install_source_routes(app, db, principal, reviewer)
     install_problem_routes(app, db, principal, reviewer)
@@ -596,6 +603,8 @@ def create_app(settings: Settings | None = None, engine=None):
         session.commit()
         return report
 
+    from app.local_speech import install_local_speech
+    install_local_speech(app, settings)
     install_coach_routes(app, principal, db, settings)
     install_action_log(app, db, principal, sessions)
     install_push_routes(app, db, principal, sessions, settings)

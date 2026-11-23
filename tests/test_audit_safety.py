@@ -2,10 +2,10 @@ from copy import deepcopy
 
 import pytest
 from app.coach import CoachCommand, apply_command
+from app.food_hazards import red_bean_warning
 from app.ingredient_safety import check_ingredients
 from app.knowledge import DomainError
 from conftest import chef_body
-from app.food_hazards import red_bean_warning
 
 
 @pytest.mark.parametrize("ingredient,allergy", [

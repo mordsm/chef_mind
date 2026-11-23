@@ -1,0 +1,309 @@
+{
+  "source_id": "SRC-REESE-WHEAT-SUGAR-FREE",
+  "slug": "reese-wheat-sugar-free",
+  "title": "Wheat & Sugar-Free Cookbook",
+  "author": "Michael E. Reese",
+  "source_filename": "[Wheat Free Cookbook, Sugar Free Cookbook, Wheat Free Recipes, Baking, Wheat Belly] E. Reese, Michael - Wheat & Sugar-Free Cookbook_ Top 100 Healthy Wheat and Sugar-Free Recipes To Lose Weight & Have More Energy .epub",
+  "source_sha256": "aac6c62c96c9ad8e4abd01527a9133e06602d80dedf5e2344baf18f653e28386",
+  "asset_path": "09_Sources/Full-Books/_assets/reese-wheat-sugar-free/source.epub",
+  "embedded_metadata": {
+    "title": [
+      "Wheat & Sugar-Free Cookbook: Top 100 Healthy Wheat and Sugar-Free Recipes To Lose Weight & Have More Energy: (Wheat Free Cookbook, Sugar Free Cookbook, Wheat Free Recipes, Baking, Wheat Belly)"
+    ],
+    "creator": [
+      "Michael E. Reese"
+    ],
+    "publisher": [],
+    "date": [
+      "2015-01-11T08:00:00+00:00"
+    ],
+    "identifier": [
+      "bd13cfab-20e3-4f89-a2d1-19afe2450d92",
+      "6a377e3c-2be5-4d40-a893-594e1c0bf4a8",
+      "B00S4GV3DA"
+    ]
+  },
+  "file_classification": "SUPPLIED_BOOK",
+  "expected_sections": 18,
+  "captured_sections": 18,
+  "characters": 168427,
+  "image_only_sections": [
+    "SRC-REESE-WHEAT-SUGAR-FREE-SEC-001"
+  ],
+  "runtime_status": "NOT_ACTIVE_PENDING_REVIEW",
+  "records": [
+    {
+      "title": "titlepage.xhtml",
+      "location": "titlepage.xhtml",
+      "images": 1,
+      "headings": [],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-REESE-WHEAT-SUGAR-FREE-SEC-001",
+      "path": "09_Sources/Full-Books/Pages/reese-wheat-sugar-free/SRC-REESE-WHEAT-SUGAR-FREE-SEC-001.md",
+      "characters": 0,
+      "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "replacement_characters": 0,
+      "sha256": "35dbacd85ef45886f849c98ede060e3299baa448e99bf9d2f077180bb9703fb1"
+    },
+    {
+      "title": "Wheat & Sugar-Free Cookbook: Top 100 Healthy Wheat and Sugar-Free Recipes To Lose Weight & Have More Energy",
+      "location": "text/part0000_split_000.html",
+      "images": 0,
+      "headings": [
+        "Wheat & Sugar-Free Cookbook: Top 100 Healthy Wheat and Sugar-Free Recipes To Lose Weight & Have More Energy"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-REESE-WHEAT-SUGAR-FREE-SEC-002",
+      "path": "09_Sources/Full-Books/Pages/reese-wheat-sugar-free/SRC-REESE-WHEAT-SUGAR-FREE-SEC-002.md",
+      "characters": 147,
+      "text_sha256": "8e0ed591555d41149d69533fac7f55feb06d8e6ca0c33e2da9a339279403a2dd",
+      "replacement_characters": 0,
+      "sha256": "1e1a5a4919d2702693574740606456ddac57e924c34b383a6091fede29681516"
+    },
+    {
+      "title": "Table of Contents",
+      "location": "text/part0000_split_001.html",
+      "images": 0,
+      "headings": [
+        "Table of Contents"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-REESE-WHEAT-SUGAR-FREE-SEC-003",
+      "path": "09_Sources/Full-Books/Pages/reese-wheat-sugar-free/SRC-REESE-WHEAT-SUGAR-FREE-SEC-003.md",
+      "characters": 440,
+      "text_sha256": "443860438c14539a435c6d8ddadd35b96fe01168ac8a7cdd1b376e7f368a5ae5",
+      "replacement_characters": 0,
+      "sha256": "f4c7f27e9a26bfe581a62ac84402bb0843cc69c001d2e74ab74a159b76495481"
+    },
+    {
+      "title": "Introduction",
+      "location": "text/part0000_split_002.html",
+      "images": 0,
+      "headings": [
+        "Introduction"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-REESE-WHEAT-SUGAR-FREE-SEC-004",
+      "path": "09_Sources/Full-Books/Pages/reese-wheat-sugar-free/SRC-REESE-WHEAT-SUGAR-FREE-SEC-004.md",
+      "characters": 1102,
+      "text_sha256": "2b182bacfec2695a96a31f850ac057958d834dd891307c8bb365f170af447b04",
+      "replacement_characters": 0,
+      "sha256": "6ace42312cfc807a8b8330b29ef2cd17326dfe34a7b73199cbc5f21652f201c1"
+    },
+    {
+      "title": "Chapter 1 – Heartwarming Soups",
+      "location": "text/part0000_split_003.html",
+      "images": 0,
+      "headings": [
+        "Chapter 1 – Heartwarming Soups"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-REESE-WHEAT-SUGAR-FREE-SEC-005",
+      "path": "09_Sources/Full-Books/Pages/reese-wheat-sugar-free/SRC-REESE-WHEAT-SUGAR-FREE-SEC-005.md",
+      "characters": 12446,
+      "text_sha256": "2466b4bcce6deac0daf1de832a67d7594011a3ac996edf9aad313103eae8b0fb",
+      "replacement_characters": 0,
+      "sha256": "7874368564f3efe0dd5e66dc478baef3bb048aba3fdb9c20ca23e2ef634c6a69"
+    },
+    {
+      "title": "Chapter 2 – Appetizing Salads & Sides",
+      "location": "text/part0000_split_004.html",
+      "images": 0,
+      "headings": [
+        "Chapter 2 – Appetizing Salads & Sides"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-REESE-WHEAT-SUGAR-FREE-SEC-006",
+      "path": "09_Sources/Full-Books/Pages/reese-wheat-sugar-free/SRC-REESE-WHEAT-SUGAR-FREE-SEC-006.md",
+      "characters": 8914,
+      "text_sha256": "2fda69e6ba1808c5b625ae5768c29850de0164de1cf6d71da958b2324866c2c4",
+      "replacement_characters": 0,
+      "sha256": "2a9571fd476945835d292a4db63ca66237c42f238380a32851c0eea5101e0b65"
+    },
+    {
+      "title": "Chapter 3 – Tasty Snackables",
+      "location": "text/part0000_split_005.html",
+      "images": 0,
+      "headings": [
+        "Chapter 3 – Tasty Snackables"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-REESE-WHEAT-SUGAR-FREE-SEC-007",
+      "path": "09_Sources/Full-Books/Pages/reese-wheat-sugar-free/SRC-REESE-WHEAT-SUGAR-FREE-SEC-007.md",
+      "characters": 11675,
+      "text_sha256": "2a50d085079e03ebbe07b4367dc34188ccc2c51b126c96bb21b3f0f0974bd4ab",
+      "replacement_characters": 0,
+      "sha256": "c67e96ab3090c63a2de0215093f4ba00fe0e1e92775eb86957eceb52087454c2"
+    },
+    {
+      "title": "Chapter 4 – Lovely Pasta Dishes",
+      "location": "text/part0000_split_006.html",
+      "images": 0,
+      "headings": [
+        "Chapter 4 – Lovely Pasta Dishes"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-REESE-WHEAT-SUGAR-FREE-SEC-008",
+      "path": "09_Sources/Full-Books/Pages/reese-wheat-sugar-free/SRC-REESE-WHEAT-SUGAR-FREE-SEC-008.md",
+      "characters": 17196,
+      "text_sha256": "4904a26a32dad970ec12a93ad4810e55b2615af2a1bff05e1d8728d7342174d2",
+      "replacement_characters": 0,
+      "sha256": "df8905af70ecb3733bfb3360a1c1ba916014a3e464961e2863de3034bad0e999"
+    },
+    {
+      "title": "Chapter 5 – Healthy Veggie Courses",
+      "location": "text/part0000_split_007.html",
+      "images": 0,
+      "headings": [
+        "Chapter 5 – Healthy Veggie Courses"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-REESE-WHEAT-SUGAR-FREE-SEC-009",
+      "path": "09_Sources/Full-Books/Pages/reese-wheat-sugar-free/SRC-REESE-WHEAT-SUGAR-FREE-SEC-009.md",
+      "characters": 23375,
+      "text_sha256": "2ad39a2a7dff24566161b151b3216a74be73fff2a84e66ce87cb4aef17ab2d96",
+      "replacement_characters": 0,
+      "sha256": "3ce847930ac6767b0f19002a349ae7b4aa577bb042258a9367bcd33dac9a8503"
+    },
+    {
+      "title": "Chapter 6 – Savory Poultry Meals",
+      "location": "text/part0000_split_008.html",
+      "images": 0,
+      "headings": [
+        "Chapter 6 – Savory Poultry Meals"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-REESE-WHEAT-SUGAR-FREE-SEC-010",
+      "path": "09_Sources/Full-Books/Pages/reese-wheat-sugar-free/SRC-REESE-WHEAT-SUGAR-FREE-SEC-010.md",
+      "characters": 21860,
+      "text_sha256": "0157183c9f3912f38b94320c738624fa69fab2775ca3309ac517e47fab203354",
+      "replacement_characters": 0,
+      "sha256": "fd5a9d7d316d8ff0402dbbd02f2a6e5a7248b46d7f48e81e9b94e775a1819f57"
+    },
+    {
+      "title": "Chapter 7 – Flavorful Seafood Dishes",
+      "location": "text/part0000_split_009.html",
+      "images": 0,
+      "headings": [
+        "Chapter 7 – Flavorful Seafood Dishes"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-REESE-WHEAT-SUGAR-FREE-SEC-011",
+      "path": "09_Sources/Full-Books/Pages/reese-wheat-sugar-free/SRC-REESE-WHEAT-SUGAR-FREE-SEC-011.md",
+      "characters": 15406,
+      "text_sha256": "ca3e188871a9f9d70ea4512aae23705e4381ba8d5081cd0130c896c8dd461168",
+      "replacement_characters": 0,
+      "sha256": "e4289c0ce437c0ef1d8b54b001d4b64732a6c9edf78c23e2084ef7c735de4e06"
+    },
+    {
+      "title": "Chapter 8 – Delightful Breakfast Ideas",
+      "location": "text/part0000_split_010.html",
+      "images": 0,
+      "headings": [
+        "Chapter 8 – Delightful Breakfast Ideas"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-REESE-WHEAT-SUGAR-FREE-SEC-012",
+      "path": "09_Sources/Full-Books/Pages/reese-wheat-sugar-free/SRC-REESE-WHEAT-SUGAR-FREE-SEC-012.md",
+      "characters": 14269,
+      "text_sha256": "129860365b82f48c5697e34f80cd3b9cfac8816bbe7e30577e3ff7b861d299f1",
+      "replacement_characters": 0,
+      "sha256": "ede21e9f6b5a2180a0c4b2f5d223695a2bceb34711c4d1f4b14da804491ea036"
+    },
+    {
+      "title": "Chapter 9 – Refreshing Smoothies",
+      "location": "text/part0000_split_011.html",
+      "images": 0,
+      "headings": [
+        "Chapter 9 – Refreshing Smoothies"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-REESE-WHEAT-SUGAR-FREE-SEC-013",
+      "path": "09_Sources/Full-Books/Pages/reese-wheat-sugar-free/SRC-REESE-WHEAT-SUGAR-FREE-SEC-013.md",
+      "characters": 6230,
+      "text_sha256": "856398ed5b9d31e4c3290e9c7aa719174a16daf8e6ee392de1d72c16a789db56",
+      "replacement_characters": 0,
+      "sha256": "e23c813156bfed9f1ebf6e874700fce814bc156d75eca039fb6cf741ed337381"
+    },
+    {
+      "title": "Chapter 10 – Guilt-Free Desserts",
+      "location": "text/part0000_split_012.html",
+      "images": 0,
+      "headings": [
+        "Chapter 10 – Guilt-Free Desserts"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-REESE-WHEAT-SUGAR-FREE-SEC-014",
+      "path": "09_Sources/Full-Books/Pages/reese-wheat-sugar-free/SRC-REESE-WHEAT-SUGAR-FREE-SEC-014.md",
+      "characters": 25802,
+      "text_sha256": "f919057e2fde55dd8bfa1d0c623e179fb39f6155c0e48d0480db5aba0de52ef6",
+      "replacement_characters": 0,
+      "sha256": "e0871b079917e685a95d15acd2625cc1953cb545d08a95e3c8d6eb8e0fdee160"
+    },
+    {
+      "title": "Conclusion",
+      "location": "text/part0000_split_013.html",
+      "images": 0,
+      "headings": [
+        "Conclusion"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-REESE-WHEAT-SUGAR-FREE-SEC-015",
+      "path": "09_Sources/Full-Books/Pages/reese-wheat-sugar-free/SRC-REESE-WHEAT-SUGAR-FREE-SEC-015.md",
+      "characters": 587,
+      "text_sha256": "dfccfa9387578ee5e5381ffab6bd19a7f53806e5f04f8f0b86d18a71b8f90951",
+      "replacement_characters": 0,
+      "sha256": "43b866cb21d111e3dfc95ed042790ccb124bb337ce44f87e565eac42a1cb4582"
+    },
+    {
+      "title": "Preview of 'Freezer Meals'",
+      "location": "text/part0000_split_014.html",
+      "images": 0,
+      "headings": [
+        "Preview of 'Freezer Meals'"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-REESE-WHEAT-SUGAR-FREE-SEC-016",
+      "path": "09_Sources/Full-Books/Pages/reese-wheat-sugar-free/SRC-REESE-WHEAT-SUGAR-FREE-SEC-016.md",
+      "characters": 3251,
+      "text_sha256": "c8119902414649872de54901d078ac529c1975ac8029308b81efb9f66ccca352",
+      "replacement_characters": 0,
+      "sha256": "73a272eb6fb45587ec5210daa9e06f118a1600768fb2a80f1682053f83d1a2d6"
+    },
+    {
+      "title": "Or go to: http://amzn.to/1BOFDHx",
+      "location": "text/part0000_split_015.html",
+      "images": 0,
+      "headings": [
+        "Or go to: http://amzn.to/1BOFDHx"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-REESE-WHEAT-SUGAR-FREE-SEC-017",
+      "path": "09_Sources/Full-Books/Pages/reese-wheat-sugar-free/SRC-REESE-WHEAT-SUGAR-FREE-SEC-017.md",
+      "characters": 32,
+      "text_sha256": "63fad8443ee1ecac586b91504a1f5644027149a8fd06f6c363bbea6ca3976f7f",
+      "replacement_characters": 0,
+      "sha256": "7a935b96bb6cb3b68781d85ee8263c33bf3dc2b1fdf42d72d3be27bdfe29c0a2"
+    },
+    {
+      "title": "Other books by Michael E. Reese",
+      "location": "text/part0000_split_016.html",
+      "images": 0,
+      "headings": [
+        "Other books by Michael E. Reese"
+      ],
+      "extraction": "NATIVE_EPUB_TEXT",
+      "id": "SRC-REESE-WHEAT-SUGAR-FREE-SEC-018",
+      "path": "09_Sources/Full-Books/Pages/reese-wheat-sugar-free/SRC-REESE-WHEAT-SUGAR-FREE-SEC-018.md",
+      "characters": 5695,
+      "text_sha256": "2d17211d7376f8d98ebcf23ce307ddffb4f6a2d0902d762fbfede439fdceff15",
+      "replacement_characters": 0,
+      "sha256": "3bc1ef80f90d5d7505e4fc51707b9a41c38754fc47a6ac2e99549f97e69a70b4"
+    }
+  ],
+  "limitations": [
+    "Images are preserved in the original file; image text is not OCR-verified.",
+    "EPUB section positions and PDF file pages are not invented print page numbers.",
+    "Extraction is not culinary, nutritional or medical validation."
+  ]
+}

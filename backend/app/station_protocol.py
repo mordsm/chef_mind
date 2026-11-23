@@ -230,7 +230,7 @@ def build_protocol(
     question = ""
     if not family or family in {"general", "other"}:
         question = f"מה חומר הגלם המרכזי או המשפחה של {name}?"
-    elif family in {"fish", "meat"} and not facts.get("cut"):
+    elif family in {"fish", "meat"} and not facts.get("cut") and not any(word in name for word in ('ממולא', 'טחון', 'קציצ')):
         question = f"איזה נתח של {name} יש לך ומה עוביו בס״מ?"
     elif not facts.get("quantity"):
         question = f"מה הכמות של {name}?"
@@ -386,6 +386,8 @@ def attach_station(state):
             protocol["obsidian_markdown"] = obsidian_note(protocol, state["dish_title"])
     from app.dish_discovery import discovery
     acquisition=discovery(state)
+    if state.get('recipe_snapshot'):
+        protocol['next_question'] = ''
     if acquisition['safety_warning']:
         protocol['current_action']={'kind':'safety','text':acquisition['safety_warning']}
         protocol['blocks'][1]['text']=acquisition['safety_warning']

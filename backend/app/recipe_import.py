@@ -14,7 +14,31 @@ from app.schemas import StrictModel
 
 HOSTS={'mako.co.il','www.mako.co.il','www.hashulchan.co.il','hashulchan.co.il',
        'imaot.co.il','www.imaot.co.il','food.walla.co.il','www.bbcgoodfood.com',
-       'foodsdictionary.co.il','www.foodsdictionary.co.il'}
+       'foodsdictionary.co.il','www.foodsdictionary.co.il',
+       '10dakot.co.il','www.10dakot.co.il','foody.co.il','www.foody.co.il'}
+
+
+class StepIngredientAmount(StrictModel):
+    ingredient: str = Field(min_length=1, max_length=160)
+    quantity: str = Field(min_length=1, max_length=100)
+    unit: str = Field(default='', max_length=80)
+
+
+class ExplanationProvenance(StrictModel):
+    source_id: str = Field(min_length=1, max_length=100)
+    revision_id: str = Field(min_length=1, max_length=100)
+    knowledge_id: str = Field(min_length=1, max_length=100)
+    content_hash: str = Field(pattern=r'^[0-9a-f]{64}$')
+    status: Literal['UNVERIFIED_PROPOSAL'] = 'UNVERIFIED_PROPOSAL'
+
+
+class RecipeActionExplanation(StrictModel):
+    origin: Literal['USER_SUPPLIED_UNVERIFIED'] = 'USER_SUPPLIED_UNVERIFIED'
+    action: str = Field(min_length=1, max_length=200)
+    why: str = Field(default='', max_length=500)
+    how: str = Field(default='', max_length=500)
+    why_provenance: ExplanationProvenance | None = None
+    how_provenance: ExplanationProvenance | None = None
 
 
 class RecipeStep(StrictModel):
@@ -22,6 +46,23 @@ class RecipeStep(StrictModel):
     text: str = Field(min_length=1,max_length=1000)
     action_type: str = Field(default='',max_length=80)
     time_text: str = Field(default='',max_length=100)
+    before_tip: str = Field(default='',max_length=600)
+    why: str = Field(default='',max_length=1000)
+    how: str = Field(default='',max_length=1000)
+    why_provenance: ExplanationProvenance | None = None
+    how_provenance: ExplanationProvenance | None = None
+    action_explanations: list[RecipeActionExplanation] = Field(default_factory=list, max_length=5)
+    guidance_beginner: str = Field(default='',max_length=1000)
+    guidance_intermediate: str = Field(default='',max_length=1000)
+    after_check: str = Field(default='',max_length=600)
+    ingredient_amounts: list[StepIngredientAmount] = Field(default_factory=list, max_length=100)
+
+
+class BookRecipeSource(StrictModel):
+    source_id: str = Field(max_length=100)
+    node_id: str = Field(max_length=100)
+    citation: str = Field(max_length=500)
+    source_node_sha256: str = Field(pattern='^[0-9a-f]{64}$')
 
 
 class RecipeSnapshot(StrictModel):
@@ -30,7 +71,8 @@ class RecipeSnapshot(StrictModel):
     url: str = Field(default='',max_length=2000)
     ingredients: list[str] = Field(default_factory=list,max_length=100)
     steps: list[RecipeStep] = Field(min_length=1,max_length=30)
-    acquisition: str = Field(pattern='^(structured_web|pasted)$')
+    acquisition: str = Field(pattern='^(structured_web|pasted|local_book|source_adapted)$')
+    book_source: BookRecipeSource | None = None
     ingredient_details: list[dict] = Field(default_factory=list,max_length=100)
     equipment: list[str] = Field(default_factory=list,max_length=30)
     missing_details: list[str] = Field(default_factory=list,max_length=20)
@@ -103,11 +145,15 @@ def pasted_sections(text):
     ingredients,instructions=[],[]
     section='steps'
     for raw in text.splitlines():
-        line=re.sub(r'^\s*(?:[-*•]\s*|\d+[.)]\s*)','',raw).strip()
+        line=re.sub(r'^\s*[-*•]\s*','',raw).strip()
         if not line:continue
-        heading=line.strip('# :：').casefold()
-        if heading in {'מצרכים','מרכיבים','רכיבים','ingredients'}:section='ingredients';continue
-        if heading in {'הכנה','אופן הכנה','אופן ההכנה','הוראות הכנה','הוראות','שלבים','instructions','method','directions'}:section='steps';continue
+        heading=' '.join(line.strip('# :：').casefold().split())
+        if heading in {'מצרכים','המצרכים','מרכיבים','המרכיבים','רכיבים','הרכיבים','חומרים','החומרים','ingredients'}:
+            section='ingredients';continue
+        if heading in {'הכנה','אופן הכנה','אופן ההכנה','הוראות הכנה','הוראות ההכנה','הוראות','שלבים','instructions','method','directions'}:
+            section='steps';continue
+        if section == 'steps':
+            line = re.sub(r'^\d+[.)]\s+', '', line)
         (ingredients if section=='ingredients' else instructions).append(line)
     return ingredients,instructions
 
@@ -143,6 +189,54 @@ def instruction_text(value):
     return []
 
 
+def ingredient_lines(value):
+    """Some publishers place the entire ingredient list in one HTML string."""
+    if isinstance(value, list):
+        return [line for item in value for line in ingredient_lines(item)]
+    if not isinstance(value, str):
+        return []
+    text = re.sub(r'<br\s*/?>|</(?:li|p)>', '\n', unescape(value), flags=re.IGNORECASE)
+    return [clean(line) for line in text.splitlines() if clean(line)]
+
+
+class MakoInstructions(HTMLParser):
+    """Numbered visible instructions supplement Mako's truncated Recipe JSON-LD."""
+    def __init__(self):
+        super().__init__()
+        self.depth = 0
+        self.number = False
+        self.parts = []
+        self.items = []
+
+    def handle_starttag(self, tag, attrs):
+        if not self.depth:
+            if tag == 'div' and 'numberingTypeElement' in dict(attrs).get('class', '').split():
+                self.depth = 1
+                self.parts = []
+            return
+        if tag not in {'br', 'img', 'hr', 'input', 'meta', 'link', 'wbr'}:
+            self.depth += 1
+        if tag == 'small':
+            self.number = True
+        if tag == 'br':
+            self.parts.append(' ')
+
+    def handle_data(self, data):
+        if self.depth and not self.number:
+            self.parts.append(data)
+
+    def handle_endtag(self, tag):
+        if not self.depth or tag in {'br', 'img', 'hr', 'input', 'meta', 'link', 'wbr'}:
+            return
+        if tag == 'small':
+            self.number = False
+        self.depth -= 1
+        if not self.depth:
+            text = ' '.join(''.join(self.parts).split())
+            if text:
+                self.items.append(text)
+
+
 def from_html(html,url):
     parser=RecipeHTML();parser.feed(html)
     for script in parser.scripts:
@@ -151,7 +245,11 @@ def from_html(html,url):
         for recipe in recipe_nodes(data):
             instructions=instruction_text(recipe.get('recipeInstructions',[]))
             if instructions:
-                ingredients=recipe.get('recipeIngredient',[])
+                ingredients=ingredient_lines(recipe.get('recipeIngredient',[]))
+                if urlsplit(url).hostname in {'mako.co.il','www.mako.co.il'}:
+                    visible = MakoInstructions();visible.feed(html)
+                    if len(visible.items) > len(instructions):
+                        instructions = visible.items
                 if urlsplit(url).hostname in {'foodsdictionary.co.il','www.foodsdictionary.co.il'}:
                     products=FoodDictionaryIngredients();products.feed(html)
                     ingredients=products.items or ingredients
@@ -176,13 +274,17 @@ class FoodDictionaryIngredients(HTMLParser):
 
 
 def allowed_url(url):
+    url = url.strip().strip('\u200e\u200f\ufeff').strip()
+    if '://' not in url:
+        url = 'https://' + url
     try:
         parsed=urlsplit(url)
-        valid=parsed.scheme=='https' and parsed.hostname in HOSTS and not parsed.username and not parsed.password and parsed.port in (None,443)
+        valid=parsed.scheme in ('https','http') and parsed.hostname in HOSTS and not parsed.username and not parsed.password and parsed.port in (None,443)
     except ValueError:valid=False
     if not valid:
         raise DomainError('RECIPE_IMPORT_FAILED','קליטת קישור נתמכת כרגע באתרי המתכונים שבחיפוש. לאתר אחר: הדבק את הוראות ההכנה.',422)
-    return url
+    # Known legacy HTTP links are upgraded before any request is sent.
+    return parsed._replace(scheme='https').geturl()
 
 
 def import_recipe(body):
@@ -194,6 +296,8 @@ def import_recipe(body):
             if parsed.scheme not in ('https','http') or not parsed.hostname or parsed.username or parsed.password:
                 raise DomainError('RECIPE_IMPORT_FAILED','הקישור אינו תקין.',422)
         ingredients,instructions=pasted_sections(body.text)
+        if ingredients and not instructions:
+            raise DomainError('RECIPE_IMPORT_FAILED','נקלטה רשימת רכיבים בלבד. הוסף מתחתיה את הכותרת ״אופן הכנה״ ואת הוראות ההכנה לפני קליטת המתכון.',422)
         return snapshot(body.title,body.url,ingredients,instructions,'pasted')
     import httpx
 
@@ -204,7 +308,14 @@ def import_recipe(body):
             for _ in range(4):
                 with client.stream('GET',url,headers={'Accept':'text/html'}) as response:
                     if response.is_redirect:
-                        url=allowed_url(urljoin(url,response.headers.get('Location','')));continue
+                        target = urljoin(url,response.headers.get('Location',''))
+                        try:
+                            url = allowed_url(target)
+                        except DomainError:
+                            raise DomainError('RECIPE_ACCESS_BLOCKED','אתר המתכון מוכר, אך הפנה לדף בדיקת גישה או לכתובת שלא ניתן לקרוא. אפשר לפתוח את המתכון בדפדפן ולהעתיק לכאן את המצרכים וההכנה.',422) from None
+                        continue
+                    if response.status_code in (401,403,429):
+                        raise DomainError('RECIPE_ACCESS_BLOCKED','אתר המתכון מוכר, אך חוסם כרגע קריאה אוטומטית. פתח את המתכון בדפדפן והעתק לכאן את המצרכים והוראות ההכנה.',422)
                     response.raise_for_status();parts=[];size=0
                     for part in response.iter_bytes():
                         size+=len(part)

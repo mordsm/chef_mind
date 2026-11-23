@@ -19,7 +19,7 @@ def food_domains(text):
 
 def background_excerpt(body):
     """Read a note's explanatory summary only, never execute its rule parameters."""
-    match = re.search(r"^##\s+(?:תקציר הידע|תקציר|Summary)\s*\n+(.+?)(?=\n\s*\n|\n##|\Z)", body, re.M | re.S)
+    match = re.search(r"^##\s+(?:תקציר הידע|תקציר|Summary)\s*\n+(.+?)(?=\n\s*\n|\n##|\Z)", body, re.MULTILINE | re.DOTALL)
     return re.sub(r"[*`]", "", match.group(1)).strip()[:1000] if match else ""
 
 

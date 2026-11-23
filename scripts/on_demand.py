@@ -166,8 +166,12 @@ async def proxy(request: Request, path: str):
     location = outgoing.get("location", "")
     if location.startswith(BACKEND + "/"):
         outgoing["location"] = location[len(BACKEND):]
-    return StreamingResponse(response.aiter_raw(), status_code=response.status_code,
-                             headers=outgoing, background=BackgroundTask(response.aclose))
+    outgoing.pop('set-cookie', None)
+    forwarded = StreamingResponse(response.aiter_raw(), status_code=response.status_code,
+                                  headers=outgoing, background=BackgroundTask(response.aclose))
+    for cookie in response.headers.get_list('set-cookie'):
+        forwarded.raw_headers.append((b'set-cookie', cookie.encode('latin-1')))
+    return forwarded
 
 
 if __name__ == "__main__":

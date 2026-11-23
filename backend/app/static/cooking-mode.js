@@ -27,6 +27,7 @@
  }
  function speak(text){
    document.dispatchEvent(new Event('coach-stop-dictation'));
+   if(window.chefVoiceRuntime){void window.chefVoiceRuntime.speak(text);return;}
    if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){announcement('הקראה אינה נתמכת בדפדפן הזה.');return;}
    const voices=speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().startsWith('he'));
    if(!voices.length){announcement('לא נמצא קול בעברית במכשיר. ההסבר מופיע על המסך.');return;}
@@ -37,16 +38,6 @@
    if(!microExplanation)return;
    const response=$('voice-explanation');if(response){response.hidden=false;response.textContent=microExplanation;}
    speak(microExplanation);
- }
- function shortExplanation(step,tip){
-   const text=step?.instruction||step?.title||'';
-   if(tip?.text&&(!step||tip.text.split(/\s+/).length<=60))return tip.text;
-   if(/קיצוץ|קוצצים|חותכים|חיתוך|קיצוץ|שיני שום/.test(text))return 'חתיכות בגודל דומה מתבשלות בקצב דומה, ולכן קל יותר לקבל הכנה אחידה.';
-   if(/גריל|מנגל|צריבה|צלייה/.test(text))return 'בדוק את מרכז הנתח במדחום; השחמה לבדה אינה מעידה על מוכנות.';
-   if(/בעבוע|רתיחה/.test(text))return 'שמור על בעבוע עדין ובדוק את מפלס הנוזל במהלך הבישול.';
-   if(/תיבול|מתבלים/.test(text))return 'הוספת תיבול בהדרגה נותנת שליטה בטעם, בהתאם לכמויות ולשלב שנקבעו במתכון.';
-   const first=(step?.why||tip?.text||'').split(/(?<=[.!?])\s/)[0];
-   return first&&first.split(/\s+/).length<=15?first:'';
  }
  document.addEventListener('chef-why-requested',explainCurrentStep);
  document.addEventListener('chef-voice-transcript',event=>{lastHeard=event.detail.text;const transcript=$('voice-last-transcript');if(transcript)transcript.textContent=lastHeard;});
@@ -77,10 +68,11 @@
    const stage=el('section','','cooking-live-stage');stage.id='cooking-live-stage';
    const step=selectedStep(),steps=state.custom_steps||[];
    const stepper=el('ol','','cooking-stepper');stepper.setAttribute('aria-label','שלבי ההכנה');
-   steps.forEach((entry,index)=>{const item=el('li',`${index+1}. ${entry.title}`);if(index===state.current_step)item.setAttribute('aria-current','step');if(state.completed_step_ids.includes(entry.id))item.classList.add('completed');stepper.append(item);});
+   steps.forEach((entry,index)=>{const item=el('li',`${index+1}. ${entry.instruction?.split(/(?<=[.!?])\s/)[0]||entry.title}`);if(index===state.current_step)item.setAttribute('aria-current','step');if(state.completed_step_ids.includes(entry.id))item.classList.add('completed');stepper.append(item);});
    stage.append(stepper);
    if(step)stage.append(el('strong',`שלב ${state.current_step+1} מתוך ${steps.length}`,'live-step-counter'));
    stage.append(el('p',state.dish_title,'live-dish'),el('h2',step?.title||'לפני שמתחילים לחמם'));
+   if(state.recipe_snapshot?.acquisition==='source_adapted')stage.append(el('small','מתכון שעובד לפי מקור מתכונים; אינו ידע שאושר באובסידיאן.'));
    const instruction=state.station_protocol?.current_action?.text||step?.instruction||state.station_protocol?.text||state.intake_guidance?.missing?.[0]?.label||'בחר פעולה לדיווח, או חזור להכנה כדי להשלים תוכנית למנה.';
    if(state.station_protocol?.blocks?.length)renderStationProtocol(stage,state.station_protocol,{compact:true});else stage.append(el('p',instruction,'live-instruction'));
    if(!step){const back=actionButton('live-complete-preparation','השלם פרטי הכנה',()=>setMode('prepare'));stage.append(back);}
@@ -88,7 +80,18 @@
    if(step){const done=actionButton('live-done','✓ בוצע / השלב הבא',()=>coachCommand('complete'));done.disabled=state.status!=='active'||state.safety_hold;controls.append(done);}
    controls.append(actionButton('live-read','🔊 הקרא את השלב',()=>speak(instruction)));
    stage.append(controls);
-   const stepText=(step?.instruction||'')+' '+(step?.title||'');const tip=(state.context?.tips||[]).find(t=>t.practical&&(t.origin!=='OBSIDIAN_SUPPLIED'||t.step_keywords?.some(word=>stepText.includes(word))));microExplanation=shortExplanation(step,tip);
+   const ingredientsBox=el('section','','live-ingredients');ingredientsBox.id='live-ingredients';ingredientsBox.append(el('h3','המרכיבים למנה'));
+   const ingredients=state.recipe_snapshot?.ingredients||state.ingredients||[];
+   if(ingredients.length){const list=el('ul');for(const ingredient of ingredients)list.append(el('li',ingredient));ingredientsBox.append(list);}else ingredientsBox.append(el('p','עדיין אין רשימת מרכיבים. הוסף את המרכיבים בתכנון והכנה.'));
+   stage.append(ingredientsBox);
+   const information=el('div','','live-controls');information.setAttribute('aria-label','מידע למנה ולשלב');
+   information.append(actionButton('live-reviewed-knowledge','ידע שנבדק',()=>window.chefVoiceCommand('ידע שנבדק')),actionButton('live-request-tip','טיפ לשלב הנוכחי',()=>window.chefVoiceCommand('טיפ לשלב הנוכחי')));
+   stage.append(information);
+   if(['REVIEWED_KNOWLEDGE','REQUESTED_TIP','LIST_INGREDIENTS'].includes(state.voice_reply?.intent)&&(!state.voice_reply.step_id||state.voice_reply.step_id===step?.id)){const answer=el('section','','requested-cooking-info');answer.setAttribute('role','status');answer.append(el('p',state.voice_reply.text));stage.append(answer);}
+   const relevantTips=state.voice_navigation?.current_tips||[];
+   if(state.voice_navigation?.recipe_tip){const note=el('section','','step-knowledge-tips');note.append(el('h3','טיפ מהמתכון לשלב הנוכחי'),el('p',state.voice_navigation.recipe_tip));stage.insertBefore(note,controls);}
+   for(const phase of ['before','after']){const box=el('section','','step-knowledge-tips');box.append(el('h3',phase==='before'?'לפני הפעולה — מהידע שנבדק':'אחרי הפעולה — מה לבדוק'));const lines=phase==='before'?relevantTips.map(t=>t.text):[...(step?.successCriteria||[]),...relevantTips.flatMap(t=>t.checkpoints||[])];for(const text of lines.slice(0,3))box.append(el('p',text));if(lines.length){if(phase==='before')stage.insertBefore(box,controls);else stage.append(box);}}
+   microExplanation=relevantTips[0]?.text||'';
    if(microExplanation){const tipBox=el('details','','micro-tip');tipBox.append(el('summary','טיפ שף'),el('p',microExplanation));stage.append(tipBox);}
    if(state.safety_hold||state.method_warning){const warning=el('p',state.method_warning||'הליווי מושהה: יש לטפל בסיכון שדווח לפני שממשיכים.','live-warning');warning.setAttribute('role','alert');stage.append(warning);}
    journey.prepend(stage);
@@ -96,12 +99,12 @@
      const voice=el('section','','panel cockpit-voice');voice.id='cockpit-voice';voice.append(el('h2','דבר עם השף'));
      const listening=el('p','המיקרופון כבוי','live-listening');listening.id='live-listening';listening.setAttribute('role','status');voice.append(listening);
      const wave=el('div','','voice-wave');wave.setAttribute('aria-hidden','true');for(let i=0;i<5;i++)wave.append(el('span'));voice.append(wave);
-     voice.append(actionButton('live-microphone','🎙 דבר לשף',()=>document.dispatchEvent(new CustomEvent('coach-dictate',{detail:{target:'work-report'}}))));
+     voice.append(actionButton('live-microphone','🎙 דבר לשף',()=>{window.chefVoiceRuntime?.stopSpeech();document.dispatchEvent(new CustomEvent('coach-dictate',{detail:{target:'work-report',commands:true}}));}));
      voice.append(el('h3','התמלול האחרון'));const transcript=el('p',lastHeard||'הדיבור שלך יופיע כאן.','voice-transcript');transcript.id='voice-last-transcript';voice.append(transcript);
-     voice.append(el('small','אמור ״השף, למה?״ להסבר קצר. שאלה אחרת תישלח רק בלחיצה על שליחה.'));
+     voice.append(el('small','אמור ״רכיבים״, ״השלב הבא״, ״ידע שנבדק״ או ״תן לי טיפ״. אפשר גם להקליד ולשלוח.'));
      const form=$('user-report-form');if(form){const edit=el('details','','voice-question-editor');edit.append(el('summary','עריכה או הקלדת שאלה'),form);voice.append(edit);voice.append(actionButton('voice-send-question','שלח את השאלה לשף',()=>{if(!$('work-report').value.trim()){edit.open=true;$('work-report').focus();}else form.requestSubmit();}));}
      voice.append(el('p','אפשר לבחור כללים מקומיים, מודל Ollama או OpenAI בהגדרות השאלה. תשובת מודל אינה אישור בטיחות למתכון.','chef-answer-source'));
-     const latest=state.messages.filter(message=>message.role==='chef').at(-1);
+     const latest=state.assistant_reply?.text?state.assistant_reply:null;
      const response=el('p',latest?.text||'','voice-explanation');response.id='voice-explanation';response.hidden=!latest;response.setAttribute('role','status');voice.append(el('h3','תשובת השף'),response,coachNotice);if(typeof voiceStatus!=='undefined')voice.append(voiceStatus);workspace.append(voice);
    }
    const plan=$('kitchen-plan');if(plan)plan.open=false;
@@ -148,7 +151,7 @@
  window.addEventListener('resize',()=>window.placeDishOffers?.());
  workspace.addEventListener('toggle',()=>requestAnimationFrame(()=>window.placeDishOffers?.()),true);
  new ResizeObserver(()=>requestAnimationFrame(sizeWorkspace)).observe(home);
- function syncMic(){const listening=$('voice-input')?.getAttribute('aria-pressed')==='true';const button=$('live-microphone');if(button){button.setAttribute('aria-pressed',String(listening));button.textContent=listening?'🎙 מקשיב… לחץ לעצירה':'🎙 דבר לשף';}const indicator=$('live-listening');if(indicator)indicator.textContent=listening?'● ● ● המערכת מאזינה — הדיבור יופיע בשדה הדיווח':'המיקרופון כבוי';}
+ function syncMic(){const listening=$('voice-input')?.getAttribute('aria-pressed')==='true';const button=$('live-microphone');if(button){button.setAttribute('aria-pressed',String(listening));button.textContent=listening?'🎙 מקשיב… לחץ לעצירה':'🎙 דבר לשף';}const indicator=$('live-listening');if(indicator)indicator.textContent=listening?(voiceSession?.commands?'● המערכת מאזינה לפקודות בישול':'● ● ● המערכת מאזינה — הדיבור יופיע בשדה הדיווח'):'המיקרופון כבוי';}
  if($('voice-input'))new MutationObserver(syncMic).observe($('voice-input'),{attributes:true,attributeFilter:['aria-pressed']});
  const render=renderCoach;renderCoach=function(){
    // The base renderer owns rebuilding suggestions; discard any previously relocated copy.

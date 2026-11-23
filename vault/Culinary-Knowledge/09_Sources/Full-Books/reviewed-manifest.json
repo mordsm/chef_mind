@@ -394,6 +394,162 @@
       "id": "EVD-AVR-FULL-031",
       "path": "07_Food-Safety/EVD-AVR-FULL-031.md",
       "sha256": "0710359ed94c1ba88ae96ff8645e87ee46dc5468f35d0c0115215b8d376a8fdd"
+    },
+    {
+      "id": "EVD-MCGEE-KEYS-001",
+      "path": "03_Techniques/EVD-MCGEE-KEYS-001.md",
+      "sha256": "1f87e3d3d2993598037648a129324ea1615695a5b38783fa00da4ca29f744845",
+      "reviewed_sha256": "d40fd8190c51ae678194b23d060d972cfb5c759272ff4203b993822cd10380ae"
+    },
+    {
+      "id": "EVD-MCGEE-KEYS-002",
+      "path": "03_Techniques/EVD-MCGEE-KEYS-002.md",
+      "sha256": "f229d6e5efc351870bc0158ae52793571cc2e4497d57553621c533b59dfbf003",
+      "reviewed_sha256": "e9aa693442acba2ca5593dbc8f751a84c82cdc1f979c23ef58e5ad0ecce51f0e"
+    },
+    {
+      "id": "EVD-MCGEE-KEYS-003",
+      "path": "03_Techniques/EVD-MCGEE-KEYS-003.md",
+      "sha256": "3926cc2e5baaf6a53f5d38205a9e842a861fdf64cab1945e856c11eb3124e080",
+      "reviewed_sha256": "e270899dc0df70bd9e3a126c8fec64c9b673847dbf2fb6a348d49347a4b7f867"
+    },
+    {
+      "id": "EVD-MCGEE-KEYS-004",
+      "path": "03_Techniques/EVD-MCGEE-KEYS-004.md",
+      "sha256": "6b4d48f6e7d69dff676cc5b466061cb26ee415fd4a3dd341d5cdcb761bf7e669",
+      "reviewed_sha256": "d67cfa59c3e63232e008d53f0596171b6e9f65539f75a8f8c28d3bce2cb41868"
+    },
+    {
+      "id": "EVD-MCGEE-KEYS-005",
+      "path": "03_Techniques/EVD-MCGEE-KEYS-005.md",
+      "sha256": "611ce38920d29edcb9d2ff436e39feb5a5813c8c45c3b30578bb009e2a272127",
+      "reviewed_sha256": "7c15545e7f728fca7c661d7af2c657aa03ca174aa9cf2b143976aa189a6709ba"
+    },
+    {
+      "id": "EVD-MCGEE-KEYS-006",
+      "path": "03_Techniques/EVD-MCGEE-KEYS-006.md",
+      "sha256": "a9eccb5f57430721b0d7224b7b652124abe8fb54b753275bb6abae5c4e107bf7",
+      "reviewed_sha256": "4edf90ad86396fc00cbb1ab88ca40e1d2184aec4e474a5d8706b5147a6a6ab46"
+    },
+    {
+      "id": "EVD-MCGEE-KEYS-007",
+      "path": "03_Techniques/EVD-MCGEE-KEYS-007.md",
+      "sha256": "e1adcff3dd5719521333d3baf8d431d7c22cfb27935c3def56eb19c1fd188b1b",
+      "reviewed_sha256": "69efb0a2a3c32ae25ce8f7febc81959453887493c3cdedf4215b0753b1c6fa31"
+    },
+    {
+      "id": "EVD-MCGEE-KEYS-008",
+      "path": "03_Techniques/EVD-MCGEE-KEYS-008.md",
+      "sha256": "c59079c43241c8fbff77661b611ebd0e853598a56e4719f51dcc230bd50fd5f2",
+      "reviewed_sha256": "fce2f1f7a381c299f7066de4e66cbf2c3434a031c5cbbd14902e3e918163e6ed"
+    },
+    {
+      "id": "EVD-MCGEE-KEYS-009",
+      "path": "03_Techniques/EVD-MCGEE-KEYS-009.md",
+      "sha256": "f7d6908bd81778865e3a2ffd9cc4abfd1e9f37cf53d72076560231d845e5ae96",
+      "reviewed_sha256": "6a49c9fb47b212c1e1df91463d40d66db559a4fe8ffdebf10cc4f5724b7a1608"
+    },
+    {
+      "id": "EVD-MCGEE-KEYS-010",
+      "path": "03_Techniques/EVD-MCGEE-KEYS-010.md",
+      "sha256": "0ec5990e26b6810cd8c414cc564baa1c289a9e33434351f5ef5a84205af41452",
+      "reviewed_sha256": "9871c7ecdf668f2546a67330858c46dc011a43a8260131c88efcfff7a659c2e7"
+    },
+    {
+      "id": "EVD-MCGEE-KEYS-011",
+      "path": "03_Techniques/EVD-MCGEE-KEYS-011.md",
+      "sha256": "23112785ade282ee04a6760b1031724f664f739364e40637afb0347d921f72ca",
+      "reviewed_sha256": "18481f44a592dfc5a4627bb1f76124e98251b2143a153bafaa39cc0922401cde"
+    },
+    {
+      "id": "EVD-MCGEE-KEYS-012",
+      "path": "03_Techniques/EVD-MCGEE-KEYS-012.md",
+      "sha256": "cef3632b9b32aec4fceeba3addca49255d7c464a2b306b9f5ecd6e3bd7d09c77",
+      "reviewed_sha256": "300dcae1d02ebe4f23ee7635a09e7ac7c214d3acaf1ad6cd8dff16d62ae791f1"
+    },
+    {
+      "id": "EVD-MCGEE-KEYS-013",
+      "path": "03_Techniques/EVD-MCGEE-KEYS-013.md",
+      "sha256": "45e0c079b04262fcf0e1b5ebe9d4276bed5bb9cb7b36033137511e5b4a74a89f",
+      "reviewed_sha256": "60a9b4501f93dc838bcf1d8045d2852ad2e4fba6fb735a3cfc40ca7d25c16c6d"
+    },
+    {
+      "id": "EVD-MCGEE-KEYS-014",
+      "path": "03_Techniques/EVD-MCGEE-KEYS-014.md",
+      "sha256": "3569683137984493db81268f9a9dd1ff7901cf03f2f43b49e9bfc64c049d7cab",
+      "reviewed_sha256": "a85f023363d8df45113817c0705540fd6b556bb3c85d487f6d61a69b23e7485f"
+    },
+    {
+      "id": "EVD-MCGEE-KEYS-015",
+      "path": "03_Techniques/EVD-MCGEE-KEYS-015.md",
+      "sha256": "c3c04108edb98cd87c2112ae453d4f6cf7a883a3557ab1b4b2962afed9b88d04",
+      "reviewed_sha256": "1b1807e4a3af99a3c949eff079418c6567814657d54ba4b0860361b4cd7b671c"
+    },
+    {
+      "id": "EVD-MCGEE-KEYS-016",
+      "path": "03_Techniques/EVD-MCGEE-KEYS-016.md",
+      "sha256": "58ad0eb63e5281a0b00d6f1a85a6134cd6d4ff9d2238b535c0a03edd9976f20b",
+      "reviewed_sha256": "e30ec4ec71875bdd9c2f0917af94ee05785baae74b5869850920ad61aeee668d"
+    },
+    {
+      "id": "EVD-SUPPLIED-20261108-001",
+      "path": "09_Sources/Full-Books/Pending/EVD-SUPPLIED-20261108-001.md",
+      "sha256": "13b45ae365471f8a6dc28dd54b1bc3b681a7c3774d22586a427227ad745ce34a",
+      "reviewed_sha256": "8ccc311d31200df7a341bb83cb021a76528860ee0a3bf04fb1c685b97d1d6b8e"
+    },
+    {
+      "id": "EVD-SUPPLIED-20261108-002",
+      "path": "09_Sources/Full-Books/Pending/EVD-SUPPLIED-20261108-002.md",
+      "sha256": "6d252e65f6481416f5c321a8f8535b3c93b9904833df37760ee91a8f21e04a4a",
+      "reviewed_sha256": "c3b14e65156003c43cd3ea71b72b2953958ef09e7c80bd1ef2cbc9e9e4fdc9cf"
+    },
+    {
+      "id": "EVD-SUPPLIED-20261108-003",
+      "path": "09_Sources/Full-Books/Pending/EVD-SUPPLIED-20261108-003.md",
+      "sha256": "c0632a5f550a875fa537aafafd430a9f8e8ab00f638bbbda7507599103e04c7a",
+      "reviewed_sha256": "48e48cd320e1f20b79c8a3061599f84ff690e843d0e8a6d2e803d2968187907f"
+    },
+    {
+      "id": "EVD-SUPPLIED-20261108-004",
+      "path": "09_Sources/Full-Books/Pending/EVD-SUPPLIED-20261108-004.md",
+      "sha256": "4371580d642bee4ac45a78d39e558e2872dff35f9368f2cebb50eb7effab908b",
+      "reviewed_sha256": "8bee898c56893513fa09ea101d8405d21a6398c1c313fd4a41efe018d8fd2764"
+    },
+    {
+      "id": "EVD-SUPPLIED-20261108-005",
+      "path": "09_Sources/Full-Books/Pending/EVD-SUPPLIED-20261108-005.md",
+      "sha256": "b963b549f7782e53691885b7aefc621f6703f4d0dfc1870bece989d31c0f182f",
+      "reviewed_sha256": "47d31364cc066ca353d8087bcb68861d82bb4e2d19df6c5980981e22692dc716"
+    },
+    {
+      "id": "EVD-SUPPLIED-20261108-006",
+      "path": "09_Sources/Full-Books/Pending/EVD-SUPPLIED-20261108-006.md",
+      "sha256": "3224a6c9087ecf47dce30851c82103efcd4041f56c5dfe68d44b8f5101d0c49e",
+      "reviewed_sha256": "18156b2c18dc66fae41dd34d10eeaf8fbc0e7468a574dd5780b91c88540edfbf"
+    },
+    {
+      "id": "EVD-SUPPLIED-20261108-007",
+      "path": "09_Sources/Full-Books/Pending/EVD-SUPPLIED-20261108-007.md",
+      "sha256": "c1753509606dde1fcfd88e6ead55669bdbc11932ad3d9804da2d5d70d9ef6c5c",
+      "reviewed_sha256": "3223d8aa37cb0fe204ac4f2298f1e3e020db86800901cd603f4140c5ac3e56ab"
+    },
+    {
+      "id": "EVD-SUPPLIED-20261108-008",
+      "path": "09_Sources/Full-Books/Pending/EVD-SUPPLIED-20261108-008.md",
+      "sha256": "730c3119b86cf03ae6e860493fe56ac28533fe78a3a41579c9909d250aa62d53",
+      "reviewed_sha256": "56dc7a62001e5dd11fb87bc96987c44f6fc63bdf6b74c7259424f12d874010c4"
+    },
+    {
+      "id": "EVD-SUPPLIED-20261108-009",
+      "path": "09_Sources/Full-Books/Pending/EVD-SUPPLIED-20261108-009.md",
+      "sha256": "c0faf307a1cd39399c429d1767025bd6005719918dbea414f9d647bff9213b5d",
+      "reviewed_sha256": "24c609d59f7b2a8076741da0736eeef69ad1d4e9c00154bbe3bbf282f73dbb84"
+    },
+    {
+      "id": "EVD-SUPPLIED-20261108-010",
+      "path": "09_Sources/Full-Books/Pending/EVD-SUPPLIED-20261108-010.md",
+      "sha256": "41f19b0086ab07d3ee3271a30f9d75eac7fe267dbfeb1f5312576a1b77be46ae",
+      "reviewed_sha256": "a1e031ed221a3c226f13c9b154a8f3ea327c9da0ac78be302dfdeac9f2299e87"
     }
   ],
   "scope": "chef_mind"

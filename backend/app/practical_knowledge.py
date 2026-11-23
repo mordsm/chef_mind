@@ -26,6 +26,7 @@ def _index(signature):
         node = _parse_markdown_file(Path(path), root)
         if (node and node["id"] == node_id and node["sha256"] == digest
                 and node["metadata"].get("source_text_checked") is True
+                and node["metadata"].get("human_review_status") != "PENDING"
                 and node["metadata"].get("project_scope", "chef_mind") == "chef_mind"):
             nodes.append(node)
     return tuple(nodes)
@@ -60,6 +61,12 @@ def practical_knowledge(query, method=""):
         meta = node["metadata"]
         if not any(" " + _normalized(alias) + " " in text for alias in meta.get("target_foods", [])):
             continue
+        # This note concerns acidic cooking liquids, not every vegetable dish.
+        # Keep its reviewed source/hash intact while restricting runtime relevance.
+        if node['id'] == 'EVD-MCGEE-KEYS-002' and not any(
+            word in text for word in ('עגבני', 'חומץ', 'לימון', 'חומצ', 'tomato', 'vinegar', 'lemon', 'acid')
+        ):
+            continue
         conditions = meta.get("conditions", {})
         if conditions.get("method_id") and conditions["method_id"] != method:
             continue
@@ -78,10 +85,14 @@ def practical_tips(query, method=""):
         ref = meta["sources"][0]
         result.append({
             "title": node["title_he"], "text": meta["chef_tip"], "practical": True,
-            "source": f"{ref['citation']} | {ref['split_filename']} | עמוד בחלק {ref['split_page']}"
-                      f" | {node['relative_path']} | sha256:{node['sha256']}",
+            "source": f"{ref['citation']} | {ref['split_filename']} | "
+                      + (ref.get('location_label') or f"עמוד בחלק {ref['split_page']}")
+                      + f" | {node['relative_path']} | sha256:{node['sha256']}",
             "origin": "OBSIDIAN_SUPPLIED", "source_ids": [ref["source_id"], node["id"]],
             "step_keywords": meta.get("step_keywords", []),
+            "checkpoints": meta.get("checkpoints", []),
+            "review_scope": meta.get("review_scope", "SOURCE_TEXT_CHECKED"),
+            "runtime_use": meta.get("runtime_use", "EXPLANATION_ONLY"),
         })
     return result
 

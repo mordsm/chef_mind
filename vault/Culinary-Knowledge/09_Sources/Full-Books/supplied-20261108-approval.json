@@ -1,0 +1,70 @@
+{
+  "status": "APPROVED",
+  "approved_by": "human_owner",
+  "approved_at": "2026-11-08T17:21:44.526647+00:00",
+  "approval_channel": "explicit_user_message_in_chat",
+  "approval_text": "וודא שכל הספרים האחרונים הוכנסו , אשר את כל הטיפים שלהם והכבנס את המתכונים שלהם כמו של בקודמים למאגר",
+  "scope": "ALL_10_PREPARED_SOURCE_CHECKED_EXPLANATORY_TIPS",
+  "records": [
+    {
+      "id": "EVD-SUPPLIED-20261108-001",
+      "path": "09_Sources/Full-Books/Pending/EVD-SUPPLIED-20261108-001.md",
+      "sha256": "13b45ae365471f8a6dc28dd54b1bc3b681a7c3774d22586a427227ad745ce34a",
+      "reviewed_sha256": "8ccc311d31200df7a341bb83cb021a76528860ee0a3bf04fb1c685b97d1d6b8e"
+    },
+    {
+      "id": "EVD-SUPPLIED-20261108-002",
+      "path": "09_Sources/Full-Books/Pending/EVD-SUPPLIED-20261108-002.md",
+      "sha256": "6d252e65f6481416f5c321a8f8535b3c93b9904833df37760ee91a8f21e04a4a",
+      "reviewed_sha256": "c3b14e65156003c43cd3ea71b72b2953958ef09e7c80bd1ef2cbc9e9e4fdc9cf"
+    },
+    {
+      "id": "EVD-SUPPLIED-20261108-003",
+      "path": "09_Sources/Full-Books/Pending/EVD-SUPPLIED-20261108-003.md",
+      "sha256": "c0632a5f550a875fa537aafafd430a9f8e8ab00f638bbbda7507599103e04c7a",
+      "reviewed_sha256": "48e48cd320e1f20b79c8a3061599f84ff690e843d0e8a6d2e803d2968187907f"
+    },
+    {
+      "id": "EVD-SUPPLIED-20261108-004",
+      "path": "09_Sources/Full-Books/Pending/EVD-SUPPLIED-20261108-004.md",
+      "sha256": "4371580d642bee4ac45a78d39e558e2872dff35f9368f2cebb50eb7effab908b",
+      "reviewed_sha256": "8bee898c56893513fa09ea101d8405d21a6398c1c313fd4a41efe018d8fd2764"
+    },
+    {
+      "id": "EVD-SUPPLIED-20261108-005",
+      "path": "09_Sources/Full-Books/Pending/EVD-SUPPLIED-20261108-005.md",
+      "sha256": "b963b549f7782e53691885b7aefc621f6703f4d0dfc1870bece989d31c0f182f",
+      "reviewed_sha256": "47d31364cc066ca353d8087bcb68861d82bb4e2d19df6c5980981e22692dc716"
+    },
+    {
+      "id": "EVD-SUPPLIED-20261108-006",
+      "path": "09_Sources/Full-Books/Pending/EVD-SUPPLIED-20261108-006.md",
+      "sha256": "3224a6c9087ecf47dce30851c82103efcd4041f56c5dfe68d44b8f5101d0c49e",
+      "reviewed_sha256": "18156b2c18dc66fae41dd34d10eeaf8fbc0e7468a574dd5780b91c88540edfbf"
+    },
+    {
+      "id": "EVD-SUPPLIED-20261108-007",
+      "path": "09_Sources/Full-Books/Pending/EVD-SUPPLIED-20261108-007.md",
+      "sha256": "c1753509606dde1fcfd88e6ead55669bdbc11932ad3d9804da2d5d70d9ef6c5c",
+      "reviewed_sha256": "3223d8aa37cb0fe204ac4f2298f1e3e020db86800901cd603f4140c5ac3e56ab"
+    },
+    {
+      "id": "EVD-SUPPLIED-20261108-008",
+      "path": "09_Sources/Full-Books/Pending/EVD-SUPPLIED-20261108-008.md",
+      "sha256": "730c3119b86cf03ae6e860493fe56ac28533fe78a3a41579c9909d250aa62d53",
+      "reviewed_sha256": "56dc7a62001e5dd11fb87bc96987c44f6fc63bdf6b74c7259424f12d874010c4"
+    },
+    {
+      "id": "EVD-SUPPLIED-20261108-009",
+      "path": "09_Sources/Full-Books/Pending/EVD-SUPPLIED-20261108-009.md",
+      "sha256": "c0faf307a1cd39399c429d1767025bd6005719918dbea414f9d647bff9213b5d",
+      "reviewed_sha256": "24c609d59f7b2a8076741da0736eeef69ad1d4e9c00154bbe3bbf282f73dbb84"
+    },
+    {
+      "id": "EVD-SUPPLIED-20261108-010",
+      "path": "09_Sources/Full-Books/Pending/EVD-SUPPLIED-20261108-010.md",
+      "sha256": "41f19b0086ab07d3ee3271a30f9d75eac7fe267dbfeb1f5312576a1b77be46ae",
+      "reviewed_sha256": "a1e031ed221a3c226f13c9b154a8f3ea327c9da0ac78be302dfdeac9f2299e87"
+    }
+  ]
+}

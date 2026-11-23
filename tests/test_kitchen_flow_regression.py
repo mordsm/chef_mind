@@ -1,5 +1,4 @@
 import pytest
-
 from app.coach import CoachCommand, apply_command
 from app.gizzard_guidance import report_guidance
 

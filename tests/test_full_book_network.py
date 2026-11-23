@@ -63,10 +63,17 @@ def test_only_reviewed_authored_notes_enter_runtime_and_hashes_match():
     manifest = json.loads((FULL / "reviewed-manifest.json").read_text(encoding="utf8"))
     assert sum(row["id"].startswith("EVD-NOS-FULL-") for row in manifest["records"]) == 48
     assert sum(row["id"].startswith("EVD-AVR-FULL-") for row in manifest["records"]) == 31
+    approval = json.loads((FULL / 'supplied-20261108-approval.json').read_text(encoding='utf8'))
+    assert approval['status'] == 'APPROVED' and approval['approved_by'] == 'human_owner'
+    approved_supplied = {row['id']: row for row in approval['records']}
     for row in manifest["records"]:
         path = ROOT / row["path"]
         assert hashlib.sha256(path.read_bytes()).hexdigest() == row["sha256"]
-        assert row["id"].startswith(("EVD-NOS-FULL-", "EVD-AVR-FULL-"))
+        if row['id'].startswith('EVD-SUPPLIED-'):
+            approved = approved_supplied[row['id']]
+            assert row['path'] == approved['path'] and row['sha256'] == approved['sha256']
+        else:
+            assert row["id"].startswith(("EVD-NOS-FULL-", "EVD-AVR-FULL-", "EVD-MCGEE-KEYS-"))
     tips = practical_tips("מיונז נשבר")
     assert tips and "עצור" in tips[0]["text"]
     assert all(not tip["source_ids"][1].startswith("PAGE-") for tip in tips)

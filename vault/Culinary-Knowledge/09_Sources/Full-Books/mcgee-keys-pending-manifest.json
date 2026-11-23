@@ -1,0 +1,86 @@
+{
+  "status": "APPROVED",
+  "records": [
+    {
+      "id": "EVD-MCGEE-KEYS-001",
+      "path": "03_Techniques/EVD-MCGEE-KEYS-001.md",
+      "sha256": "d40fd8190c51ae678194b23d060d972cfb5c759272ff4203b993822cd10380ae"
+    },
+    {
+      "id": "EVD-MCGEE-KEYS-002",
+      "path": "03_Techniques/EVD-MCGEE-KEYS-002.md",
+      "sha256": "e9aa693442acba2ca5593dbc8f751a84c82cdc1f979c23ef58e5ad0ecce51f0e"
+    },
+    {
+      "id": "EVD-MCGEE-KEYS-003",
+      "path": "03_Techniques/EVD-MCGEE-KEYS-003.md",
+      "sha256": "e270899dc0df70bd9e3a126c8fec64c9b673847dbf2fb6a348d49347a4b7f867"
+    },
+    {
+      "id": "EVD-MCGEE-KEYS-004",
+      "path": "03_Techniques/EVD-MCGEE-KEYS-004.md",
+      "sha256": "d67cfa59c3e63232e008d53f0596171b6e9f65539f75a8f8c28d3bce2cb41868"
+    },
+    {
+      "id": "EVD-MCGEE-KEYS-005",
+      "path": "03_Techniques/EVD-MCGEE-KEYS-005.md",
+      "sha256": "7c15545e7f728fca7c661d7af2c657aa03ca174aa9cf2b143976aa189a6709ba"
+    },
+    {
+      "id": "EVD-MCGEE-KEYS-006",
+      "path": "03_Techniques/EVD-MCGEE-KEYS-006.md",
+      "sha256": "4edf90ad86396fc00cbb1ab88ca40e1d2184aec4e474a5d8706b5147a6a6ab46"
+    },
+    {
+      "id": "EVD-MCGEE-KEYS-007",
+      "path": "03_Techniques/EVD-MCGEE-KEYS-007.md",
+      "sha256": "69efb0a2a3c32ae25ce8f7febc81959453887493c3cdedf4215b0753b1c6fa31"
+    },
+    {
+      "id": "EVD-MCGEE-KEYS-008",
+      "path": "03_Techniques/EVD-MCGEE-KEYS-008.md",
+      "sha256": "fce2f1f7a381c299f7066de4e66cbf2c3434a031c5cbbd14902e3e918163e6ed"
+    },
+    {
+      "id": "EVD-MCGEE-KEYS-009",
+      "path": "03_Techniques/EVD-MCGEE-KEYS-009.md",
+      "sha256": "6a49c9fb47b212c1e1df91463d40d66db559a4fe8ffdebf10cc4f5724b7a1608"
+    },
+    {
+      "id": "EVD-MCGEE-KEYS-010",
+      "path": "03_Techniques/EVD-MCGEE-KEYS-010.md",
+      "sha256": "9871c7ecdf668f2546a67330858c46dc011a43a8260131c88efcfff7a659c2e7"
+    },
+    {
+      "id": "EVD-MCGEE-KEYS-011",
+      "path": "03_Techniques/EVD-MCGEE-KEYS-011.md",
+      "sha256": "18481f44a592dfc5a4627bb1f76124e98251b2143a153bafaa39cc0922401cde"
+    },
+    {
+      "id": "EVD-MCGEE-KEYS-012",
+      "path": "03_Techniques/EVD-MCGEE-KEYS-012.md",
+      "sha256": "300dcae1d02ebe4f23ee7635a09e7ac7c214d3acaf1ad6cd8dff16d62ae791f1"
+    },
+    {
+      "id": "EVD-MCGEE-KEYS-013",
+      "path": "03_Techniques/EVD-MCGEE-KEYS-013.md",
+      "sha256": "60a9b4501f93dc838bcf1d8045d2852ad2e4fba6fb735a3cfc40ca7d25c16c6d"
+    },
+    {
+      "id": "EVD-MCGEE-KEYS-014",
+      "path": "03_Techniques/EVD-MCGEE-KEYS-014.md",
+      "sha256": "a85f023363d8df45113817c0705540fd6b556bb3c85d487f6d61a69b23e7485f"
+    },
+    {
+      "id": "EVD-MCGEE-KEYS-015",
+      "path": "03_Techniques/EVD-MCGEE-KEYS-015.md",
+      "sha256": "1b1807e4a3af99a3c949eff079418c6567814657d54ba4b0860361b4cd7b671c"
+    },
+    {
+      "id": "EVD-MCGEE-KEYS-016",
+      "path": "03_Techniques/EVD-MCGEE-KEYS-016.md",
+      "sha256": "e30ec4ec71875bdd9c2f0917af94ee05785baae74b5869850920ad61aeee668d"
+    }
+  ],
+  "approval_reference": "mcgee-keys-approval.json"
+}

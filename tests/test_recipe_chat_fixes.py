@@ -39,6 +39,26 @@ def test_book_search_uses_books_catalog():
     assert discovery(state)['book_search_url'].startswith('https://books.google.com/books?')
 
 
+def test_recipe_replacement_resets_dish_context_and_commits_without_model(monkeypatch):
+    from app.recipe_import import snapshot
+    state, settings, monitor = state_and_settings()
+    state['ingredients']=['בשר']
+    state['cooking_memory']={'reported_problem':'המתכון הישן נשרף'}
+    state['assistant_history']=[{'role':'assistant','content':'הוראה מהמנה הישנה'}]
+    recipe=snapshot('קינוח יוגורט חדש','',['יוגורט','בננה'],['מערבבים בקערה.','מקררים לפי המתכון.'],'pasted')
+    command=CoachCommand(action='attach_recipe',recipe_snapshot=recipe,expected_revision=state['revision'],assistant_provider='local')
+    monkeypatch.setattr('app.chef_assistant.local_answer',lambda *args:pytest.fail('Recipe adoption must not wait for a model'))
+    result=apply_command(state,command,1001)
+    answer_question(result,command,settings,monitor,'guest')
+    assert result['dish_title']==recipe.title
+    assert result['ingredients']==recipe.ingredients
+    assert [s['instruction'] for s in result['custom_steps']]==[s.text for s in recipe.steps]
+    assert result['cooking_memory']==result['pending_problem']=={}
+    assert result['assistant_history']==[]
+    assert all('המתכון הישן' not in m['text'] for m in result['messages'])
+    assert result['assistant_reply']=={}
+
+
 def state_and_settings():
     state=apply_command(None,CoachCommand(action='start_custom',dish_title='מנה חדשה',allergies=['שומשום']),1000)
     settings=Settings(_env_file=None,openai_api_key='not-a-real-key')
@@ -48,19 +68,24 @@ def state_and_settings():
 def test_external_requires_explicit_consent(monkeypatch):
     monkeypatch.setattr('app.chef_assistant.external_answer',lambda *args:pytest.fail('Must not call external provider'))
     state,settings,monitor=state_and_settings()
-    answer_question(state,CoachCommand(action='ask',message='למה?',assistant_provider='openai'),settings,monitor,'guest')
+    answer_question(state,CoachCommand(action='ask',message='איך מתקנים מרק מלוח?',assistant_provider='openai'),settings,monitor,'guest')
     assert state['assistant_reply']['status']=='consent_required'
     assert monitor.snapshot('guest')['own_calls_last_minute']==0
 
 
-def test_external_only_receives_question_and_preserves_cooking_state(monkeypatch):
+def test_external_receives_dish_context_and_preserves_cooking_state(monkeypatch):
     captured=[]
     monkeypatch.setattr('app.chef_assistant.external_answer',lambda settings,model,question:captured.append(question) or 'הוסף מלח בהדרגה וטעם.')
     state,settings,monitor=state_and_settings()
     before=json.dumps([state['ingredients'],state['current_step'],state['completed_step_ids'],state['allergies']])
     command=CoachCommand(action='ask',message='איך מתקנים מרק מלוח?',assistant_provider='openai',allow_external_assistant=True)
     answer_question(state,command,settings,monitor,'guest')
-    assert captured==[command.message]
+    payload=json.loads(captured[0])
+    assert payload['question']==command.message
+    assert payload['dish']==state['dish_title']
+    assert payload['allergies']==state['allergies']
+    answer_question(state,command,settings,monitor,'guest')
+    assert json.loads(captured[1])['conversation'][-1]['content']==state['assistant_reply']['text']
     assert state['assistant_reply']['status']=='answered'
     assert json.dumps([state['ingredients'],state['current_step'],state['completed_step_ids'],state['allergies']])==before
     JourneyState.model_validate(state)

@@ -64,7 +64,11 @@ def test_add_persists_history_and_isolates_owners(env):
     assert all(path.read_bytes() == originals[key] for key, path in FILES.items())
     with env["app"].state.engine.connect() as connection:
         assert connection.scalar(select(func.count()).select_from(CulinarySourceRevision)) == 2
-        assert connection.scalar(select(func.count()).select_from(AuditEvent)) == 2
+        assert connection.scalar(
+            select(func.count()).select_from(AuditEvent).where(
+                AuditEvent.owner_id == "owner", AuditEvent.action == "culinary_source_saved"
+            )
+        ) == 2
 
 
 def test_permissions_conflict_and_revert(env):

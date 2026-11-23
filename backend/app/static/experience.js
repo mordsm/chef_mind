@@ -67,6 +67,7 @@
   $('mode-prepare').textContent='פרטי ההכנה';$('mode-live').textContent='בישול צעד אחר צעד';$('choose-cooking-dish').textContent='＋ מנה חדשה';
   if(!state)return;
   const stage=$('cooking-live-stage'),measurement=document.querySelector('.kitchen-measurement');
+  if(measurement){measurement.hidden=selectedStep()?.minimum_temperature==null;const summary=measurement.querySelector('summary');if(summary)summary.textContent='בדיקת מרכז המזון במדחום';}
   const priorReference=$('ux-cooking-reference');
   if(stage&&!stage.querySelector('.station-full-protocol')){const priorProtocol=priorReference?.querySelector('.station-full-protocol');if(priorProtocol)stage.querySelector('.station-protocol')?.append(priorProtocol);}
   priorReference?.remove();

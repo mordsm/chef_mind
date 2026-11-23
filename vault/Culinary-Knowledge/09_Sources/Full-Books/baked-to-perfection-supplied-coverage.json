@@ -1,0 +1,89 @@
+{
+  "source_id": "SRC-BAKED-PERFECTION-SUPPLIED",
+  "slug": "baked-to-perfection-supplied",
+  "title": "Baked to Perfection — הקובץ שסופק אינו הספר",
+  "author": "UNKNOWN",
+  "source_filename": "Katarina Cermelj - Baked to Perfection - libgen.li.pdf",
+  "source_sha256": "a7a7645ede1f07d145ed64f774be13473863d466487b42b3a65594465343381c",
+  "asset_path": "09_Sources/Full-Books/_assets/baked-to-perfection-supplied/source.pdf",
+  "embedded_metadata": {
+    "format": "PDF 1.4",
+    "title": "Baked to Perfection",
+    "author": "Katarina Cermelj",
+    "subject": "Baked to Perfection - Katarina Cermelj, The only gluten-free baking book you&#39;ll ever need, with delicious recipes that work perfectly every time.\n\nFrom proper crusty bread, pillowy soft......",
+    "keywords": "download, Baked to Perfection, books on iphone, ipad, Mac, Apple Books",
+    "creator": "",
+    "producer": "mPDF 6.0",
+    "creationDate": "20220507130037+00'00'",
+    "modDate": "20220507130037+00'00'",
+    "trapped": "",
+    "encryption": null
+  },
+  "file_classification": "PROMOTIONAL_DOCUMENT_NOT_BOOK",
+  "expected_sections": 4,
+  "captured_sections": 4,
+  "characters": 5288,
+  "image_only_sections": [
+    "SRC-BAKED-PERFECTION-SUPPLIED-SEC-001"
+  ],
+  "runtime_status": "NOT_ACTIVE_PENDING_REVIEW",
+  "records": [
+    {
+      "title": "עמוד PDF 1",
+      "location": "PDF page 1",
+      "pdf_page": 1,
+      "images": 13,
+      "extraction": "NATIVE_PDF_TEXT",
+      "id": "SRC-BAKED-PERFECTION-SUPPLIED-SEC-001",
+      "path": "09_Sources/Full-Books/Pages/baked-to-perfection-supplied/SRC-BAKED-PERFECTION-SUPPLIED-SEC-001.md",
+      "characters": 0,
+      "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "replacement_characters": 0,
+      "sha256": "3175c3cd2f3ba26b754084b83ea8570c265a8ae4c13d6638714704c1764ce242"
+    },
+    {
+      "title": "עמוד PDF 2",
+      "location": "PDF page 2",
+      "pdf_page": 2,
+      "images": 13,
+      "extraction": "NATIVE_PDF_TEXT",
+      "id": "SRC-BAKED-PERFECTION-SUPPLIED-SEC-002",
+      "path": "09_Sources/Full-Books/Pages/baked-to-perfection-supplied/SRC-BAKED-PERFECTION-SUPPLIED-SEC-002.md",
+      "characters": 1368,
+      "text_sha256": "be47dd881302180eb55441056786df38fb4d27d15cf927d53fe376ffa90279dc",
+      "replacement_characters": 0,
+      "sha256": "780c012374c432890360d25a9be445baf9e85c391d3158e8967d8086b33d95b2"
+    },
+    {
+      "title": "עמוד PDF 3",
+      "location": "PDF page 3",
+      "pdf_page": 3,
+      "images": 13,
+      "extraction": "NATIVE_PDF_TEXT",
+      "id": "SRC-BAKED-PERFECTION-SUPPLIED-SEC-003",
+      "path": "09_Sources/Full-Books/Pages/baked-to-perfection-supplied/SRC-BAKED-PERFECTION-SUPPLIED-SEC-003.md",
+      "characters": 1971,
+      "text_sha256": "f82c7d49d73fad522c66e03189f84f4e9583d3cf3a00817b8e876873103ea2e2",
+      "replacement_characters": 0,
+      "sha256": "bb504f81b251ac9aff099323a8133638fd25d33ca08cc24db60e62c60a0c14b9"
+    },
+    {
+      "title": "עמוד PDF 4",
+      "location": "PDF page 4",
+      "pdf_page": 4,
+      "images": 13,
+      "extraction": "NATIVE_PDF_TEXT",
+      "id": "SRC-BAKED-PERFECTION-SUPPLIED-SEC-004",
+      "path": "09_Sources/Full-Books/Pages/baked-to-perfection-supplied/SRC-BAKED-PERFECTION-SUPPLIED-SEC-004.md",
+      "characters": 1949,
+      "text_sha256": "29dc2c63cbe2e686286b1a4cba9b915e4b3337163f0727e377dec6a6eff896ad",
+      "replacement_characters": 0,
+      "sha256": "d16428e0284e02bead7664206e504c2a501924e3b3758f7ba315f2cffecb7ab5"
+    }
+  ],
+  "limitations": [
+    "Images are preserved in the original file; image text is not OCR-verified.",
+    "EPUB section positions and PDF file pages are not invented print page numbers.",
+    "Extraction is not culinary, nutritional or medical validation."
+  ]
+}
